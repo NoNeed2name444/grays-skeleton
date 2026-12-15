@@ -4,9 +4,9 @@
    "name": "Skull",
    "region": "Skull",
    "material": "Bone",
-   "vertices": 49923,
-   "faces": 38266,
-   "voxels": 1586072,
+   "vertices": 22200,
+   "faces": 17001,
+   "voxels": 1708298,
    "min": [
     -0.052,
     -0.088,
@@ -479,20 +479,20 @@
    "name": "Thorax",
    "region": "Thorax",
    "material": "Bone",
-   "vertices": 11289,
-   "faces": 7902,
-   "voxels": 3333107,
+   "vertices": 6922,
+   "faces": 4900,
+   "voxels": 3456434,
    "min": [
     -0.092,
-    -0.07,
+    -0.068,
     0.827
    ],
    "max": [
     0.092,
-    0.079,
+    0.077,
     1.077
    ],
-   "notes": "front+side visual hull"
+   "notes": "front plate extruded with barrel depth"
   },
   {
    "name": "Sacrum",
@@ -992,18 +992,18 @@
    "name": "Tarsals.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 1885,
-   "faces": 1579,
-   "voxels": 39248,
+   "vertices": 4211,
+   "faces": 3560,
+   "voxels": 117894,
    "min": [
-    0.038,
+    0.035,
     -0.061,
     0.0
    ],
    "max": [
-    0.084,
-    0.001,
-    0.042
+    0.098,
+    0.055,
+    0.056
    ],
    "notes": "Gray268 dorsal, inflated, relief, y-band"
   },
@@ -1011,18 +1011,18 @@
    "name": "Tarsals.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 1891,
-   "faces": 1582,
-   "voxels": 39248,
+   "vertices": 4213,
+   "faces": 3562,
+   "voxels": 117894,
    "min": [
-    -0.084,
+    -0.098,
     -0.061,
     0.0
    ],
    "max": [
-    -0.038,
-    0.001,
-    0.042
+    -0.035,
+    0.055,
+    0.056
    ],
    "notes": "Gray268 mirrored"
   },
@@ -1030,18 +1030,18 @@
    "name": "Metatarsals.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 3102,
-   "faces": 2624,
-   "voxels": 97492,
+   "vertices": 2654,
+   "faces": 2203,
+   "voxels": 49158,
    "min": [
-    0.035,
-    0.001,
+    0.032,
+    0.055,
     0.0
    ],
    "max": [
-    0.098,
-    0.067,
-    0.056
+    0.104,
+    0.1,
+    0.052
    ],
    "notes": "Gray268 dorsal, inflated, relief, y-band"
   },
@@ -1049,18 +1049,18 @@
    "name": "Metatarsals.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 3102,
-   "faces": 2624,
-   "voxels": 97492,
+   "vertices": 2660,
+   "faces": 2205,
+   "voxels": 49158,
    "min": [
-    -0.098,
-    0.001,
+    -0.104,
+    0.055,
     0.0
    ],
    "max": [
-    -0.035,
-    0.067,
-    0.056
+    -0.032,
+    0.1,
+    0.052
    ],
    "notes": "Gray268 mirrored"
   },
@@ -1068,18 +1068,18 @@
    "name": "Phalanges.R_x",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 3422,
-   "faces": 2778,
-   "voxels": 42100,
+   "vertices": 1595,
+   "faces": 1265,
+   "voxels": 11788,
    "min": [
-    0.032,
-    0.067,
+    0.034,
+    0.1,
     0.0
    ],
    "max": [
     0.109,
     0.146,
-    0.044
+    0.018
    ],
    "notes": "Gray268 dorsal, inflated, relief, y-band"
   },
@@ -1087,18 +1087,18 @@
    "name": "Phalanges.L_x",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 3438,
-   "faces": 2785,
-   "voxels": 42100,
+   "vertices": 1610,
+   "faces": 1272,
+   "voxels": 11788,
    "min": [
     -0.109,
-    0.067,
+    0.1,
     0.0
    ],
    "max": [
-    -0.032,
+    -0.034,
     0.146,
-    0.044
+    0.018
    ],
    "notes": "Gray268 mirrored"
   }
@@ -1118,5 +1118,5 @@
  },
  "voxel_mm": 1.0,
  "target_height_m": 1.3,
- "total_voxels": 8059249
+ "total_voxels": 8304802
 }

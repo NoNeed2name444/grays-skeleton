@@ -1,7 +1,7 @@
-Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-15 20:36 UTC
+Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-15 20:53 UTC
 target height 1.300 m, voxel size 1.0 mm, origin ground between feet
 shading: flat-shaded greedy mesh of 1 mm cubes, plate-derived occupancy
-OK    Skull          Skull                  voxels=1586072  verts= 49923  faces= 38266
+OK    Skull          Skull                  voxels=1708298  verts= 22200  faces= 17001
 OK    VertebralColumn C1                     voxels=  3870  verts=  1068  faces=   814
 OK    VertebralColumn C2                     voxels= 10300  verts=  1178  faces=   916
 OK    VertebralColumn C3                     voxels=  8036  verts=   980  faces=   756
@@ -26,7 +26,7 @@ OK    VertebralColumn L2                     voxels= 32364  verts=  2984  faces=
 OK    VertebralColumn L3                     voxels= 33519  verts=  3424  faces=  2676
 OK    VertebralColumn L4                     voxels= 38864  verts=  3174  faces=  2468
 OK    VertebralColumn L5                     voxels= 31748  verts=  2252  faces=  1726
-OK    Thorax         Thorax                 voxels=3333107  verts= 11289  faces=  7902
+OK    Thorax         Thorax                 voxels=3456434  verts=  6922  faces=  4900
 OK    Pelvis         Sacrum                 voxels=116816  verts= 11712  faces=  8813
 OK    Pelvis         Coccyx                 voxels= 39642  verts=  5146  faces=  3855
 OK    Pelvis         OsCoxae.R              voxels=219100  verts= 21794  faces= 16367
@@ -53,13 +53,13 @@ OK    LowerLimb.R    Fibula.R               voxels=  5494  verts=   792  faces= 
 OK    LowerLimb.L    Fibula.L               voxels=  5494  verts=   830  faces=   600
 OK    LowerLimb.R    Tibia.R                voxels=209638  verts=  7690  faces=  5698
 OK    LowerLimb.L    Tibia.L                voxels=209638  verts=  7648  faces=  5680
-OK    LowerLimb.R    Tarsals.R              voxels= 39248  verts=  1885  faces=  1579
-OK    LowerLimb.L    Tarsals.L              voxels= 39248  verts=  1891  faces=  1582
-OK    LowerLimb.R    Metatarsals.R          voxels= 97492  verts=  3102  faces=  2624
-OK    LowerLimb.L    Metatarsals.L          voxels= 97492  verts=  3102  faces=  2624
-OK    LowerLimb.R    Phalanges.R_x          voxels= 42100  verts=  3422  faces=  2778
-OK    LowerLimb.L    Phalanges.L_x          voxels= 42100  verts=  3438  faces=  2785
-TOTAL 58 objects, 8059249 voxels, 317360 vertices, 239791 faces
+OK    LowerLimb.R    Tarsals.R              voxels=117894  verts=  4211  faces=  3560
+OK    LowerLimb.L    Tarsals.L              voxels=117894  verts=  4213  faces=  3562
+OK    LowerLimb.R    Metatarsals.R          voxels= 49158  verts=  2654  faces=  2203
+OK    LowerLimb.L    Metatarsals.L          voxels= 49158  verts=  2660  faces=  2205
+OK    LowerLimb.R    Phalanges.R_x          voxels= 11788  verts=  1595  faces=  1265
+OK    LowerLimb.L    Phalanges.L_x          voxels= 11788  verts=  1610  faces=  1272
+TOTAL 58 objects, 8304802 voxels, 285373 vertices, 215619 faces
 BOUNDS min (-0.2050, -0.0940, 0.0000) max (0.2050, 0.1460, 1.3000)
 HEIGHT 1.3000 m  WIDTH 0.4100 m  DEPTH 0.2400 m
 VOXEL SIZE 1.0 mm; all vertices on the 1 mm grid; faces axis-aligned
