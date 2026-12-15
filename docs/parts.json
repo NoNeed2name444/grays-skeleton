@@ -4,9 +4,9 @@
    "name": "Skull",
    "region": "Skull",
    "material": "Bone",
-   "vertices": 50128,
-   "faces": 38402,
-   "voxels": 1411843,
+   "vertices": 49923,
+   "faces": 38266,
+   "voxels": 1586072,
    "min": [
     -0.052,
     -0.088,
@@ -232,9 +232,9 @@
    "name": "T5",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 1530,
-   "faces": 1184,
-   "voxels": 16738,
+   "vertices": 1498,
+   "faces": 1158,
+   "voxels": 17124,
    "min": [
     -0.019,
     -0.069,
@@ -251,16 +251,16 @@
    "name": "T6",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 1348,
-   "faces": 1020,
-   "voxels": 12467,
+   "vertices": 1458,
+   "faces": 1110,
+   "voxels": 20393,
    "min": [
-    -0.015,
+    -0.02,
     -0.07,
     0.971
    ],
    "max": [
-    0.016,
+    0.021,
     -0.01,
     0.989
    ],
@@ -270,16 +270,16 @@
    "name": "T7",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 1654,
-   "faces": 1282,
-   "voxels": 11604,
+   "vertices": 1812,
+   "faces": 1390,
+   "voxels": 20761,
    "min": [
-    -0.016,
+    -0.02,
     -0.072,
     0.954
    ],
    "max": [
-    0.017,
+    0.021,
     -0.01,
     0.971
    ],
@@ -289,16 +289,16 @@
    "name": "T8",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 1474,
-   "faces": 1130,
-   "voxels": 12078,
+   "vertices": 1136,
+   "faces": 858,
+   "voxels": 22761,
    "min": [
-    -0.016,
+    -0.02,
     -0.072,
     0.936
    ],
    "max": [
-    0.017,
+    0.021,
     -0.015,
     0.954
    ],
@@ -308,16 +308,16 @@
    "name": "T9",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 1092,
-   "faces": 830,
-   "voxels": 10587,
+   "vertices": 888,
+   "faces": 668,
+   "voxels": 22837,
    "min": [
-    -0.016,
+    -0.02,
     -0.072,
     0.919
    ],
    "max": [
-    0.017,
+    0.021,
     -0.014,
     0.936
    ],
@@ -327,16 +327,16 @@
    "name": "T10",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 1736,
-   "faces": 1336,
-   "voxels": 13517,
+   "vertices": 1378,
+   "faces": 1042,
+   "voxels": 25494,
    "min": [
-    -0.017,
+    -0.02,
     -0.073,
     0.901
    ],
    "max": [
-    0.018,
+    0.021,
     -0.011,
     0.919
    ],
@@ -346,17 +346,17 @@
    "name": "T11",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 2280,
-   "faces": 1766,
-   "voxels": 16649,
+   "vertices": 1624,
+   "faces": 1250,
+   "voxels": 26658,
    "min": [
-    -0.018,
+    -0.02,
     -0.073,
     0.883
    ],
    "max": [
-    0.019,
-    -0.01,
+    0.021,
+    -0.008,
     0.901
    ],
    "notes": "Gray111 lateral, inflated 1mm"
@@ -365,17 +365,17 @@
    "name": "T12",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 2094,
-   "faces": 1608,
-   "voxels": 16659,
+   "vertices": 2482,
+   "faces": 1920,
+   "voxels": 29007,
    "min": [
-    -0.018,
+    -0.02,
     -0.069,
     0.863
    ],
    "max": [
-    0.019,
-    -0.006,
+    0.021,
+    -0.002,
     0.883
    ],
    "notes": "Gray111 lateral, inflated 1mm"
@@ -384,17 +384,17 @@
    "name": "L1",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 2686,
-   "faces": 2080,
-   "voxels": 14733,
+   "vertices": 3494,
+   "faces": 2740,
+   "voxels": 31856,
    "min": [
-    -0.014,
+    -0.02,
     -0.065,
     0.839
    ],
    "max": [
-    0.015,
-    0.002,
+    0.021,
+    0.008,
     0.863
    ],
    "notes": "Gray111 lateral, inflated 1mm"
@@ -403,16 +403,16 @@
    "name": "L2",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 2798,
-   "faces": 2172,
-   "voxels": 17313,
+   "vertices": 2984,
+   "faces": 2326,
+   "voxels": 32364,
    "min": [
-    -0.016,
+    -0.02,
     -0.058,
     0.814
    ],
    "max": [
-    0.017,
+    0.021,
     0.016,
     0.839
    ],
@@ -422,16 +422,16 @@
    "name": "L3",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 3224,
-   "faces": 2490,
-   "voxels": 14692,
+   "vertices": 3424,
+   "faces": 2676,
+   "voxels": 33519,
    "min": [
-    -0.014,
+    -0.02,
     -0.052,
     0.79
    ],
    "max": [
-    0.015,
+    0.021,
     0.023,
     0.814
    ],
@@ -441,16 +441,16 @@
    "name": "L4",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 3704,
-   "faces": 2888,
-   "voxels": 20079,
+   "vertices": 3174,
+   "faces": 2468,
+   "voxels": 38864,
    "min": [
-    -0.016,
+    -0.02,
     -0.049,
     0.765
    ],
    "max": [
-    0.017,
+    0.021,
     0.027,
     0.79
    ],
@@ -460,16 +460,16 @@
    "name": "L5",
    "region": "VertebralColumn",
    "material": "Bone",
-   "vertices": 2564,
-   "faces": 1978,
-   "voxels": 16373,
+   "vertices": 2252,
+   "faces": 1726,
+   "voxels": 31748,
    "min": [
-    -0.016,
+    -0.02,
     -0.045,
     0.743
    ],
    "max": [
-    0.017,
+    0.021,
     0.027,
     0.765
    ],
@@ -479,9 +479,9 @@
    "name": "Thorax",
    "region": "Thorax",
    "material": "Bone",
-   "vertices": 43963,
-   "faces": 31961,
-   "voxels": 1550088,
+   "vertices": 11289,
+   "faces": 7902,
+   "voxels": 3333107,
    "min": [
     -0.092,
     -0.07,
@@ -492,24 +492,24 @@
     0.079,
     1.077
    ],
-   "notes": "3-view visual hull"
+   "notes": "front+side visual hull"
   },
   {
    "name": "Sacrum",
    "region": "Pelvis",
    "material": "Bone",
-   "vertices": 14916,
-   "faces": 11427,
-   "voxels": 88192,
+   "vertices": 11712,
+   "faces": 8813,
+   "voxels": 116816,
    "min": [
     -0.031,
-    -0.025,
+    -0.026,
     0.664
    ],
    "max": [
     0.032,
-    0.018,
-    0.771
+    0.019,
+    0.77
    ],
    "notes": "Gray241 front, inflated, relief"
   },
@@ -517,17 +517,17 @@
    "name": "Coccyx",
    "region": "Pelvis",
    "material": "Bone",
-   "vertices": 3885,
-   "faces": 2975,
-   "voxels": 12829,
+   "vertices": 5146,
+   "faces": 3855,
+   "voxels": 39642,
    "min": [
     -0.031,
-    -0.013,
+    -0.022,
     0.626
    ],
    "max": [
     0.032,
-    0.006,
+    0.015,
     0.664
    ],
    "notes": "Gray241 front, inflated, relief"
@@ -536,17 +536,17 @@
    "name": "OsCoxae.R",
    "region": "Pelvis",
    "material": "Bone",
-   "vertices": 17392,
-   "faces": 13150,
-   "voxels": 81890,
+   "vertices": 21794,
+   "faces": 16367,
+   "voxels": 219100,
    "min": [
     0.032,
-    -0.019,
+    -0.028,
     0.604
    ],
    "max": [
     0.119,
-    0.012,
+    0.021,
     0.794
    ],
    "notes": "Gray241 front, inflated, relief"
@@ -555,18 +555,18 @@
    "name": "OsCoxae.L",
    "region": "Pelvis",
    "material": "Bone",
-   "vertices": 14709,
-   "faces": 11037,
-   "voxels": 58269,
+   "vertices": 22146,
+   "faces": 16610,
+   "voxels": 221817,
    "min": [
     -0.119,
-    -0.016,
+    -0.028,
     0.604
    ],
    "max": [
     -0.031,
-    0.009,
-    0.792
+    0.021,
+    0.794
    ],
    "notes": "Gray241 front, inflated, relief"
   },
@@ -574,17 +574,17 @@
    "name": "Scapula.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 5499,
-   "faces": 4184,
-   "voxels": 7563,
+   "vertices": 10704,
+   "faces": 7782,
+   "voxels": 97560,
    "min": [
-    -0.139,
-    -0.071,
+    -0.133,
+    -0.094,
     0.942
    ],
    "max": [
-    -0.02,
-    -0.065,
+    -0.027,
+    -0.069,
     1.097
    ],
    "notes": "Gray203 posterior, inflated, relief"
@@ -593,17 +593,17 @@
    "name": "Scapula.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 5518,
-   "faces": 4188,
-   "voxels": 7563,
+   "vertices": 10746,
+   "faces": 7800,
+   "voxels": 97560,
    "min": [
-    0.02,
-    -0.071,
+    0.027,
+    -0.094,
     0.942
    ],
    "max": [
-    0.139,
-    -0.065,
+    0.133,
+    -0.069,
     1.097
    ],
    "notes": "Gray203 mirrored"
@@ -650,16 +650,16 @@
    "name": "Humerus.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 11129,
-   "faces": 8384,
-   "voxels": 58356,
+   "vertices": 10470,
+   "faces": 7926,
+   "voxels": 123067,
    "min": [
-    -0.174,
+    -0.173,
     -0.014,
     0.825
    ],
    "max": [
-    -0.107,
+    -0.108,
     0.015,
     1.096
    ],
@@ -669,16 +669,16 @@
    "name": "Humerus.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 11119,
-   "faces": 8378,
-   "voxels": 58356,
+   "vertices": 10438,
+   "faces": 7906,
+   "voxels": 123067,
    "min": [
-    0.107,
+    0.108,
     -0.014,
     0.825
    ],
    "max": [
-    0.174,
+    0.173,
     0.015,
     1.096
    ],
@@ -688,17 +688,17 @@
    "name": "Ulna.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 3530,
-   "faces": 2630,
-   "voxels": 12255,
+   "vertices": 3626,
+   "faces": 2666,
+   "voxels": 40850,
    "min": [
-    -0.14,
-    -0.009,
-    0.669
+    -0.139,
+    -0.01,
+    0.642
    ],
    "max": [
     -0.107,
-    0.01,
+    0.011,
     0.854
    ],
    "notes": "Gray213 anterior, inflated, relief"
@@ -707,17 +707,17 @@
    "name": "Ulna.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 3523,
-   "faces": 2628,
-   "voxels": 12255,
+   "vertices": 3652,
+   "faces": 2676,
+   "voxels": 40850,
    "min": [
     0.107,
-    -0.009,
-    0.669
+    -0.01,
+    0.642
    ],
    "max": [
-    0.14,
-    0.01,
+    0.139,
+    0.011,
     0.854
    ],
    "notes": "Gray213 mirrored"
@@ -726,17 +726,17 @@
    "name": "Radius.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 3290,
-   "faces": 2473,
-   "voxels": 9927,
+   "vertices": 3696,
+   "faces": 2714,
+   "voxels": 41366,
    "min": [
     -0.174,
-    -0.005,
+    -0.011,
     0.632
    ],
    "max": [
     -0.139,
-    0.006,
+    0.012,
     0.831
    ],
    "notes": "Gray213 anterior, inflated, relief"
@@ -745,17 +745,17 @@
    "name": "Radius.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 3301,
-   "faces": 2472,
-   "voxels": 9927,
+   "vertices": 3686,
+   "faces": 2714,
+   "voxels": 41366,
    "min": [
     0.139,
-    -0.005,
+    -0.011,
     0.632
    ],
    "max": [
     0.174,
-    0.006,
+    0.012,
     0.831
    ],
    "notes": "Gray213 mirrored"
@@ -764,18 +764,18 @@
    "name": "Phalanges.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 1656,
-   "faces": 1222,
-   "voxels": 4954,
+   "vertices": 3884,
+   "faces": 2748,
+   "voxels": 22874,
    "min": [
-    0.102,
-    0.001,
+    0.105,
+    -0.004,
     0.486
    ],
    "max": [
-    0.207,
-    0.01,
-    0.546
+    0.205,
+    0.015,
+    0.567
    ],
    "notes": "hand_right inflated, relief, z-band"
   },
@@ -783,18 +783,18 @@
    "name": "Phalanges.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 1682,
-   "faces": 1238,
-   "voxels": 4954,
+   "vertices": 3910,
+   "faces": 2762,
+   "voxels": 22874,
    "min": [
-    -0.207,
-    0.001,
+    -0.205,
+    -0.004,
     0.486
    ],
    "max": [
-    -0.102,
-    0.01,
-    0.546
+    -0.105,
+    0.015,
+    0.567
    ],
    "notes": "hand_right mirrored"
   },
@@ -802,18 +802,18 @@
    "name": "Metacarpals.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 1245,
-   "faces": 919,
-   "voxels": 3917,
+   "vertices": 4018,
+   "faces": 2904,
+   "voxels": 41734,
    "min": [
-    0.108,
-    0.002,
-    0.546
+    0.111,
+    -0.005,
+    0.567
    ],
    "max": [
-    0.208,
-    0.009,
-    0.576
+    0.205,
+    0.016,
+    0.607
    ],
    "notes": "hand_right inflated, relief, z-band"
   },
@@ -821,18 +821,18 @@
    "name": "Metacarpals.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 1237,
-   "faces": 914,
-   "voxels": 3917,
+   "vertices": 3974,
+   "faces": 2886,
+   "voxels": 41734,
    "min": [
-    -0.208,
-    0.002,
-    0.546
+    -0.205,
+    -0.005,
+    0.567
    ],
    "max": [
-    -0.108,
-    0.009,
-    0.576
+    -0.111,
+    0.016,
+    0.607
    ],
    "notes": "hand_right mirrored"
   },
@@ -840,16 +840,16 @@
    "name": "Carpals.R",
    "region": "UpperLimb.R",
    "material": "Bone",
-   "vertices": 5619,
-   "faces": 4142,
-   "voxels": 24160,
+   "vertices": 2806,
+   "faces": 2044,
+   "voxels": 23094,
    "min": [
-    0.112,
+    0.124,
     -0.005,
-    0.576
+    0.607
    ],
    "max": [
-    0.204,
+    0.19,
     0.016,
     0.641
    ],
@@ -859,16 +859,16 @@
    "name": "Carpals.L",
    "region": "UpperLimb.L",
    "material": "Bone",
-   "vertices": 5590,
-   "faces": 4114,
-   "voxels": 24160,
+   "vertices": 2806,
+   "faces": 2046,
+   "voxels": 23094,
    "min": [
-    -0.204,
+    -0.19,
     -0.005,
-    0.576
+    0.607
    ],
    "max": [
-    -0.112,
+    -0.124,
     0.016,
     0.641
    ],
@@ -878,17 +878,17 @@
    "name": "Femur.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 12494,
-   "faces": 9452,
-   "voxels": 48547,
+   "vertices": 19022,
+   "faces": 14488,
+   "voxels": 251249,
    "min": [
-    0.04,
-    -0.014,
+    0.034,
+    -0.017,
     0.359
    ],
    "max": [
-    0.112,
-    0.011,
+    0.119,
+    0.014,
     0.729
    ],
    "notes": "Gray244 anterior, inflated, relief"
@@ -897,17 +897,17 @@
    "name": "Femur.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 12420,
-   "faces": 9416,
-   "voxels": 48547,
+   "vertices": 19024,
+   "faces": 14490,
+   "voxels": 251249,
    "min": [
-    -0.112,
-    -0.014,
+    -0.119,
+    -0.017,
     0.359
    ],
    "max": [
-    -0.04,
-    0.011,
+    -0.034,
+    0.014,
     0.729
    ],
    "notes": "Gray244 mirrored"
@@ -916,18 +916,18 @@
    "name": "Fibula.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 5945,
-   "faces": 4463,
-   "voxels": 27609,
+   "vertices": 792,
+   "faces": 582,
+   "voxels": 5494,
    "min": [
-    0.076,
-    -0.01,
-    0.041
+    0.091,
+    -0.007,
+    0.044
    ],
    "max": [
-    0.108,
-    0.01,
-    0.353
+    0.107,
+    0.008,
+    0.333
    ],
    "notes": "Gray258 anterior, inflated, relief"
   },
@@ -935,18 +935,18 @@
    "name": "Fibula.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 5950,
-   "faces": 4460,
-   "voxels": 27609,
+   "vertices": 830,
+   "faces": 600,
+   "voxels": 5494,
    "min": [
-    -0.108,
-    -0.01,
-    0.041
+    -0.107,
+    -0.007,
+    0.044
    ],
    "max": [
-    -0.076,
-    0.01,
-    0.353
+    -0.091,
+    0.008,
+    0.333
    ],
    "notes": "Gray258 mirrored"
   },
@@ -954,17 +954,17 @@
    "name": "Tibia.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 7561,
-   "faces": 5627,
-   "voxels": 27738,
+   "vertices": 7690,
+   "faces": 5698,
+   "voxels": 209638,
    "min": [
-    0.03,
-    -0.009,
-    0.049
+    0.032,
+    -0.012,
+    0.041
    ],
    "max": [
-    0.076,
-    0.01,
+    0.091,
+    0.013,
     0.355
    ],
    "notes": "Gray258 anterior, inflated, relief"
@@ -973,17 +973,17 @@
    "name": "Tibia.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 7434,
-   "faces": 5570,
-   "voxels": 27738,
+   "vertices": 7648,
+   "faces": 5680,
+   "voxels": 209638,
    "min": [
-    -0.076,
-    -0.009,
-    0.049
+    -0.091,
+    -0.012,
+    0.041
    ],
    "max": [
-    -0.03,
-    0.01,
+    -0.032,
+    0.013,
     0.355
    ],
    "notes": "Gray258 mirrored"
@@ -992,18 +992,18 @@
    "name": "Tarsals.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 1971,
-   "faces": 1501,
-   "voxels": 11654,
+   "vertices": 1885,
+   "faces": 1579,
+   "voxels": 39248,
    "min": [
-    0.04,
+    0.038,
     -0.061,
     0.0
    ],
    "max": [
-    0.085,
+    0.084,
     0.001,
-    0.016
+    0.042
    ],
    "notes": "Gray268 dorsal, inflated, relief, y-band"
   },
@@ -1011,18 +1011,18 @@
    "name": "Tarsals.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 1966,
-   "faces": 1494,
-   "voxels": 11654,
+   "vertices": 1891,
+   "faces": 1582,
+   "voxels": 39248,
    "min": [
-    -0.085,
+    -0.084,
     -0.061,
     0.0
    ],
    "max": [
-    -0.04,
+    -0.038,
     0.001,
-    0.016
+    0.042
    ],
    "notes": "Gray268 mirrored"
   },
@@ -1030,18 +1030,18 @@
    "name": "Metatarsals.R",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 3034,
-   "faces": 2260,
-   "voxels": 28252,
+   "vertices": 3102,
+   "faces": 2624,
+   "voxels": 97492,
    "min": [
-    0.037,
+    0.035,
     0.001,
     0.0
    ],
    "max": [
-    0.1,
+    0.098,
     0.067,
-    0.022
+    0.056
    ],
    "notes": "Gray268 dorsal, inflated, relief, y-band"
   },
@@ -1049,18 +1049,18 @@
    "name": "Metatarsals.L",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 3017,
-   "faces": 2250,
-   "voxels": 28252,
+   "vertices": 3102,
+   "faces": 2624,
+   "voxels": 97492,
    "min": [
-    -0.1,
+    -0.098,
     0.001,
     0.0
    ],
    "max": [
-    -0.037,
+    -0.035,
     0.067,
-    0.022
+    0.056
    ],
    "notes": "Gray268 mirrored"
   },
@@ -1068,18 +1068,18 @@
    "name": "Phalanges.R_x",
    "region": "LowerLimb.R",
    "material": "Bone",
-   "vertices": 1847,
-   "faces": 1448,
-   "voxels": 7787,
+   "vertices": 3422,
+   "faces": 2778,
+   "voxels": 42100,
    "min": [
-    0.036,
+    0.032,
     0.067,
     0.0
    ],
    "max": [
-    0.104,
+    0.109,
     0.146,
-    0.01
+    0.044
    ],
    "notes": "Gray268 dorsal, inflated, relief, y-band"
   },
@@ -1087,18 +1087,18 @@
    "name": "Phalanges.L_x",
    "region": "LowerLimb.L",
    "material": "Bone",
-   "vertices": 1810,
-   "faces": 1431,
-   "voxels": 7787,
+   "vertices": 3438,
+   "faces": 2785,
+   "voxels": 42100,
    "min": [
-    -0.104,
+    -0.109,
     0.067,
     0.0
    ],
    "max": [
-    -0.036,
+    -0.032,
     0.146,
-    0.01
+    0.044
    ],
    "notes": "Gray268 mirrored"
   }
@@ -1106,17 +1106,17 @@
  "count": 58,
  "bounds": {
   "min": [
-   -0.208,
-   -0.088,
+   -0.205,
+   -0.094,
    0.0
   ],
   "max": [
-   0.208,
+   0.205,
    0.146,
    1.3
   ]
  },
  "voxel_mm": 1.0,
  "target_height_m": 1.3,
- "total_voxels": 4059815
+ "total_voxels": 8059249
 }
