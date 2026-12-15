@@ -177,6 +177,21 @@ def plate_mask_and_image(plate_img, crop, keep_frac=0.10):
                 for (y, x) in c:
                     out[y, x] = True
         sil = out
+    # opening removes thin leader lines and label strokes still attached to bone
+    sil_im = Image.fromarray(sil.astype(np.uint8) * 255)
+    sil_im = sil_im.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
+    sil = np.asarray(sil_im) > 127
+    comps = components(sil)
+    if comps:
+        areas = sorted((len(c) for c in comps), reverse=True)
+        biggest = areas[0]
+        keep_min = max(40, int(biggest * max(0.05, keep_frac * 0.6)))
+        out = np.zeros_like(sil)
+        for c in comps:
+            if len(c) >= keep_min:
+                for (y, x) in c:
+                    out[y, x] = True
+        sil = out
     return img, sil
 
 

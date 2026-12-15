@@ -21,7 +21,7 @@ C1_Z = 1.532
 
 # Skull (Gray 190 anterior, Gray 188 lateral, Gray 194 sagittal)
 CRANIUM_CENTER = (0.0, -0.006, 1.608)
-CRANIUM_RADII = (0.071, 0.099, 0.092)       # x half-width, y half-depth, z half-height
+CRANIUM_RADII = (0.075, 0.099, 0.092)       # x half-width, y half-depth, z half-height
 CRANIUM_THICKNESS = 0.0050
 ORBIT_CENTER_Z = 1.630
 ORBIT_X = 0.032
@@ -96,11 +96,11 @@ RIBS = [
     (5, 0.124, 0.068, 0.078, 1.252, "true"),
     (6, 0.129, 0.075, 0.076, 1.225, "true"),
     (7, 0.132, 0.080, 0.074, 1.198, "true"),
-    (8, 0.128, 0.086, 0.070, 1.165, "false"),
-    (9, 0.122, 0.088, 0.068, 1.135, "false"),
-    (10, 0.113, 0.086, 0.064, 1.106, "false"),
-    (11, 0.100, 0.098, 0.045, 1.112, "floating"),
-    (12, 0.085, 0.078, 0.016, 1.082, "floating"),
+    (8, 0.132, 0.092, 0.070, 1.165, "false"),
+    (9, 0.128, 0.096, 0.068, 1.135, "false"),
+    (10, 0.122, 0.096, 0.064, 1.106, "false"),
+    (11, 0.110, 0.106, 0.045, 1.112, "floating"),
+    (12, 0.096, 0.088, 0.016, 1.082, "floating"),
 ]
 
 # Costal cartilage sternal ends: (n, x, y, z) on the sternum margin
@@ -115,9 +115,9 @@ CARTILAGE_STERNAL = {
 }
 # 8-10 rise medially to the costal margin and join the cartilage above
 CARTILAGE_MARGIN_JOIN = {
-    8: (0.050, 0.084, 1.195),
-    9: (0.055, 0.082, 1.178),
-    10: (0.058, 0.080, 1.160),
+    8: (0.056, 0.084, 1.196),
+    9: (0.064, 0.082, 1.180),
+    10: (0.070, 0.080, 1.162),
 }
 
 # Shoulder girdle and upper limb (Gray 202, 203, 204, 207, 213, 220)

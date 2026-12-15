@@ -161,11 +161,11 @@ def build_patella(sx):
 def build_tibia(sx):
     b = K.Builder("Tibia." + ("R" if sx > 0 else "L"))
     # condyles / plateau (top at z=0.462), blended into one smooth plateau
-    b.add(K.superellipsoid((sx * 0.090, -0.003, 0.446), (0.028, 0.024, 0.016),
+    b.add(K.superellipsoid((sx * 0.090, -0.003, 0.446), (0.031, 0.024, 0.016),
                            e=0.78, segs=20, rings=10))
-    b.add(K.superellipsoid((sx * 0.071, -0.004, 0.447), (0.019, 0.023, 0.014),
+    b.add(K.superellipsoid((sx * 0.068, -0.004, 0.447), (0.021, 0.023, 0.014),
                            e=0.88, segs=20, rings=10))
-    b.add(K.superellipsoid((sx * 0.108, -0.004, 0.447), (0.018, 0.022, 0.014),
+    b.add(K.superellipsoid((sx * 0.112, -0.004, 0.447), (0.021, 0.022, 0.014),
                            e=0.88, segs=20, rings=10))
     # intercondylar eminence
     for dx in (-0.0050, 0.0050):
@@ -186,30 +186,30 @@ def build_tibia(sx):
     b.add(K.vertical_loft(line, [0.023, 0.018, 0.0145, 0.0135, 0.016, 0.020],
                           [0.021, 0.018, 0.016, 0.0155, 0.016, 0.017], n=18, e=0.84))
     # distal end and medial malleolus
-    b.add(K.superellipsoid((sx * 0.090, -0.001, 0.089), (0.022, 0.018, 0.014),
+    b.add(K.superellipsoid((sx * 0.092, -0.001, 0.089), (0.027, 0.018, 0.014),
                            e=0.82, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.071, -0.004, 0.070), (0.009, 0.013, 0.016),
+    b.add(K.superellipsoid((sx * 0.065, -0.004, 0.070), (0.010, 0.014, 0.017),
                            e=0.88, segs=16, rings=10))
     return b
 
 
 def build_fibula(sx):
     b = K.Builder("Fibula." + ("R" if sx > 0 else "L"))
-    b.add(K.superellipsoid((sx * 0.109, -0.008, 0.448), (0.0095, 0.010, 0.012),
+    b.add(K.superellipsoid((sx * 0.115, -0.008, 0.448), (0.011, 0.011, 0.013),
                            e=0.86, segs=16, rings=8))
-    b.add(K.vertical_loft([(sx * 0.109, -0.007, 0.442), (sx * 0.112, -0.005, 0.418)],
-                          [0.0078, 0.0074], [0.0078, 0.0074], n=12, e=0.92))
+    b.add(K.vertical_loft([(sx * 0.115, -0.007, 0.442), (sx * 0.117, -0.005, 0.418)],
+                          [0.0082, 0.0078], [0.0082, 0.0078], n=12, e=0.92))
     line = [
-        (sx * 0.112, -0.005, 0.420),
-        (sx * 0.113, -0.003, 0.340),
-        (sx * 0.111, -0.002, 0.250),
-        (sx * 0.107, -0.003, 0.160),
-        (sx * 0.104, -0.004, 0.092),
-        (sx * 0.104, -0.004, 0.074),
+        (sx * 0.117, -0.005, 0.420),
+        (sx * 0.119, -0.003, 0.340),
+        (sx * 0.117, -0.002, 0.250),
+        (sx * 0.113, -0.003, 0.160),
+        (sx * 0.110, -0.004, 0.092),
+        (sx * 0.110, -0.004, 0.074),
     ]
-    b.add(K.vertical_loft(line, [0.0075, 0.0070, 0.0065, 0.0068, 0.0085, 0.0085],
-                          [0.0078, 0.0072, 0.0066, 0.0069, 0.0088, 0.0092], n=14, e=0.92))
-    b.add(K.superellipsoid((sx * 0.105, -0.006, 0.068), (0.0080, 0.0100, 0.0170),
+    b.add(K.vertical_loft(line, [0.0080, 0.0074, 0.0068, 0.0072, 0.0090, 0.0090],
+                          [0.0082, 0.0076, 0.0070, 0.0073, 0.0092, 0.0096], n=14, e=0.92))
+    b.add(K.superellipsoid((sx * 0.111, -0.006, 0.068), (0.0090, 0.0110, 0.0180),
                            e=0.86, segs=16, rings=10))
     return b
 

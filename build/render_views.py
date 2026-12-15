@@ -73,7 +73,11 @@ def selected_names(sel, objects):
     if sel == "skull":
         return {o.name for o in objects if region_of(o) == "Skull" and o.name != "Hyoid"}
     if sel == "thorax":
-        return {o.name for o in objects if region_of(o) in ("Thorax", "VertebralColumn")}
+        keep_spine = {"T%d" % i for i in range(1, 13)} | {"L1"}
+        return {o.name for o in objects
+                if region_of(o) == "Thorax"
+                or (region_of(o) == "VertebralColumn"
+                    and (o.name in keep_spine or o.name.startswith("Disc_T")))}
     if sel == "pelvis":
         return {o.name for o in objects if o.name in ("OsCoxae.R", "OsCoxae.L", "Sacrum", "Coccyx")}
     if sel == "spine":
