@@ -23,8 +23,8 @@
     "IntervertebralDisc": 23,
     "Enamel": 32
   },
-  "vertices": 108104,
-  "faces": 118442,
+  "vertices": 109488,
+  "faces": 119612,
   "bounds": {
     "min": [
       -0.27051,
@@ -45,17 +45,17 @@
   "joint_report": {
     "skull_bounds": {
       "min": [
-        -0.073,
+        -0.0721,
         -0.1149,
         1.4645
       ],
       "max": [
-        0.073,
+        0.0721,
         0.103,
         1.7
       ],
       "height": 0.2355,
-      "width": 0.146
+      "width": 0.1441
     },
     "femur_R_bounds": {
       "min": [
@@ -71,19 +71,19 @@
     },
     "tibia_R_bounds": {
       "min": [
-        0.052,
+        0.047,
         -0.027,
-        0.054
+        0.053
       ],
       "max": [
-        0.126,
+        0.133,
         0.037,
         0.4645
       ]
     },
     "ribcage": {
       "width": 0.2712,
-      "height": 0.3294,
+      "height": 0.3295,
       "depth": 0.1936
     },
     "spine_z": [
