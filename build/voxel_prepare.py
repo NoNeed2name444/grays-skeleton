@@ -517,7 +517,8 @@ def build_thorax():
         hd = int(round(40 + 32 * math.sin(math.pi * iz / (H - 1))))
         xs = np.where(fm[row])[0]
         if len(xs):
-            occ[xs, cmax - hd:cmax + hd + 1, iz] = True
+            # flat anterior face at +Y; depth grows backward with a barrel profile
+            occ[xs, 2 * cmax - 2 * hd:2 * cmax + 1, iz] = True
     x0 = -(nx // 2)
     y_center = mm(0.005)
     origin = (x0, y_center - cmax, z0)
