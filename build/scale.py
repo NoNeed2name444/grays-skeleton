@@ -21,7 +21,7 @@ C1_Z = 1.532
 
 # Skull (Gray 190 anterior, Gray 188 lateral, Gray 194 sagittal)
 CRANIUM_CENTER = (0.0, -0.006, 1.608)
-CRANIUM_RADII = (0.075, 0.099, 0.092)       # x half-width, y half-depth, z half-height
+CRANIUM_RADII = (0.0735, 0.099, 0.092)     # x half-width, y half-depth, z half-height
 CRANIUM_THICKNESS = 0.0050
 ORBIT_CENTER_Z = 1.630
 ORBIT_X = 0.032

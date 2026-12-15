@@ -289,9 +289,26 @@ def orbit_bowl(cx, cy, cz, rx, rz, depth):
 
 def build_maxilla(sx):
     b = K.Builder("Maxilla." + ("R" if sx > 0 else "L"))
-    # supporting body behind the facial shell, burying the tooth roots
-    b.add(K.superellipsoid((sx * 0.030, 0.060, 1.572), (0.021, 0.020, 0.031),
-                           e=0.78, segs=22, rings=12))
+    # body: sits lateral to the nasal aperture and supports the infraorbital region
+    b.add(K.superellipsoid((sx * 0.032, 0.073, 1.574), (0.019, 0.017, 0.030),
+                           e=0.82, segs=22, rings=12))
+    # frontal process against the nasal bridge
+    b.add(K.superellipsoid((sx * 0.013, 0.079, 1.612), (0.0060, 0.0095, 0.028),
+                           e=0.82, segs=16, rings=10))
+    # zygomatic process joining the cheekbone
+    b.add(K.superellipsoid((sx * 0.048, 0.068, 1.600), (0.017, 0.014, 0.013),
+                           e=0.80, segs=16, rings=10))
+    # infraorbital and medial orbital rim (smooth arc around the socket)
+    rim = [
+        (sx * 0.0510, 0.0805, 1.611),
+        (sx * 0.0440, 0.0840, 1.608),
+        (sx * 0.0320, 0.0860, 1.607),
+        (sx * 0.0200, 0.0870, 1.610),
+        (sx * 0.0135, 0.0875, 1.620),
+    ]
+    b.add(K.sweep(rim, [0.0036, 0.0038, 0.0036, 0.0034, 0.0032],
+                  [0.0038, 0.0040, 0.0038, 0.0036, 0.0034],
+                  up_hint=(0, 0, 1), n=10, per_seg=4))
     # alveolar arch half following the upper teeth and burying their roots
     arch = [
         (sx * 0.0010, 0.0930, 1.547),
@@ -320,9 +337,22 @@ def build_maxilla(sx):
 
 def build_zygomatic(sx):
     b = K.Builder("Zygomatic." + ("R" if sx > 0 else "L"))
-    # supporting cheek body behind the facial shell
-    b.add(K.superellipsoid((sx * 0.054, 0.055, 1.606), (0.012, 0.016, 0.014),
-                           e=0.80, segs=16, rings=10))
+    # cheekbone body
+    b.add(K.superellipsoid((sx * 0.054, 0.064, 1.607), (0.0155, 0.0150, 0.0160),
+                           e=0.80, segs=18, rings=10))
+    # frontal process along the lateral orbit
+    b.add(K.superellipsoid((sx * 0.047, 0.072, 1.630), (0.0070, 0.0080, 0.0150),
+                           e=0.80, segs=14, rings=8, rot=(0, sx * -8, 0)))
+    # lateral orbital rim arc
+    rim = [
+        (sx * 0.0530, 0.0780, 1.638),
+        (sx * 0.0555, 0.0800, 1.628),
+        (sx * 0.0540, 0.0800, 1.618),
+        (sx * 0.0500, 0.0805, 1.611),
+    ]
+    b.add(K.sweep(rim, [0.0034, 0.0038, 0.0036, 0.0034],
+                  [0.0036, 0.0040, 0.0038, 0.0036],
+                  up_hint=(0, 0, 1), n=10, per_seg=4))
     # temporal process (zygomatic arch) standing lateral to the temporal squama
     arch = [
         (sx * 0.059, 0.042, 1.605),
@@ -400,8 +430,20 @@ def build_ethmoid():
 
 
 def build_frontal_extra(b):
-    # The brow and glabella are part of the continuous facial shell added in
-    # build_skull(); nothing separate is needed here.
+    # subtle glabella and smooth supraorbital rims
+    b.add(K.superellipsoid((0.0, 0.094, 1.634), (0.010, 0.0045, 0.008),
+                           e=0.80, segs=14, rings=8))
+    for sx in (-1, 1):
+        rim = [
+            (sx * 0.0115, 0.0870, 1.630),
+            (sx * 0.0150, 0.0890, 1.641),
+            (sx * 0.0320, 0.0895, 1.648),
+            (sx * 0.0460, 0.0850, 1.646),
+            (sx * 0.0530, 0.0780, 1.638),
+        ]
+        b.add(K.sweep(rim, [0.0034, 0.0038, 0.0042, 0.0038, 0.0034],
+                      [0.0036, 0.0040, 0.0044, 0.0040, 0.0036],
+                      up_hint=(0, 0, 1), n=10, per_seg=4))
     return b
 
 
@@ -410,7 +452,7 @@ def build_occipital_extra(b):
         b.add(K.superellipsoid((sx * 0.018, -0.003, 1.545), (0.012, 0.018, 0.0090),
                                e=0.8, segs=14, rings=8, rot=(sx * 4, 0, 0)))
     # external occipital protuberance (embedded in the occipital squama)
-    b.add(K.superellipsoid((0.0, -0.101, 1.574), (0.009, 0.006, 0.011),
+    b.add(K.superellipsoid((0.0, -0.099, 1.576), (0.008, 0.005, 0.010),
                            e=0.8, segs=14, rings=8))
     # basilar part in front of the foramen magnum
     b.add(K.superellipsoid((0.0, 0.010, 1.536), (0.017, 0.024, 0.010),
@@ -419,19 +461,19 @@ def build_occipital_extra(b):
 
 def build_temporal_extra(b, sx):
     # plug the tiny pole opening at the lateral side of the vault
-    b.add(K.superellipsoid((sx * 0.0600, -0.006, 1.608), (0.0015, 0.0035, 0.0035),
+    b.add(K.superellipsoid((sx * 0.0588, -0.006, 1.608), (0.0015, 0.0035, 0.0035),
                            e=0.9, segs=10, rings=6))
     # mastoid process
-    b.add(K.superellipsoid((sx * 0.057, -0.015, 1.537), (0.0085, 0.010, 0.0135),
+    b.add(K.superellipsoid((sx * 0.055, -0.006, 1.535), (0.0080, 0.0100, 0.0130),
                            e=0.88, segs=14, rings=10, rot=(sx * -4, sx * 6, 0)))
     # styloid process
     b.add(K.sweep([(sx * 0.046, 0.010, 1.548), (sx * 0.045, 0.018, 1.522), (sx * 0.044, 0.024, 1.500)],
                   [0.0032, 0.0022, 0.0012], [0.0032, 0.0022, 0.0012],
                   up_hint=(0, 1, 0), n=8, per_seg=4))
     # external acoustic meatus rim
-    b.add(K.tube_ring((sx * 0.0685, -0.010, 1.590), (sx, 0.15, 0.0), 0.0080, 0.0024, segs=18, sides=8))
+    b.add(K.tube_ring((sx * 0.0585, -0.010, 1.590), (sx, 0.15, 0.0), 0.0080, 0.0024, segs=18, sides=8))
     # zygomatic process of the temporal bone
-    b.add(K.sweep([(sx * 0.060, -0.006, 1.601), (sx * 0.062, 0.004, 1.603), (sx * 0.062, 0.012, 1.603)],
+    b.add(K.sweep([(sx * 0.059, -0.006, 1.601), (sx * 0.062, 0.004, 1.603), (sx * 0.062, 0.012, 1.603)],
                   [0.0048, 0.0040, 0.0034], [0.0056, 0.0048, 0.0044],
                   up_hint=(0, 0, 1), n=10, per_seg=4))
 
@@ -596,9 +638,8 @@ def build_ossicles(coll, mats, log):
 
 def build_skull(coll, mats, log):
     vault = build_vault()
-    face = build_face_shell()
 
-    # ---- cranial vault bones (frontal also takes the brow band of the face)
+    # ---- cranial vault bones
     vault_specs = {
         "Frontal": build_frontal_extra,
         "Occipital": build_occipital_extra,
@@ -610,35 +651,16 @@ def build_skull(coll, mats, log):
                 "Temporal.R", "Temporal.L", "Sphenoid"):
         b = K.Builder(reg)
         b.add_mesh(*vault[reg])
-        if reg == "Frontal" and "Frontal" in face:
-            b.add_mesh(*face["Frontal"])
         extra = vault_specs.get(reg)
         if extra is not None:
             extra(b)
         obj = b.make_object(coll, mats["Bone"], smooth=True)
         log.append(obj.name)
 
-    # ---- facial bones: shell patches plus their supporting parts
+    # ---- facial bones (smooth sculpted primitives plus orbital rims)
     for sx, suf in ((1, "R"), (-1, "L")):
-        b = build_maxilla(sx)
-        b.add_mesh(*face["Maxilla." + suf])
-        log.append(b.make_object(coll, mats["Bone"], smooth=True).name)
-
-        b = build_zygomatic(sx)
-        b.add_mesh(*face["Zygomatic." + suf])
-        log.append(b.make_object(coll, mats["Bone"], smooth=True).name)
-
-        b = K.Builder("Nasal." + suf)
-        b.add_mesh(*face["Nasal." + suf])
-        log.append(b.make_object(coll, mats["Bone"], smooth=True).name)
-
-        # lacrimal bone sits in the medial wall of the orbit
-        b = K.Builder("Lacrimal." + suf)
-        b.add(K.superellipsoid((sx * 0.0178, 0.0765, 1.606), (0.0036, 0.0075, 0.0110),
-                               e=0.82, segs=14, rings=8))
-        log.append(b.make_object(coll, mats["Bone"], smooth=True).name)
-
-        for fn in (build_concha, build_palatine):
+        for fn in (build_maxilla, build_zygomatic, build_nasal, build_lacrimal,
+                   build_concha, build_palatine):
             b = fn(sx)
             log.append(b.make_object(coll, mats["Bone"], smooth=True).name)
 
