@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Blender
+      - name: Install Blender and Python image tools
         run: |
           set -e
           sudo apt-get update -qq
@@ -28,20 +28,52 @@ jobs:
           mkdir -p /opt/blender
           tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           /opt/blender/blender --version
+          python3 -m pip install --quiet pillow numpy
 
-      - name: Build skeleton
+      - name: Phase 1 - calibration master
+        run: |
+          mkdir -p out
+          /opt/blender/blender --background --factory-startup \
+            --python build/00_master.py -- --out out/master.blend 2>&1 | tail -20
+
+      - name: Phase 2 - blockout masses
+        run: |
+          /opt/blender/blender --background out/master.blend \
+            --python build/01_blockout.py -- --out out/blockout.blend 2>&1 | tail -20
+
+      - name: Phase 3 - skeleton forms
         run: |
           /opt/blender/blender --background --factory-startup \
-            --python build/build_model.py -- --out out 2>&1 | tail -60
+            --python build/02_forms.py -- --out out/GraysSkeleton.blend 2>&1 | tail -80
           echo "--- build log ---"
           cat out/build_log.txt || true
 
-      - name: Render review views
+      - name: Validate skeleton
         run: |
           /opt/blender/blender --background out/GraysSkeleton.blend \
-            --python build/render_views.py -- --out out/review \
-            --samples 32 --width 1000 --height 1550 2>&1 | tail -40
-          cat out/review/render_log.txt || true
+            --python build/validate.py -- --out out/validation.json 2>&1 | tail -60 || true
+          echo "--- validation ---"
+          cat out/validation.json | head -80 || true
+
+      - name: Render review views (final + blockout)
+        run: |
+          /opt/blender/blender --background out/GraysSkeleton.blend \
+            --python build/render_views.py -- --out out/review/raw --mode final --samples 24 2>&1 | tail -60
+          echo "--- final render log ---"
+          cat out/review/raw/render_log.txt || true
+          /opt/blender/blender --background out/blockout.blend \
+            --python build/render_views.py -- --out out/review/blockout_raw --mode blockout --samples 16 2>&1 | tail -40
+          echo "--- blockout render log ---"
+          cat out/review/blockout_raw/render_log.txt || true
+
+      - name: Compose review sheets and metrics
+        run: |
+          python3 build/compose_review.py --raw out/review/raw \
+            --blockout-raw out/review/blockout_raw --plates reference/plates --out out/review
+          echo "--- final metrics ---"
+          cat out/review/sheets/metrics.json || true
+          echo "--- blockout metrics ---"
+          cat out/review/blockout_sheets/metrics.json || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -59,9 +91,13 @@ jobs:
           cp -f out/GraysSkeleton.glb docs/ 2>/dev/null || true
           cp -f out/parts.json docs/ 2>/dev/null || true
           cp -f out/build_log.txt docs/ 2>/dev/null || true
-          mkdir -p docs/render
+          cp -f out/validation.json docs/ 2>/dev/null || true
+          rm -rf docs/render docs/review
+          mkdir -p docs/render docs/review/blockout
           cp -f out/review/*.png docs/render/ 2>/dev/null || true
-          cp -f out/review/render_log.txt docs/render/ 2>/dev/null || true
+          cp -f out/review/raw/render_log.txt docs/render/ 2>/dev/null || true
+          cp -f out/review/sheets/* docs/review/ 2>/dev/null || true
+          cp -f out/review/blockout_sheets/* docs/review/blockout/ 2>/dev/null || true
           git add -A docs
-          git diff --quiet --cached || git commit -m "Build: skeleton model and review renders"
+          git diff --quiet --cached || git commit -m "Build: plate-measured skeleton, review renders and compare sheets"
           git push
