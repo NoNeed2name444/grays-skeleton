@@ -1,0 +1,71 @@
+== Skull ==
+PART Skull                  Skull          voxels=1411843  mesh= 50128 v/ 38402 f  bbox_mm=(-52..52, -88..88, 1137..1300)
+== Spine ==
+PART C1                     VertebralColumn voxels=  3870  mesh=  1068 v/   814 f  bbox_mm=(-10..11, -17..28, 1164..1181)
+PART C2                     VertebralColumn voxels= 10300  mesh=  1178 v/   916 f  bbox_mm=(-15..16, -23..25, 1149..1164)
+PART C3                     VertebralColumn voxels=  8036  mesh=   980 v/   756 f  bbox_mm=(-14..15, -23..25, 1134..1149)
+PART C4                     VertebralColumn voxels=  6554  mesh=  1046 v/   808 f  bbox_mm=(-14..15, -18..25, 1120..1134)
+PART C5                     VertebralColumn voxels=  8238  mesh=  1298 v/   998 f  bbox_mm=(-15..16, -16..25, 1106..1120)
+PART C6                     VertebralColumn voxels=  6195  mesh=  1314 v/  1016 f  bbox_mm=(-12..13, -22..24, 1092..1106)
+PART C7                     VertebralColumn voxels= 11100  mesh=  1882 v/  1464 f  bbox_mm=(-15..16, -41..21, 1076..1092)
+PART T1                     VertebralColumn voxels= 10613  mesh=  1922 v/  1502 f  bbox_mm=(-15..16, -46..15, 1059..1076)
+PART T2                     VertebralColumn voxels= 10918  mesh=  1974 v/  1542 f  bbox_mm=(-15..16, -49..7, 1042..1059)
+PART T3                     VertebralColumn voxels= 15970  mesh=  2588 v/  2032 f  bbox_mm=(-19..20, -60..-1, 1024..1042)
+PART T4                     VertebralColumn voxels= 15975  mesh=  1934 v/  1498 f  bbox_mm=(-19..20, -66..-7, 1007..1024)
+PART T5                     VertebralColumn voxels= 16738  mesh=  1530 v/  1184 f  bbox_mm=(-19..20, -69..-14, 989..1007)
+PART T6                     VertebralColumn voxels= 12467  mesh=  1348 v/  1020 f  bbox_mm=(-15..16, -70..-10, 971..989)
+PART T7                     VertebralColumn voxels= 11604  mesh=  1654 v/  1282 f  bbox_mm=(-16..17, -72..-10, 954..971)
+PART T8                     VertebralColumn voxels= 12078  mesh=  1474 v/  1130 f  bbox_mm=(-16..17, -72..-15, 936..954)
+PART T9                     VertebralColumn voxels= 10587  mesh=  1092 v/   830 f  bbox_mm=(-16..17, -72..-14, 919..936)
+PART T10                    VertebralColumn voxels= 13517  mesh=  1736 v/  1336 f  bbox_mm=(-17..18, -73..-11, 901..919)
+PART T11                    VertebralColumn voxels= 16649  mesh=  2280 v/  1766 f  bbox_mm=(-18..19, -73..-10, 883..901)
+PART T12                    VertebralColumn voxels= 16659  mesh=  2094 v/  1608 f  bbox_mm=(-18..19, -69..-6, 863..883)
+PART L1                     VertebralColumn voxels= 14733  mesh=  2686 v/  2080 f  bbox_mm=(-14..15, -65..2, 839..863)
+PART L2                     VertebralColumn voxels= 17313  mesh=  2798 v/  2172 f  bbox_mm=(-16..17, -58..16, 814..839)
+PART L3                     VertebralColumn voxels= 14692  mesh=  3224 v/  2490 f  bbox_mm=(-14..15, -52..23, 790..814)
+PART L4                     VertebralColumn voxels= 20079  mesh=  3704 v/  2888 f  bbox_mm=(-16..17, -49..27, 765..790)
+PART L5                     VertebralColumn voxels= 16373  mesh=  2564 v/  1978 f  bbox_mm=(-16..17, -45..27, 743..765)
+== Thorax ==
+PART Thorax                 Thorax         voxels=1550088  mesh= 43963 v/ 31961 f  bbox_mm=(-92..92, -70..79, 827..1077)
+== Pelvis ==
+PART Sacrum                 Pelvis         voxels= 88192  mesh= 14916 v/ 11427 f  bbox_mm=(-31..32, -25..18, 664..771)
+PART Coccyx                 Pelvis         voxels= 12829  mesh=  3885 v/  2975 f  bbox_mm=(-31..32, -13..6, 626..664)
+PART OsCoxae.R              Pelvis         voxels= 81890  mesh= 17392 v/ 13150 f  bbox_mm=(32..119, -19..12, 604..794)
+PART OsCoxae.L              Pelvis         voxels= 58269  mesh= 14709 v/ 11037 f  bbox_mm=(-119..-31, -16..9, 604..792)
+== Scapula ==
+PART Scapula.L              UpperLimb.L    voxels=  7563  mesh=  5499 v/  4184 f  bbox_mm=(-139..-20, -71..-65, 942..1097)
+PART Scapula.R              UpperLimb.R    voxels=  7563  mesh=  5518 v/  4188 f  bbox_mm=(20..139, -71..-65, 942..1097)
+== Clavicles ==
+PART Clavicle.R             UpperLimb.R    voxels=  5004  mesh=   154 v/   110 f  bbox_mm=(17..128, 54..66, 1063..1073)
+PART Clavicle.L             UpperLimb.L    voxels=  5004  mesh=   146 v/   106 f  bbox_mm=(-128..-17, 54..66, 1063..1073)
+== Humerus ==
+PART Humerus.L              UpperLimb.L    voxels= 58356  mesh= 11129 v/  8384 f  bbox_mm=(-174..-107, -14..15, 825..1096)
+PART Humerus.R              UpperLimb.R    voxels= 58356  mesh= 11119 v/  8378 f  bbox_mm=(107..174, -14..15, 825..1096)
+== Forearm ==
+PART Ulna.L                 UpperLimb.L    voxels= 12255  mesh=  3530 v/  2630 f  bbox_mm=(-140..-107, -9..10, 669..854)
+PART Ulna.R                 UpperLimb.R    voxels= 12255  mesh=  3523 v/  2628 f  bbox_mm=(107..140, -9..10, 669..854)
+PART Radius.L               UpperLimb.L    voxels=  9927  mesh=  3290 v/  2473 f  bbox_mm=(-174..-139, -5..6, 632..831)
+PART Radius.R               UpperLimb.R    voxels=  9927  mesh=  3301 v/  2472 f  bbox_mm=(139..174, -5..6, 632..831)
+== Hand ==
+PART Phalanges.R            UpperLimb.R    voxels=  4954  mesh=  1656 v/  1222 f  bbox_mm=(102..207, 1..10, 486..546)
+PART Phalanges.L            UpperLimb.L    voxels=  4954  mesh=  1682 v/  1238 f  bbox_mm=(-207..-102, 1..10, 486..546)
+PART Metacarpals.R          UpperLimb.R    voxels=  3917  mesh=  1245 v/   919 f  bbox_mm=(108..208, 2..9, 546..576)
+PART Metacarpals.L          UpperLimb.L    voxels=  3917  mesh=  1237 v/   914 f  bbox_mm=(-208..-108, 2..9, 546..576)
+PART Carpals.R              UpperLimb.R    voxels= 24160  mesh=  5619 v/  4142 f  bbox_mm=(112..204, -5..16, 576..641)
+PART Carpals.L              UpperLimb.L    voxels= 24160  mesh=  5590 v/  4114 f  bbox_mm=(-204..-112, -5..16, 576..641)
+== Femur ==
+PART Femur.R                LowerLimb.R    voxels= 48547  mesh= 12494 v/  9452 f  bbox_mm=(40..112, -14..11, 359..729)
+PART Femur.L                LowerLimb.L    voxels= 48547  mesh= 12420 v/  9416 f  bbox_mm=(-112..-40, -14..11, 359..729)
+== Leg ==
+PART Fibula.R               LowerLimb.R    voxels= 27609  mesh=  5945 v/  4463 f  bbox_mm=(76..108, -10..10, 41..353)
+PART Fibula.L               LowerLimb.L    voxels= 27609  mesh=  5950 v/  4460 f  bbox_mm=(-108..-76, -10..10, 41..353)
+PART Tibia.R                LowerLimb.R    voxels= 27738  mesh=  7561 v/  5627 f  bbox_mm=(30..76, -9..10, 49..355)
+PART Tibia.L                LowerLimb.L    voxels= 27738  mesh=  7434 v/  5570 f  bbox_mm=(-76..-30, -9..10, 49..355)
+== Foot ==
+PART Tarsals.R              LowerLimb.R    voxels= 11654  mesh=  1971 v/  1501 f  bbox_mm=(40..85, -61..1, 0..16)
+PART Tarsals.L              LowerLimb.L    voxels= 11654  mesh=  1966 v/  1494 f  bbox_mm=(-85..-40, -61..1, 0..16)
+PART Metatarsals.R          LowerLimb.R    voxels= 28252  mesh=  3034 v/  2260 f  bbox_mm=(37..100, 1..67, 0..22)
+PART Metatarsals.L          LowerLimb.L    voxels= 28252  mesh=  3017 v/  2250 f  bbox_mm=(-100..-37, 1..67, 0..22)
+PART Phalanges.R            LowerLimb.R    voxels=  7787  mesh=  1847 v/  1448 f  bbox_mm=(36..104, 67..146, 0..10)
+PART Phalanges.L            LowerLimb.L    voxels=  7787  mesh=  1810 v/  1431 f  bbox_mm=(-104..-36, 67..146, 0..10)
+VOXEL BUILD: 58 parts, 4059815 voxels, 320048 verts, 241536 quads

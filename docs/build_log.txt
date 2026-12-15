@@ -1,15 +1,66 @@
-Gray's Skeleton build  2026-12-15 19:26 UTC
-subject SK_GraysSkeleton_Rig  height 1.700 m  units metres  Z up, +Y anterior, +X right
-plate set: Gray's Anatomy (1918), reference/plates/
-OK    Skull             61 objects
-OK    VertebralColumn   49 objects
-OK    Thorax            45 objects
-OK    UpperLimb.R       32 objects
-OK    UpperLimb.L       32 objects
-OK    Pelvis             2 objects
-OK    LowerLimb.R       30 objects
-OK    LowerLimb.L       30 objects
-TOTAL 281 objects, 109164 vertices, 119646 faces
-BOUNDS min (-0.2705, -0.1150, 0.0020)  max (0.2705, 0.1932, 1.7000)
-HEIGHT 1.6980 m   WIDTH 0.5410 m   DEPTH 0.3082 m
+Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-15 20:05 UTC
+target height 1.300 m, voxel size 1.0 mm, origin ground between feet
+shading: flat-shaded greedy mesh of 1 mm cubes, plate-derived occupancy
+OK    Skull          Skull                  voxels=1411843  verts= 50128  faces= 38402
+OK    VertebralColumn C1                     voxels=  3870  verts=  1068  faces=   814
+OK    VertebralColumn C2                     voxels= 10300  verts=  1178  faces=   916
+OK    VertebralColumn C3                     voxels=  8036  verts=   980  faces=   756
+OK    VertebralColumn C4                     voxels=  6554  verts=  1046  faces=   808
+OK    VertebralColumn C5                     voxels=  8238  verts=  1298  faces=   998
+OK    VertebralColumn C6                     voxels=  6195  verts=  1314  faces=  1016
+OK    VertebralColumn C7                     voxels= 11100  verts=  1882  faces=  1464
+OK    VertebralColumn T1                     voxels= 10613  verts=  1922  faces=  1502
+OK    VertebralColumn T2                     voxels= 10918  verts=  1974  faces=  1542
+OK    VertebralColumn T3                     voxels= 15970  verts=  2588  faces=  2032
+OK    VertebralColumn T4                     voxels= 15975  verts=  1934  faces=  1498
+OK    VertebralColumn T5                     voxels= 16738  verts=  1530  faces=  1184
+OK    VertebralColumn T6                     voxels= 12467  verts=  1348  faces=  1020
+OK    VertebralColumn T7                     voxels= 11604  verts=  1654  faces=  1282
+OK    VertebralColumn T8                     voxels= 12078  verts=  1474  faces=  1130
+OK    VertebralColumn T9                     voxels= 10587  verts=  1092  faces=   830
+OK    VertebralColumn T10                    voxels= 13517  verts=  1736  faces=  1336
+OK    VertebralColumn T11                    voxels= 16649  verts=  2280  faces=  1766
+OK    VertebralColumn T12                    voxels= 16659  verts=  2094  faces=  1608
+OK    VertebralColumn L1                     voxels= 14733  verts=  2686  faces=  2080
+OK    VertebralColumn L2                     voxels= 17313  verts=  2798  faces=  2172
+OK    VertebralColumn L3                     voxels= 14692  verts=  3224  faces=  2490
+OK    VertebralColumn L4                     voxels= 20079  verts=  3704  faces=  2888
+OK    VertebralColumn L5                     voxels= 16373  verts=  2564  faces=  1978
+OK    Thorax         Thorax                 voxels=1550088  verts= 43963  faces= 31961
+OK    Pelvis         Sacrum                 voxels= 88192  verts= 14916  faces= 11427
+OK    Pelvis         Coccyx                 voxels= 12829  verts=  3885  faces=  2975
+OK    Pelvis         OsCoxae.R              voxels= 81890  verts= 17392  faces= 13150
+OK    Pelvis         OsCoxae.L              voxels= 58269  verts= 14709  faces= 11037
+OK    UpperLimb.L    Scapula.L              voxels=  7563  verts=  5499  faces=  4184
+OK    UpperLimb.R    Scapula.R              voxels=  7563  verts=  5518  faces=  4188
+OK    UpperLimb.R    Clavicle.R             voxels=  5004  verts=   154  faces=   110
+OK    UpperLimb.L    Clavicle.L             voxels=  5004  verts=   146  faces=   106
+OK    UpperLimb.L    Humerus.L              voxels= 58356  verts= 11129  faces=  8384
+OK    UpperLimb.R    Humerus.R              voxels= 58356  verts= 11119  faces=  8378
+OK    UpperLimb.L    Ulna.L                 voxels= 12255  verts=  3530  faces=  2630
+OK    UpperLimb.R    Ulna.R                 voxels= 12255  verts=  3523  faces=  2628
+OK    UpperLimb.L    Radius.L               voxels=  9927  verts=  3290  faces=  2473
+OK    UpperLimb.R    Radius.R               voxels=  9927  verts=  3301  faces=  2472
+OK    UpperLimb.R    Phalanges.R            voxels=  4954  verts=  1656  faces=  1222
+OK    UpperLimb.L    Phalanges.L            voxels=  4954  verts=  1682  faces=  1238
+OK    UpperLimb.R    Metacarpals.R          voxels=  3917  verts=  1245  faces=   919
+OK    UpperLimb.L    Metacarpals.L          voxels=  3917  verts=  1237  faces=   914
+OK    UpperLimb.R    Carpals.R              voxels= 24160  verts=  5619  faces=  4142
+OK    UpperLimb.L    Carpals.L              voxels= 24160  verts=  5590  faces=  4114
+OK    LowerLimb.R    Femur.R                voxels= 48547  verts= 12494  faces=  9452
+OK    LowerLimb.L    Femur.L                voxels= 48547  verts= 12420  faces=  9416
+OK    LowerLimb.R    Fibula.R               voxels= 27609  verts=  5945  faces=  4463
+OK    LowerLimb.L    Fibula.L               voxels= 27609  verts=  5950  faces=  4460
+OK    LowerLimb.R    Tibia.R                voxels= 27738  verts=  7561  faces=  5627
+OK    LowerLimb.L    Tibia.L                voxels= 27738  verts=  7434  faces=  5570
+OK    LowerLimb.R    Tarsals.R              voxels= 11654  verts=  1971  faces=  1501
+OK    LowerLimb.L    Tarsals.L              voxels= 11654  verts=  1966  faces=  1494
+OK    LowerLimb.R    Metatarsals.R          voxels= 28252  verts=  3034  faces=  2260
+OK    LowerLimb.L    Metatarsals.L          voxels= 28252  verts=  3017  faces=  2250
+OK    LowerLimb.R    Phalanges.R_x          voxels=  7787  verts=  1847  faces=  1448
+OK    LowerLimb.L    Phalanges.L_x          voxels=  7787  verts=  1810  faces=  1431
+TOTAL 58 objects, 4059815 voxels, 320048 vertices, 241536 faces
+BOUNDS min (-0.2080, -0.0880, 0.0000) max (0.2080, 0.1460, 1.3000)
+HEIGHT 1.3000 m  WIDTH 0.4160 m  DEPTH 0.2340 m
+VOXEL SIZE 1.0 mm; all vertices on the 1 mm grid; faces axis-aligned
 GLB written: /home/runner/work/grays-skeleton/grays-skeleton/out/GraysSkeleton.glb
