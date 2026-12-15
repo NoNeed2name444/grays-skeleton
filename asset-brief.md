@@ -48,9 +48,10 @@ PROPORTIONS Ratios measured from the cleaned plate silhouettes (labels and leade
            Overall segment lengths against the 1.70 m stature: femur 0.253, tibia 0.236, humerus 0.190,
            radius 0.146, hand 0.119, foot 0.159, skull height 0.126, spine 0.415.
 PARTS      Skull (61 objects): Frontal, Parietal.R/L, Occipital, Temporal.R/L, Sphenoid (vault shell patches with
-           suture-thickness walls), a continuous facial shell with real orbital and nasal openings split into
-           Maxilla.R/L, Zygomatic.R/L, Nasal.R/L, plus Lacrimal.R/L, InferiorConcha.R/L, Vomer, Palatine.R/L,
-           Ethmoid, Mandible, Hyoid, Malleus/Incus/Stapes.R/L, and 32 individual teeth.
+           suture-thickness walls and temporal fossa), Maxilla.R/L, Zygomatic.R/L, Nasal.R/L, Lacrimal.R/L,
+           InferiorConcha.R/L, Vomer, Palatine.R/L, Ethmoid, Mandible, Hyoid, Malleus/Incus/Stapes.R/L, and 32
+           individual teeth. Maxilla, zygomatic and frontal bones carry smooth orbital rim arcs around recessed
+           orbital cavities; the piriform nasal aperture is open between the maxillae below the nasal bones.
            VertebralColumn (49): C1-C7, T1-T12, L1-L5, Sacrum, Coccyx, 23 intervertebral discs (Disc_C2_C3 ... Disc_L5_S1).
            Thorax (45): Sternum, 12 pairs of ribs (Rib.01.R ... Rib.12.L), 10 pairs of costal cartilages.
            UpperLimb.R/L (32 each): Clavicle, Scapula, Humerus, Radius, Ulna, 8 carpals, 5 metacarpals, 14 phalanges.
@@ -63,7 +64,8 @@ ARTICULATION Rigid anatomical study pose, no armature. Every bone remains a sepa
 INFERRED   - The plate set is regional, not a full articulated skeleton sheet: joint levels, standing posture, overall 1.70 m scale, arm hang and foot spacing come from standard adult anthropometry and are inferred.
            - Surfaces shown only in one view (e.g. scapula costal surface, femoral linea aspera, palate, occipital base) are inferred from generic anatomy and mirrored where appropriate.
            - Skull lateral length/height is built at ~1.0 instead of the plate's 1.07: the engraving exaggerates prognathism relative to craniometric means; the plate value is recorded as a deliberate deviation.
-           - Nasal and lacrimal bones, orbital walls and palate are simplified; the face is a single plate-thickness shell split along sutures, not voxel-thick cancellous bone.
+           - Nasal and lacrimal bones, orbital walls and palate are simplified; facial bones are smooth sculpted
+             volumes with recessed orbital cavities, not voxel-thick cancellous bone.
            - Sacral foramina are not cut as holes; ribs 11-12 are simplified floating tips; costal cartilages 8-10 join the costal margin by overlap rather than a fused synchondrosis.
            - Auditory ossicles are modelled as small named bones inside the middle ear region, not visible externally.
            - Left/right symmetry is enforced: paired bones are generated from one measurement set, so no normal asymmetry exists.

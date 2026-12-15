@@ -289,26 +289,15 @@ def orbit_bowl(cx, cy, cz, rx, rz, depth):
 
 def build_maxilla(sx):
     b = K.Builder("Maxilla." + ("R" if sx > 0 else "L"))
-    # body: sits lateral to the nasal aperture and supports the infraorbital region
-    b.add(K.superellipsoid((sx * 0.032, 0.073, 1.574), (0.019, 0.017, 0.030),
-                           e=0.82, segs=22, rings=12))
+    # body: lateral to the nasal aperture, its upper border forming the orbital floor
+    b.add(K.superellipsoid((sx * 0.031, 0.071, 1.576), (0.018, 0.015, 0.036),
+                           e=0.86, segs=22, rings=12))
     # frontal process against the nasal bridge
-    b.add(K.superellipsoid((sx * 0.013, 0.079, 1.612), (0.0060, 0.0095, 0.028),
-                           e=0.82, segs=16, rings=10))
+    b.add(K.superellipsoid((sx * 0.014, 0.080, 1.612), (0.0052, 0.0090, 0.026),
+                           e=0.84, segs=16, rings=10))
     # zygomatic process joining the cheekbone
-    b.add(K.superellipsoid((sx * 0.048, 0.068, 1.600), (0.017, 0.014, 0.013),
-                           e=0.80, segs=16, rings=10))
-    # infraorbital and medial orbital rim (smooth arc around the socket)
-    rim = [
-        (sx * 0.0510, 0.0805, 1.611),
-        (sx * 0.0440, 0.0840, 1.608),
-        (sx * 0.0320, 0.0860, 1.607),
-        (sx * 0.0200, 0.0870, 1.610),
-        (sx * 0.0135, 0.0875, 1.620),
-    ]
-    b.add(K.sweep(rim, [0.0036, 0.0038, 0.0036, 0.0034, 0.0032],
-                  [0.0038, 0.0040, 0.0038, 0.0036, 0.0034],
-                  up_hint=(0, 0, 1), n=10, per_seg=4))
+    b.add(K.superellipsoid((sx * 0.047, 0.067, 1.599), (0.015, 0.013, 0.012),
+                           e=0.82, segs=16, rings=10))
     # alveolar arch half following the upper teeth and burying their roots
     arch = [
         (sx * 0.0010, 0.0930, 1.547),
@@ -338,21 +327,8 @@ def build_maxilla(sx):
 def build_zygomatic(sx):
     b = K.Builder("Zygomatic." + ("R" if sx > 0 else "L"))
     # cheekbone body
-    b.add(K.superellipsoid((sx * 0.054, 0.064, 1.607), (0.0155, 0.0150, 0.0160),
-                           e=0.80, segs=18, rings=10))
-    # frontal process along the lateral orbit
-    b.add(K.superellipsoid((sx * 0.047, 0.072, 1.630), (0.0070, 0.0080, 0.0150),
-                           e=0.80, segs=14, rings=8, rot=(0, sx * -8, 0)))
-    # lateral orbital rim arc
-    rim = [
-        (sx * 0.0530, 0.0780, 1.638),
-        (sx * 0.0555, 0.0800, 1.628),
-        (sx * 0.0540, 0.0800, 1.618),
-        (sx * 0.0500, 0.0805, 1.611),
-    ]
-    b.add(K.sweep(rim, [0.0034, 0.0038, 0.0036, 0.0034],
-                  [0.0036, 0.0040, 0.0038, 0.0036],
-                  up_hint=(0, 0, 1), n=10, per_seg=4))
+    b.add(K.superellipsoid((sx * 0.053, 0.063, 1.607), (0.0130, 0.0135, 0.0145),
+                           e=0.82, segs=18, rings=10))
     # temporal process (zygomatic arch) standing lateral to the temporal squama
     arch = [
         (sx * 0.059, 0.042, 1.605),
@@ -370,16 +346,16 @@ def build_nasal(sx):
     b = K.Builder("Nasal." + ("R" if sx > 0 else "L"))
     line = [
         (sx * 0.0035, 0.0905, 1.620),
-        (sx * 0.0065, 0.0940, 1.607),
-        (sx * 0.0100, 0.0965, 1.593),
+        (sx * 0.0060, 0.0935, 1.610),
+        (sx * 0.0085, 0.0955, 1.600),
     ]
-    b.add(K.vertical_loft(line, [0.0048, 0.0065, 0.0080], [0.0028, 0.0032, 0.0036], n=12, e=0.85))
+    b.add(K.vertical_loft(line, [0.0045, 0.0058, 0.0070], [0.0026, 0.0030, 0.0034], n=12, e=0.85))
     return b
 
 
 def build_lacrimal(sx):
     b = K.Builder("Lacrimal." + ("R" if sx > 0 else "L"))
-    b.add(K.superellipsoid((sx * 0.0200, 0.0765, 1.607), (0.0040, 0.0075, 0.0110),
+    b.add(K.superellipsoid((sx * 0.0195, 0.0765, 1.606), (0.0035, 0.0070, 0.0100),
                            e=0.80, segs=12, rings=8))
     return b
 
@@ -430,20 +406,8 @@ def build_ethmoid():
 
 
 def build_frontal_extra(b):
-    # subtle glabella and smooth supraorbital rims
-    b.add(K.superellipsoid((0.0, 0.094, 1.634), (0.010, 0.0045, 0.008),
-                           e=0.80, segs=14, rings=8))
-    for sx in (-1, 1):
-        rim = [
-            (sx * 0.0115, 0.0870, 1.630),
-            (sx * 0.0150, 0.0890, 1.641),
-            (sx * 0.0320, 0.0895, 1.648),
-            (sx * 0.0460, 0.0850, 1.646),
-            (sx * 0.0530, 0.0780, 1.638),
-        ]
-        b.add(K.sweep(rim, [0.0034, 0.0038, 0.0042, 0.0038, 0.0034],
-                      [0.0036, 0.0040, 0.0044, 0.0040, 0.0036],
-                      up_hint=(0, 0, 1), n=10, per_seg=4))
+    # The brow is formed by the lower edge of the frontal vault patch; no
+    # separate tube ridges are added (they read as goggles on the smooth skull).
     return b
 
 
@@ -463,8 +427,8 @@ def build_temporal_extra(b, sx):
     # plug the tiny pole opening at the lateral side of the vault
     b.add(K.superellipsoid((sx * 0.0588, -0.006, 1.608), (0.0015, 0.0035, 0.0035),
                            e=0.9, segs=10, rings=6))
-    # mastoid process
-    b.add(K.superellipsoid((sx * 0.055, -0.006, 1.535), (0.0080, 0.0100, 0.0130),
+    # mastoid process (small, tucked behind the mandibular ramus)
+    b.add(K.superellipsoid((sx * 0.049, -0.006, 1.540), (0.0060, 0.0090, 0.0110),
                            e=0.88, segs=14, rings=10, rot=(sx * -4, sx * 6, 0)))
     # styloid process
     b.add(K.sweep([(sx * 0.046, 0.010, 1.548), (sx * 0.045, 0.018, 1.522), (sx * 0.044, 0.024, 1.500)],
@@ -489,8 +453,8 @@ def build_sphenoid_extra(b):
         # pterygoid plates
         b.add(K.superellipsoid((sx * 0.014, 0.038, 1.552), (0.0032, 0.009, 0.019),
                                e=0.6, segs=10, rings=8))
-        # orbital cavity, opening just behind the facial shell
-        b.add(orbit_bowl(sx * 0.0325, 0.069, 1.629, 0.0215, 0.0185, 0.028))
+        # orbital cavity, recessed behind the brow, cheek and maxilla
+        b.add(orbit_bowl(sx * 0.0325, 0.058, 1.629, 0.0205, 0.0178, 0.026))
 
 
 def build_mandible():

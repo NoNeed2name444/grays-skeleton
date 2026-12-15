@@ -24,8 +24,8 @@ objects in total).
     build/02_forms.py              assembles the final skeleton, writes .blend,
                                    .glb, parts.json, build_log.txt
     build/forms_skull.py           cranial vault patches with sutures, facial
-                                   shell with orbital and nasal openings,
-                                   mandible, hyoid, ossicles, 32 teeth
+                                   bones with smooth orbital rims and open nasal
+                                   aperture, mandible, hyoid, ossicles, 32 teeth
     build/forms_spine.py           C1-L5, sacrum, coccyx, 23 discs
     build/forms_thorax.py          sternum, 24 ribs, 20 costal cartilages
     build/forms_upper.py           clavicle, scapula, humerus, radius, ulna,
