@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 import geo  # noqa: E402
 import anatomy_axial  # noqa: E402
@@ -128,12 +129,17 @@ def main():
     for ob in built:
         if ob.name not in bpy.data.objects:
             continue
+        coords = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+        mins = [min(c[i] for c in coords) for i in range(3)]
+        maxs = [max(c[i] for c in coords) for i in range(3)]
         index.append({
             "name": ob.name,
             "region": ob.users_collection[0].name if ob.users_collection else "",
             "material": ob.data.materials[0].name if ob.data.materials else "",
             "vertices": len(ob.data.vertices),
             "faces": len(ob.data.polygons),
+            "min": [round(v, 3) for v in mins],
+            "max": [round(v, 3) for v in maxs],
         })
 
     total_v = sum(i["vertices"] for i in index)
