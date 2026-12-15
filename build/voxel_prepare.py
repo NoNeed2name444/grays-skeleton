@@ -47,7 +47,7 @@ def mm(v):
 # plate cleaning (mask + gray + enclosed holes)
 # ---------------------------------------------------------------------------
 
-def clean_plate(key):
+def clean_plate(key, holes="none"):
     plate_name, crop, keep_frac = CR.PLATES[key]
     path = os.path.join(PLATES_DIR, plate_name)
     img = Image.open(path).convert("RGB")
@@ -83,16 +83,27 @@ def clean_plate(key):
             bg_seen[y, x + 1] = True; q.append((y, x + 1))
     filled = ~bg_seen[1:-1, 1:-1]
     enclosed = filled & ~fg
-    # large enclosed white regions are real holes (e.g. obturator foramen)
-    hole_lab, n_holes = ndimage.label(enclosed)
-    holes = np.zeros_like(enclosed)
-    if n_holes:
-        sizes = ndimage.sum(enclosed, hole_lab, range(1, n_holes + 1))
-        min_hole = max(60, int(filled.size * 0.0018))
-        for i, sz in enumerate(sizes, start=1):
-            if sz >= min_hole:
-                holes |= hole_lab == i
-    sil = filled & ~holes
+    holes_mask = np.zeros_like(enclosed)
+    if holes != "none":
+        hole_lab, n_holes = ndimage.label(enclosed)
+        if n_holes:
+            sizes = ndimage.sum(enclosed, hole_lab, range(1, n_holes + 1))
+            if holes == "all":
+                min_hole = max(60, int(filled.size * 0.0018))
+                keep = [i + 1 for i, sz in enumerate(sizes) if sz >= min_hole]
+            else:  # "two": the two largest enclosed white pockets in the lower half
+                cands = []
+                for i, sz in enumerate(sizes, start=1):
+                    if sz < max(80, int(filled.size * 0.001)):
+                        continue
+                    ys, xs = np.where(hole_lab == i)
+                    if ys.mean() > 0.45 * h:
+                        cands.append((float(sz), i))
+                cands.sort(reverse=True)
+                keep = [i for _, i in cands[:2]]
+            for i in keep:
+                holes_mask |= hole_lab == i
+    sil = filled & ~holes_mask
     # component filter + opening (drops labels and leader lines)
     lab, n = ndimage.label(sil)
     if n:
@@ -116,7 +127,7 @@ def clean_plate(key):
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     sil_t = sil[y0:y1, x0:x1]
     gray_t = np.clip(gray[y0:y1, x0:x1] / 255.0, 0.0, 1.0)
-    holes_t = holes[y0:y1, x0:x1]
+    holes_t = holes_mask[y0:y1, x0:x1]
     img_t = img.crop((int(x0), int(y0), int(x1), int(y1)))
     return {"sil": sil_t, "gray": gray_t, "img": img_t, "holes": holes_t}
 
@@ -495,23 +506,18 @@ def build_spine():
 
 def build_thorax():
     print("== Thorax ==")
-    ant = clean_plate("thorax_anterior")
-    post = clean_plate("thorax_posterior")
+    ant = clean_plate("thorax_anterior", holes="all")
     lat = clean_plate("thorax_lateral")
     H = 250
     z0 = mm(1.082)
     nx = max(60, int(round(H * ant["sil"].shape[1] / ant["sil"].shape[0])))
     ny = max(60, int(round(H * lat["sil"].shape[1] / lat["sil"].shape[0])))
     fm = resize_mask(ant["sil"], H, nx)[:, ::-1]      # col -> ix (+X)
-    pm = resize_mask(post["sil"], H, nx)              # posterior col -> +X directly
-    sm = resize_mask(lat["sil"], H, ny)               # lateral col -> +Y anterior right
+    sm = resize_mask(lat["sil"], H, ny)               # lateral col -> +Y anterior
     occ = np.zeros((nx, ny, H), dtype=bool)
     for iz in range(H):
         row = H - 1 - iz
-        plane = fm[row, :, None] & pm[row, :, None] & sm[row, None, :]
-        occ[:, :, iz] = plane
-    gfront = resize_gray(ant["gray"], H, nx, flip_x=True)[::-1, :]
-    carve_relief_front_y(occ, gfront, max_carve=6)
+        occ[:, :, iz] = fm[row, :, None] & sm[row, None, :]
     x0 = -(nx // 2)
     y_center = mm(0.005)
     origin = (x0, y_center - ny // 2, z0)
@@ -521,7 +527,7 @@ def build_thorax():
     if not comps:
         return
     if len(comps) == 1:
-        add_part("Thorax", "Thorax", comps[0][1], origin, "3-view visual hull")
+        add_part("Thorax", "Thorax", comps[0][1], origin, "front+side visual hull")
         return
     # name components by position
     rib_centers = []
@@ -536,21 +542,18 @@ def build_thorax():
         cz = float(idx[:, 2].mean()) + origin[2]
         side = "R" if cx > 0 else "L"
         if abs(cx) < mm(0.018):
-            if cy > 0:
-                base = "Sternum"
-            else:
-                base = "ThoracicSpine"
+            base = "Sternum" if cy > 0 else "ThoracicSpine"
         else:
             k = int(np.argmin([abs(cz - c) for c in rib_centers])) + 1
             base = "Rib.%02d.%s" % (k, side)
         used[base] = used.get(base, 0) + 1
         name = base if used[base] == 1 else "%s.%d" % (base, used[base])
-        add_part(name, "Thorax", mask, origin, "3-view visual hull component")
+        add_part(name, "Thorax", mask, origin, "front+side visual hull component")
 
 
 def build_pelvis():
     print("== Pelvis ==")
-    plate = clean_plate("pelvis")
+    plate = clean_plate("pelvis", holes="two")
     H = 190
     z0 = mm(0.790)
     W = max(60, int(round(H * plate["sil"].shape[1] / plate["sil"].shape[0])))
@@ -567,7 +570,10 @@ def build_pelvis():
         z = H - 1 - int(row)
         h = int(half[row, ix])
         occ[ix, cmax - h:cmax + h + 1, z] = True
-    carve_relief_front_y(occ, gray[::-1, :], max_carve=8)
+    carve_relief_front_y(occ, gray[::-1, :], max_carve=2)
+    # force perfect left/right symmetry: mirror the +X half onto -X
+    for k in range(W // 2):
+        occ[k, :, :] = occ[W - 1 - k, :, :]
     origin = (-(W // 2), mm(-0.005) - cmax, z0)
     # split: central sacrum/coccyx, lateral hip bones
     xs = np.arange(W) + origin[0]
@@ -591,11 +597,11 @@ def build_scapula():
     plate = clean_plate("scapula_left")
     H = 155
     W = max(20, int(round(H * plate["sil"].shape[1] / plate["sil"].shape[0])))
-    occ, info = inflate_plate(plate, H, W, depth_k=0.20, base=1, max_half=7,
-                              relief=5, carve_face="-y", flip_x=False)
+    occ, info = inflate_plate(plate, H, W, depth_k=0.35, base=1, max_half=12,
+                              relief=0, carve_face="-y", flip_x=False)
     ny = occ.shape[1]
     x_left = -mm(0.105) - W // 2
-    y_center = mm(-0.090)
+    y_center = -mm(0.107)
     z0 = mm(1.232)
     origin = (x_left, y_center - ny // 2, z0)
     add_part("Scapula.L", "UpperLimb.L", occ, origin, "Gray203 posterior, inflated, relief")
@@ -610,7 +616,7 @@ def build_humerus():
     H = mm(1.433) - mm(1.079)
     W = max(20, int(round(H * plate["sil"].shape[1] / plate["sil"].shape[0])))
     occ, info = inflate_plate(plate, H, W, depth_k=0.8, base=1, max_half=14,
-                              relief=6, carve_face="+y")
+                              relief=0, carve_face="+y")
     ny = occ.shape[1]
     origin = (-mm(0.185) - W // 2, mm(0.000) - ny // 2, mm(1.079))
     add_part("Humerus.L", "UpperLimb.L", occ, origin, "Gray207 anterior, inflated, relief")
@@ -650,7 +656,7 @@ def build_forearm():
     for nm, sil_m, mir_name in (("Ulna.L", left_sil, "Ulna.R"), ("Radius.L", right_sil, "Radius.R")):
         sub = {"sil": sil_m, "gray": plate["gray"]}
         occ, info = inflate_plate(sub, H, W, depth_k=0.7, base=1, max_half=max_half,
-                                  relief=5, carve_face="+y")
+                                  relief=0, carve_face="+y")
         origin = (-mm(0.185) - W // 2, mm(0.000) - ny // 2, mm(0.826))
         add_part(nm, "UpperLimb.L", occ, origin, "Gray213 anterior, inflated, relief")
         occ_m = occ[::-1, :, :]
@@ -683,8 +689,8 @@ def build_hand():
     H = mm(0.838) - mm(0.635)
     W = max(20, int(round(H * plate["sil"].shape[1] / plate["sil"].shape[0])))
     # bands from bottom: phalanges, metacarpals, carpals
-    bands = [(0.00, 0.39, "Phalanges"), (0.39, 0.58, "Metacarpals"), (0.58, 1.00, "Carpals")]
-    _band_split_plate("hand_right", H, W, bands, depth_k=0.55, max_half=10, relief=4,
+    bands = [(0.00, 0.52, "Phalanges"), (0.52, 0.78, "Metacarpals"), (0.78, 1.00, "Carpals")]
+    _band_split_plate("hand_right", H, W, bands, depth_k=0.55, max_half=10, relief=0,
                       x_center=mm(0.203), y_center=mm(0.006), z0=mm(0.635),
                       region="UpperLimb.R", suffix=".R", mirror_region="UpperLimb.L",
                       mirror_suffix=".L", names_right=None)
@@ -696,7 +702,7 @@ def build_femur():
     H = mm(0.953) - mm(0.470)
     W = max(20, int(round(H * plate["sil"].shape[1] / plate["sil"].shape[0])))
     occ, info = inflate_plate(plate, H, W, depth_k=0.8, base=1, max_half=15,
-                              relief=6, carve_face="+y")
+                              relief=0, carve_face="+y")
     ny = occ.shape[1]
     origin = (mm(0.099) - W // 2, mm(-0.002) - ny // 2, mm(0.470))
     add_part("Femur.R", "LowerLimb.R", occ, origin, "Gray244 anterior, inflated, relief")
@@ -716,7 +722,7 @@ def build_leg():
     for nm, sil_m, mir in (("Fibula.R", left_sil, "Fibula.L"), ("Tibia.R", right_sil, "Tibia.L")):
         sub = {"sil": sil_m, "gray": plate["gray"]}
         occ, info = inflate_plate(sub, H, W, depth_k=0.7, base=1, max_half=max_half,
-                                  relief=5, carve_face="+y")
+                                  relief=0, carve_face="+y")
         origin = (mm(0.090) - W // 2, mm(0.000) - ny // 2, mm(0.053))
         add_part(nm, "LowerLimb.R", occ, origin, "Gray258 anterior, inflated, relief")
         occ_m = occ[::-1, :, :]
@@ -738,22 +744,15 @@ def build_foot():
     # rows: top row = heel (posterior) -> iy increases anterior along rows
     dt = ndimage.distance_transform_edt(sil)
     max_h = 28
-    height = np.clip(np.round(0.45 * dt + 2), 2, max_h).astype(np.int32)
+    height = np.clip(np.round(0.95 * dt + 2), 2, max_h).astype(np.int32)
     nz = 2 * max_h
     occ = np.zeros((W, ny, nz), dtype=bool)
     # plate row 0 (heel) maps to posterior: our local y index 0 = posterior
-    d = ndimage.gaussian_filter(1.0 - gray, sigma=1.1)
     rs, cs = np.where(sil)
     for row, ix in zip(rs, cs):
         iy = int(row)
         h = int(height[row, ix])
         occ[ix, iy, 0:2 * h] = True
-        # shallow relief on the top surface from the engraving
-        frac = min(max((float(d[row, ix]) - 0.34) / 0.36, 0.0), 1.0)
-        carve = int(round(frac * 4))
-        carve = min(carve, max(0, 2 * h - 2))
-        if carve > 0:
-            occ[ix, iy, 2 * h - carve:2 * h] = False
     origin = (mm(0.092) - W // 2, -mm(0.080), 0)
     bands = [(0.00, 0.30, "Tarsals"), (0.30, 0.62, "Metatarsals"), (0.62, 1.00, "Phalanges")]
     for f0, f1, nm in bands:
