@@ -56,7 +56,7 @@ def main():
     scene["anterior_axis"] = "+Y"
 
     colls = {r: K.ensure_collection(r) for r in REGIONS}
-    bone_mat = K.make_material("Bone", (0.58, 0.49, 0.36), roughness=0.58, specular=0.26)
+    bone_mat = K.make_material("Bone", (0.38, 0.29, 0.17), roughness=0.58, specular=0.26)
     # a slightly cooler tint for thoracic components that are likely cartilage
     cart_mat = K.make_material("Cartilage", (0.56, 0.64, 0.68), roughness=0.40, specular=0.32)
 

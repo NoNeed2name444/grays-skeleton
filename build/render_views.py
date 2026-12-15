@@ -115,7 +115,7 @@ def setup_world(scene):
     bg = world.node_tree.nodes.get("Background")
     if bg is not None:
         bg.inputs["Color"].default_value = (0.62, 0.68, 0.76, 1.0)
-        bg.inputs["Strength"].default_value = 0.20
+        bg.inputs["Strength"].default_value = 0.24
     scene.world = world
 
 
@@ -151,7 +151,7 @@ def place_lights(lights, view, right, up_cam, fwd):
         "fill": target - fwd * (1.20 * R) - right * (1.55 * R) + up_cam * (0.15 * R),
         "rim": target + fwd * (1.45 * R) - right * (0.35 * R) + up_cam * (1.30 * R),
     }
-    base_power = {"key": 900.0, "fill": 75.0, "rim": 280.0}
+    base_power = {"key": 480.0, "fill": 85.0, "rim": 230.0}
     base_size = {"key": 0.85, "fill": 1.30, "rim": 0.95}
     for name, obj in lights.items():
         obj.location = positions[name]

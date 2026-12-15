@@ -449,11 +449,8 @@ def build_skull():
     # carve front face from the engraved shading (dark = recessed)
     gfront = resize_gray(front["gray"], H, Wf, flip_x=True)  # aligned to ix, rows top->bottom
     gfront_iz = gfront[::-1, :]                              # rows now iz bottom->top
-    carve_relief_front_y(occ, gfront_iz, max_carve=26)
-    # gentle lateral relief from the side plate
-    gside = resize_gray(side["gray"], H, Ws, flip_x=True)    # flip so index = iy (anterior high)
-    gside_iz = gside[::-1, :]
-    carve_relief_side_x(occ, gside_iz, max_carve=7)
+    carve_relief_front_y(occ, gfront_iz, max_carve=18)
+    # (side relief removed: it produced horizontal terrace artifacts)
     # drop tiny floating voxels
     comps = split_components(occ, min_size=200)
     if comps:
@@ -507,29 +504,30 @@ def build_spine():
 def build_thorax():
     print("== Thorax ==")
     ant = clean_plate("thorax_anterior", holes="all")
-    lat = clean_plate("thorax_lateral")
     H = 250
     z0 = mm(1.082)
     nx = max(60, int(round(H * ant["sil"].shape[1] / ant["sil"].shape[0])))
-    ny = max(60, int(round(H * lat["sil"].shape[1] / lat["sil"].shape[0])))
     fm = resize_mask(ant["sil"], H, nx)[:, ::-1]      # col -> ix (+X)
-    sm = resize_mask(lat["sil"], H, ny)               # lateral col -> +Y anterior
+    max_hd = 72
+    cmax = max_hd
+    ny = 2 * cmax + 1
     occ = np.zeros((nx, ny, H), dtype=bool)
     for iz in range(H):
         row = H - 1 - iz
-        occ[:, :, iz] = fm[row, :, None] & sm[row, None, :]
+        hd = int(round(40 + 32 * math.sin(math.pi * iz / (H - 1))))
+        xs = np.where(fm[row])[0]
+        if len(xs):
+            occ[xs, cmax - hd:cmax + hd + 1, iz] = True
     x0 = -(nx // 2)
     y_center = mm(0.005)
-    origin = (x0, y_center - ny // 2, z0)
-    occ = keep_world_slice(occ, origin, 2, z0, z0 + H - 1)
+    origin = (x0, y_center - cmax, z0)
     comps = split_components(occ, min_size=80)
     comps = [c for c in comps if c[0] >= max(80, comps[0][0] * 0.004)] if comps else []
     if not comps:
         return
     if len(comps) == 1:
-        add_part("Thorax", "Thorax", comps[0][1], origin, "front+side visual hull")
+        add_part("Thorax", "Thorax", comps[0][1], origin, "front plate extruded with barrel depth")
         return
-    # name components by position
     rib_centers = []
     for n, X, xcc, ycc, zcc, kind in S.RIBS:
         _, zT, *_ = S.SPINE_BY_NAME["T%d" % n]
@@ -548,7 +546,7 @@ def build_thorax():
             base = "Rib.%02d.%s" % (k, side)
         used[base] = used.get(base, 0) + 1
         name = base if used[base] == 1 else "%s.%d" % (base, used[base])
-        add_part(name, "Thorax", mask, origin, "front+side visual hull component")
+        add_part(name, "Thorax", mask, origin, "front plate rib component, extruded depth")
 
 
 def build_pelvis():
@@ -754,7 +752,7 @@ def build_foot():
         h = int(height[row, ix])
         occ[ix, iy, 0:2 * h] = True
     origin = (mm(0.092) - W // 2, -mm(0.080), 0)
-    bands = [(0.00, 0.30, "Tarsals"), (0.30, 0.62, "Metatarsals"), (0.62, 1.00, "Phalanges")]
+    bands = [(0.00, 0.56, "Tarsals"), (0.56, 0.78, "Metatarsals"), (0.78, 1.00, "Phalanges")]
     for f0, f1, nm in bands:
         lo = int(round(f0 * ny))
         hi = int(round(f1 * ny))
