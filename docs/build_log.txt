@@ -1,0 +1,150 @@
+FAIL  Skull         
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 74, in skull
+    objs += anatomy_axial.build_cranial_base(colls["Skull"], bone)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_axial.py", line 111, in build_cranial_base
+    part.sweep([(s * 0.050, 0.004, 1.552), (s * 0.050, 0.012, 1.528)],
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  VertebralColumn
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 83, in spine
+    return anatomy_axial.build_spine(colls["VertebralColumn"], bone, disc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_axial.py", line 311, in build_spine
+    part.sweep([(s * 0.022, y, z), (s * 0.042, y - 0.004, z - 0.002)],
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  Thorax        
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 87, in thorax
+    objs += anatomy_axial.build_ribs(colls["Thorax"], bone, cart)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_axial.py", line 454, in build_ribs
+    part.sweep(pts, rads, sides=9)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  UpperLimb.R   
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 120, in <lambda>
+    run("UpperLimb.R", lambda: upper(1.0, ".R"))
+                               ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 94, in upper
+    objs += anatomy_appendicular.shoulder_girdle(c, bone, side, suf)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_appendicular.py", line 58, in shoulder_girdle
+    part.sweep(mirror(CLAVICLE_PATH, side), CLAVICLE_RADS, sides=10)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  UpperLimb.L   
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 121, in <lambda>
+    run("UpperLimb.L", lambda: upper(-1.0, ".L"))
+                               ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 94, in upper
+    objs += anatomy_appendicular.shoulder_girdle(c, bone, side, suf)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_appendicular.py", line 58, in shoulder_girdle
+    part.sweep(mirror(CLAVICLE_PATH, side), CLAVICLE_RADS, sides=10)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  Pelvis        
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 104, in pelvis
+    objs += anatomy_appendicular.os_coxae(colls["Pelvis"], bone, side, suf)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_appendicular.py", line 270, in os_coxae
+    part.sweep(crest, [(0.009, 0.008), (0.008, 0.007), (0.008, 0.007),
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  LowerLimb.R   
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 123, in <lambda>
+    run("LowerLimb.R", lambda: lower(1.0, ".R"))
+                               ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 110, in lower
+    objs += anatomy_appendicular.femur(c, bone, side, suf)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_appendicular.py", line 326, in femur
+    part.sweep([(side * 0.088, 0.000, 0.880), (side * 0.082, -0.004, 0.868),
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+FAIL  LowerLimb.L   
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 64, in run
+    objs = fn()
+           ^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 124, in <lambda>
+    run("LowerLimb.L", lambda: lower(-1.0, ".L"))
+                               ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/build_model.py", line 110, in lower
+    objs += anatomy_appendicular.femur(c, bone, side, suf)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/anatomy_appendicular.py", line 326, in femur
+    part.sweep([(side * 0.088, 0.000, 0.880), (side * 0.082, -0.004, 0.868),
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 102, in sweep
+    add_sweep(self.bm, pts, rads, sides, cap_a, cap_b, up)
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/geo.py", line 265, in add_sweep
+    if tip.dot(ring[k].co - centre) >= 0:
+               ~~~~~~~~~~~^~~~~~~~
+AttributeError: Vector subtraction: (Vector - BMVert) invalid type for this operation
+
+TOTAL 0 objects, 0 vertices, 0 faces
+GLB written: /home/runner/work/grays-skeleton/grays-skeleton/out/GraysSkeleton.glb

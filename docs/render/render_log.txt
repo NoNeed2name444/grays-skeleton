@@ -1,0 +1,9 @@
+OK    anterior
+OK    posterior
+OK    lateral
+OK    threequarter
+OK    skull_anterior
+OK    skull_lateral
+OK    thorax
+OK    hand
+OK    foot
