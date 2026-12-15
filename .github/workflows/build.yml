@@ -28,45 +28,44 @@ jobs:
           mkdir -p /opt/blender
           tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           /opt/blender/blender --version
-          python3 -m pip install --quiet pillow numpy
+          python3 -m pip install --quiet pillow numpy scipy
 
-      - name: Phase 1 - calibration master
+      - name: Build 1 mm voxel occupancy from the plates
         run: |
+          set -o pipefail
           mkdir -p out
-          /opt/blender/blender --background --factory-startup \
-            --python build/00_master.py -- --out out/master.blend 2>&1 | tail -20
+          python3 build/voxel_prepare.py --out out/voxel 2>&1 | tee out/voxel_prepare_log.txt
+          echo "--- voxel parts ---"
+          python3 - <<'PY'
+import json
+m=json.load(open('out/voxel/manifest.json'))
+print('parts', len(m['parts']), 'voxels', sum(p['voxels'] for p in m['parts']))
+for p in m['parts'][:40]:
+    print('%-22s %-14s %7d vox  %6d f' % (p['name'], p['region'], p['voxels'], p['face_count']))
+PY
 
-      - name: Phase 2 - blockout masses
-        run: |
-          /opt/blender/blender --background out/master.blend \
-            --python build/01_blockout.py -- --out out/blockout.blend 2>&1 | tail -20
-
-      - name: Phase 3 - skeleton forms
+      - name: Assemble Blender scene and export GLB
         run: |
           set -o pipefail
           /opt/blender/blender --background --factory-startup \
-            --python build/02_forms.py -- --out out/GraysSkeleton.blend 2>&1 | tail -80
+            --python build/voxel_scene.py -- --voxel out/voxel --out out/GraysSkeleton.blend 2>&1 | tail -40
           echo "--- build log ---"
           cat out/build_log.txt || true
 
-      - name: Validate skeleton
+      - name: Validate voxel model
         run: |
           /opt/blender/blender --background out/GraysSkeleton.blend \
-            --python build/validate.py -- --out out/validation.json 2>&1 | tail -60 || true
+            --python build/validate.py -- --out out/validation.json --manifest out/voxel/manifest.json 2>&1 | tail -50 || true
           echo "--- validation ---"
           cat out/validation.json | head -80 || true
 
-      - name: Render review views (final + blockout)
+      - name: Render review views
         run: |
           set -o pipefail
           /opt/blender/blender --background out/GraysSkeleton.blend \
             --python build/render_views.py -- --out out/review/raw --mode final --samples 24 2>&1 | tail -60
-          echo "--- final render log ---"
+          echo "--- render log ---"
           cat out/review/raw/render_log.txt || true
-          /opt/blender/blender --background out/blockout.blend \
-            --python build/render_views.py -- --out out/review/blockout_raw --mode blockout --samples 16 2>&1 | tail -40
-          echo "--- blockout render log ---"
-          cat out/review/blockout_raw/render_log.txt || true
 
       - name: Compose review sheets and metrics
         run: |
@@ -74,8 +73,6 @@ jobs:
             --blockout-raw out/review/blockout_raw --plates reference/plates --out out/review
           echo "--- final metrics ---"
           cat out/review/sheets/metrics.json || true
-          echo "--- blockout metrics ---"
-          cat out/review/blockout_sheets/metrics.json || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -94,6 +91,7 @@ jobs:
           cp -f out/parts.json docs/ 2>/dev/null || true
           cp -f out/build_log.txt docs/ 2>/dev/null || true
           cp -f out/validation.json docs/ 2>/dev/null || true
+          cp -f out/voxel_prepare_log.txt docs/ 2>/dev/null || true
           rm -rf docs/render docs/review
           mkdir -p docs/render docs/review/blockout
           cp -f out/review/*.png docs/render/ 2>/dev/null || true
@@ -101,5 +99,5 @@ jobs:
           cp -f out/review/sheets/* docs/review/ 2>/dev/null || true
           cp -f out/review/blockout_sheets/* docs/review/blockout/ 2>/dev/null || true
           git add -A docs
-          git diff --quiet --cached || git commit -m "Build: plate-measured skeleton, review renders and compare sheets"
+          git diff --quiet --cached || git commit -m "Build: 1 mm voxel skeleton from the Gray plates"
           git push

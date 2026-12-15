@@ -61,6 +61,14 @@ BLOCKOUT_SELECT = {
     "pelvis": {"BLOCK_Pelvis", "BLOCK_Spine"},
 }
 
+# The voxel model is built at 1.30 m; every review framing below is expressed
+# for the original 1.70 m reference and scaled once here.
+MODEL_SCALE = 1.30 / 1.70
+for _v in FINAL_VIEWS:
+    _v["loc"] = Vector((_v["loc"].x * MODEL_SCALE, _v["loc"].y * MODEL_SCALE, _v["loc"].z * MODEL_SCALE))
+    _v["target"] = Vector((_v["target"].x * MODEL_SCALE, _v["target"].y * MODEL_SCALE, _v["target"].z * MODEL_SCALE))
+    _v["scale"] = _v["scale"] * MODEL_SCALE
+
 
 def region_of(obj):
     cs = obj.users_collection
@@ -73,11 +81,7 @@ def selected_names(sel, objects):
     if sel == "skull":
         return {o.name for o in objects if region_of(o) == "Skull" and o.name != "Hyoid"}
     if sel == "thorax":
-        keep_spine = {"T%d" % i for i in range(1, 13)} | {"L1"}
-        return {o.name for o in objects
-                if region_of(o) == "Thorax"
-                or (region_of(o) == "VertebralColumn"
-                    and (o.name in keep_spine or o.name.startswith("Disc_T")))}
+        return {o.name for o in objects if region_of(o) == "Thorax"}
     if sel == "pelvis":
         return {o.name for o in objects if o.name in ("OsCoxae.R", "OsCoxae.L", "Sacrum", "Coccyx")}
     if sel == "spine":
