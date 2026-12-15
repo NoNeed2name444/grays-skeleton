@@ -89,7 +89,7 @@ def clean_plate(key, holes="none"):
         if n_holes:
             sizes = ndimage.sum(enclosed, hole_lab, range(1, n_holes + 1))
             if holes == "all":
-                min_hole = max(60, int(filled.size * 0.0018))
+                min_hole = max(30, int(filled.size * 0.0006))
                 keep = [i + 1 for i, sz in enumerate(sizes) if sz >= min_hole]
             else:  # "two": the two largest enclosed white pockets in the lower half
                 cands = []

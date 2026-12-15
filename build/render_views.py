@@ -85,7 +85,8 @@ def selected_names(sel, objects):
     if sel == "pelvis":
         return {o.name for o in objects if o.name in ("OsCoxae.R", "OsCoxae.L", "Sacrum", "Coccyx")}
     if sel == "spine":
-        return {o.name for o in objects if region_of(o) == "VertebralColumn"}
+        return {o.name for o in objects
+                if region_of(o) == "VertebralColumn" or o.name in ("Sacrum", "Coccyx")}
     if sel == "hand_right":
         skip = {"Clavicle.R", "Scapula.R", "Humerus.R", "Radius.R", "Ulna.R"}
         return {o.name for o in objects if region_of(o) == "UpperLimb.R" and o.name not in skip}
