@@ -23,8 +23,8 @@
     "IntervertebralDisc": 23,
     "Enamel": 32
   },
-  "vertices": 109540,
-  "faces": 120006,
+  "vertices": 108288,
+  "faces": 118670,
   "bounds": {
     "min": [
       -0.27051,
@@ -45,17 +45,17 @@
   "joint_report": {
     "skull_bounds": {
       "min": [
-        -0.0695,
+        -0.0687,
         -0.1074,
         1.4645
       ],
       "max": [
-        0.0695,
+        0.0687,
         0.103,
         1.7
       ],
       "height": 0.2355,
-      "width": 0.139
+      "width": 0.1374
     },
     "femur_R_bounds": {
       "min": [
