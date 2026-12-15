@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "warnings": [],
+  "objects": 275,
+  "bones_excluding_teeth_discs_cartilages": 200,
+  "teeth": 32,
+  "intervertebral_discs": 23,
+  "costal_cartilages": 20,
+  "region_counts": {
+    "Skull": 55,
+    "VertebralColumn": 49,
+    "Thorax": 45,
+    "UpperLimb.R": 32,
+    "UpperLimb.L": 32,
+    "Pelvis": 2,
+    "LowerLimb.R": 30,
+    "LowerLimb.L": 30
+  },
+  "material_counts": {
+    "Bone": 200,
+    "Cartilage": 20,
+    "IntervertebralDisc": 23,
+    "Enamel": 32
+  },
+  "vertices": 105414,
+  "faces": 115748,
+  "bounds": {
+    "min": [
+      -0.25748,
+      -0.11905,
+      0.002
+    ],
+    "max": [
+      0.25748,
+      0.19681,
+      1.7
+    ]
+  },
+  "height_m": 1.698,
+  "width_m": 0.51497,
+  "depth_m": 0.31587,
+  "mirrored_pairs_checked": 109,
+  "mirror_mismatches": [],
+  "joint_report": {
+    "skull_bounds": {
+      "min": [
+        -0.0743,
+        -0.1088,
+        1.466
+      ],
+      "max": [
+        0.0743,
+        0.095,
+        1.7
+      ],
+      "height": 0.234,
+      "width": 0.1487
+    },
+    "femur_R_bounds": {
+      "min": [
+        0.042,
+        -0.032,
+        0.471
+      ],
+      "max": [
+        0.154,
+        0.0318,
+        0.957
+      ]
+    },
+    "tibia_R_bounds": {
+      "min": [
+        0.051,
+        -0.03,
+        0.048
+      ],
+      "max": [
+        0.128,
+        0.035,
+        0.466
+      ]
+    },
+    "ribcage": {
+      "width": 0.2717,
+      "height": 0.346,
+      "depth": 0.1908
+    },
+    "spine_z": [
+      [
+        "C1",
+        1.533
+      ],
+      [
+        "C2",
+        1.517
+      ],
+      [
+        "C3",
+        1.4936
+      ],
+      [
+        "C4",
+        1.4746
+      ],
+      [
+        "C5",
+        1.4556
+      ],
+      [
+        "C6",
+        1.4376
+      ],
+      [
+        "C7",
+        1.4196
+      ],
+      [
+        "T1",
+        1.3972
+      ],
+      [
+        "T2",
+        1.3708
+      ],
+      [
+        "T3",
+        1.3446
+      ],
+      [
+        "T4",
+        1.3188
+      ],
+      [
+        "T5",
+        1.294
+      ],
+      [
+        "T6",
+        1.27
+      ],
+      [
+        "T7",
+        1.2471
+      ],
+      [
+        "T8",
+        1.2253
+      ],
+      [
+        "T9",
+        1.2043
+      ],
+      [
+        "T10",
+        1.1842
+      ],
+      [
+        "T11",
+        1.1646
+      ],
+      [
+        "T12",
+        1.1447
+      ],
+      [
+        "L1",
+        1.114
+      ],
+      [
+        "L2",
+        1.082
+      ],
+      [
+        "L3",
+        1.05
+      ],
+      [
+        "L4",
+        1.018
+      ],
+      [
+        "L5",
+        0.986
+      ]
+    ]
+  }
+}

@@ -1,10 +1,15 @@
-OK    Skull          18 objects
-OK    VertebralColumn 27 objects
-OK    Thorax         45 objects
-OK    UpperLimb.R    32 objects
-OK    UpperLimb.L    32 objects
-OK    Pelvis         2 objects
-OK    LowerLimb.R    31 objects
-OK    LowerLimb.L    31 objects
-TOTAL 218 objects, 38730 vertices, 43260 faces
+Gray's Skeleton build  2026-12-15 16:44 UTC
+subject SK_GraysSkeleton_Rig  height 1.700 m  units metres  Z up, +Y anterior, +X right
+plate set: Gray's Anatomy (1918), reference/plates/
+OK    Skull             55 objects
+OK    VertebralColumn   49 objects
+OK    Thorax            45 objects
+OK    UpperLimb.R       32 objects
+OK    UpperLimb.L       32 objects
+OK    Pelvis             2 objects
+OK    LowerLimb.R       30 objects
+OK    LowerLimb.L       30 objects
+TOTAL 275 objects, 105414 vertices, 115748 faces
+BOUNDS min (-0.2575, -0.1191, 0.0020)  max (0.2575, 0.1968, 1.7000)
+HEIGHT 1.6980 m   WIDTH 0.5150 m   DEPTH 0.3159 m
 GLB written: /home/runner/work/grays-skeleton/grays-skeleton/out/GraysSkeleton.glb
