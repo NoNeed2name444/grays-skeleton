@@ -289,15 +289,19 @@ def orbit_bowl(cx, cy, cz, rx, rz, depth):
 
 def build_maxilla(sx):
     b = K.Builder("Maxilla." + ("R" if sx > 0 else "L"))
-    # body: lateral to the nasal aperture, its upper border forming the orbital floor
-    b.add(K.superellipsoid((sx * 0.031, 0.071, 1.576), (0.018, 0.015, 0.036),
-                           e=0.86, segs=22, rings=12))
+    # body: a flatter plate lateral to the nasal aperture, its upper border
+    # forming the orbital floor
+    b.add(K.superellipsoid((sx * 0.030, 0.073, 1.574), (0.017, 0.012, 0.038),
+                           e=0.68, segs=22, rings=12))
     # frontal process against the nasal bridge
-    b.add(K.superellipsoid((sx * 0.014, 0.080, 1.612), (0.0052, 0.0090, 0.026),
-                           e=0.84, segs=16, rings=10))
+    b.add(K.superellipsoid((sx * 0.015, 0.074, 1.610), (0.0052, 0.011, 0.026),
+                           e=0.80, segs=16, rings=10))
     # zygomatic process joining the cheekbone
-    b.add(K.superellipsoid((sx * 0.047, 0.067, 1.599), (0.015, 0.013, 0.012),
-                           e=0.82, segs=16, rings=10))
+    b.add(K.superellipsoid((sx * 0.045, 0.064, 1.600), (0.013, 0.012, 0.012),
+                           e=0.80, segs=16, rings=10))
+    # infraorbital margin (short bar under the orbit, not a full loop)
+    b.add(K.superellipsoid((sx * 0.032, 0.078, 1.610), (0.019, 0.0045, 0.0045),
+                           e=0.80, segs=16, rings=8, rot=(0, 0, sx * -4)))
     # alveolar arch half following the upper teeth and burying their roots
     arch = [
         (sx * 0.0010, 0.0930, 1.547),
@@ -326,9 +330,12 @@ def build_maxilla(sx):
 
 def build_zygomatic(sx):
     b = K.Builder("Zygomatic." + ("R" if sx > 0 else "L"))
-    # cheekbone body
-    b.add(K.superellipsoid((sx * 0.053, 0.063, 1.607), (0.0130, 0.0135, 0.0145),
-                           e=0.82, segs=18, rings=10))
+    # cheekbone body: flatter plate blending into the maxilla
+    b.add(K.superellipsoid((sx * 0.050, 0.062, 1.608), (0.0140, 0.0105, 0.0160),
+                           e=0.74, segs=18, rings=10))
+    # frontal process closing the lateral orbital wall up to the brow
+    b.add(K.superellipsoid((sx * 0.049, 0.068, 1.628), (0.0060, 0.0095, 0.0190),
+                           e=0.78, segs=16, rings=10, rot=(0, sx * -6, 0)))
     # temporal process (zygomatic arch) standing lateral to the temporal squama
     arch = [
         (sx * 0.059, 0.042, 1.605),
@@ -363,13 +370,13 @@ def build_lacrimal(sx):
 def build_concha(sx):
     b = K.Builder("InferiorConcha." + ("R" if sx > 0 else "L"))
     path = [
-        (sx * 0.0090, 0.0790, 1.580),
-        (sx * 0.0130, 0.0710, 1.574),
-        (sx * 0.0170, 0.0610, 1.571),
-        (sx * 0.0140, 0.0560, 1.577),
+        (sx * 0.0085, 0.0700, 1.578),
+        (sx * 0.0115, 0.0625, 1.573),
+        (sx * 0.0145, 0.0545, 1.571),
+        (sx * 0.0125, 0.0505, 1.576),
     ]
-    b.add(K.sweep(path, [0.0025, 0.0030, 0.0030, 0.0024],
-                  [0.0050, 0.0058, 0.0058, 0.0045],
+    b.add(K.sweep(path, [0.0020, 0.0022, 0.0022, 0.0018],
+                  [0.0038, 0.0042, 0.0042, 0.0032],
                   up_hint=(0, 0, 1), n=10, per_seg=5))
     return b
 
@@ -406,8 +413,12 @@ def build_ethmoid():
 
 
 def build_frontal_extra(b):
-    # The brow is formed by the lower edge of the frontal vault patch; no
-    # separate tube ridges are added (they read as goggles on the smooth skull).
+    # low glabella and brow bars finishing the forehead above the orbits
+    b.add(K.superellipsoid((0.0, 0.086, 1.640), (0.0085, 0.0060, 0.0110),
+                           e=0.80, segs=14, rings=8))
+    for sx in (-1, 1):
+        b.add(K.superellipsoid((sx * 0.030, 0.0815, 1.646), (0.025, 0.0075, 0.0058),
+                               e=0.80, segs=18, rings=8, rot=(0, sx * 8, 0)))
     return b
 
 
@@ -415,8 +426,8 @@ def build_occipital_extra(b):
     for sx in (-1, 1):
         b.add(K.superellipsoid((sx * 0.018, -0.003, 1.545), (0.012, 0.018, 0.0090),
                                e=0.8, segs=14, rings=8, rot=(sx * 4, 0, 0)))
-    # external occipital protuberance (embedded in the occipital squama)
-    b.add(K.superellipsoid((0.0, -0.099, 1.576), (0.008, 0.005, 0.010),
+    # external occipital protuberance (low bump embedded in the occipital squama)
+    b.add(K.superellipsoid((0.0, -0.099, 1.576), (0.008, 0.0045, 0.010),
                            e=0.8, segs=14, rings=8))
     # basilar part in front of the foramen magnum
     b.add(K.superellipsoid((0.0, 0.010, 1.536), (0.017, 0.024, 0.010),
