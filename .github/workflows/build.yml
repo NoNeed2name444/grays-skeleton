@@ -1,0 +1,67 @@
+name: Build model
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'build/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xz-utils libxrender1 libxi6 libxxf86vm1 \
+            libxfixes3 libxkbcommon0 libgl1 libgomp1
+          curl -sSL -o /tmp/blender.tar.xz \
+            https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+
+      - name: Build skeleton
+        run: |
+          /opt/blender/blender --background --factory-startup \
+            --python build/build_model.py -- --out out 2>&1 | tail -60
+          echo "--- build log ---"
+          cat out/build_log.txt || true
+
+      - name: Render review views
+        run: |
+          /opt/blender/blender --background out/GraysSkeleton.blend \
+            --python build/render_views.py -- --out out/review \
+            --samples 32 --width 1000 --height 1550 2>&1 | tail -40
+          cat out/review/render_log.txt || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skeleton
+          path: out/
+
+      - name: Commit results back to the repository
+        if: always()
+        run: |
+          git config user.name "skeleton-bot"
+          git config user.email "skeleton-bot@users.noreply.github.com"
+          mkdir -p docs
+          cp -f out/GraysSkeleton.blend docs/ 2>/dev/null || true
+          cp -f out/GraysSkeleton.glb docs/ 2>/dev/null || true
+          cp -f out/parts.json docs/ 2>/dev/null || true
+          cp -f out/build_log.txt docs/ 2>/dev/null || true
+          mkdir -p docs/render
+          cp -f out/review/*.png docs/render/ 2>/dev/null || true
+          cp -f out/review/render_log.txt docs/render/ 2>/dev/null || true
+          git add -A docs
+          git diff --quiet --cached || git commit -m "Build: skeleton model and review renders"
+          git push
