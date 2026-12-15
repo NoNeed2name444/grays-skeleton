@@ -36,13 +36,7 @@ jobs:
           mkdir -p out
           python3 build/voxel_prepare.py --out out/voxel 2>&1 | tee out/voxel_prepare_log.txt
           echo "--- voxel parts ---"
-          python3 - <<'PY'
-import json
-m=json.load(open('out/voxel/manifest.json'))
-print('parts', len(m['parts']), 'voxels', sum(p['voxels'] for p in m['parts']))
-for p in m['parts'][:40]:
-    print('%-22s %-14s %7d vox  %6d f' % (p['name'], p['region'], p['voxels'], p['face_count']))
-PY
+          python3 -c "import json; m=json.load(open('out/voxel/manifest.json')); print('parts', len(m['parts']), 'voxels', sum(p['voxels'] for p in m['parts'])); [print('%-22s %-14s %7d vox %6d f' % (p['name'], p['region'], p['voxels'], p['face_count'])) for p in m['parts'][:40]]"
 
       - name: Assemble Blender scene and export GLB
         run: |
