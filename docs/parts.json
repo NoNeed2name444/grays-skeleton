@@ -1,4 +1,1531 @@
 {
- "parts": [],
- "count": 0
+ "parts": [
+  {
+   "name": "Frontal",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 518,
+   "faces": 492
+  },
+  {
+   "name": "Parietal.R",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 388,
+   "faces": 386
+  },
+  {
+   "name": "Parietal.L",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 388,
+   "faces": 386
+  },
+  {
+   "name": "Occipital",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 442,
+   "faces": 440
+  },
+  {
+   "name": "Temporal.R",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 118,
+   "faces": 116
+  },
+  {
+   "name": "Temporal.L",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 118,
+   "faces": 116
+  },
+  {
+   "name": "Sphenoid.R",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 78,
+   "faces": 76
+  },
+  {
+   "name": "Sphenoid.L",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 78,
+   "faces": 76
+  },
+  {
+   "name": "CranialBase",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 740,
+   "faces": 820
+  },
+  {
+   "name": "SupraorbitalRidges",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 154,
+   "faces": 176
+  },
+  {
+   "name": "Orbits",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 716,
+   "faces": 616
+  },
+  {
+   "name": "Maxilla",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 410,
+   "faces": 450
+  },
+  {
+   "name": "Zygomatic",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 240,
+   "faces": 272
+  },
+  {
+   "name": "NasalBones",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 164,
+   "faces": 170
+  },
+  {
+   "name": "TeethUpper",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 128,
+   "faces": 96
+  },
+  {
+   "name": "Mandible",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 632,
+   "faces": 692
+  },
+  {
+   "name": "TeethLower",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 128,
+   "faces": 96
+  },
+  {
+   "name": "Hyoid",
+   "region": "Skull",
+   "material": "Bone",
+   "vertices": 58,
+   "faces": 66
+  },
+  {
+   "name": "Atlas",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 202,
+   "faces": 208
+  },
+  {
+   "name": "VertebraC2",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 478,
+   "faces": 552
+  },
+  {
+   "name": "VertebraC3",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 458,
+   "faces": 528
+  },
+  {
+   "name": "VertebraC4",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 458,
+   "faces": 528
+  },
+  {
+   "name": "VertebraC5",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraC6",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraC7",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT1",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT2",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT3",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT4",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT5",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT6",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT7",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT8",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT9",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT10",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT11",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraT12",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraL1",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraL2",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraL3",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraL4",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "VertebraL5",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 460,
+   "faces": 528
+  },
+  {
+   "name": "IntervertebralDiscs",
+   "region": "VertebralColumn",
+   "material": "IntervertebralDisc",
+   "vertices": 2200,
+   "faces": 2464
+  },
+  {
+   "name": "Sacrum",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 100,
+   "faces": 104
+  },
+  {
+   "name": "Coccyx",
+   "region": "VertebralColumn",
+   "material": "Bone",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib1.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage1.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib1.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage1.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib2.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage2.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib2.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage2.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib3.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage3.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib3.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage3.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib4.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage4.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib4.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage4.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib5.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage5.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib5.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage5.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib6.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage6.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib6.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage6.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib7.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage7.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib7.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage7.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib8.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage8.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib8.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage8.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib9.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage9.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib9.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage9.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib10.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage10.R",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib10.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "CostalCartilage10.L",
+   "region": "Thorax",
+   "material": "Cartilage",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Rib11.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "Rib11.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "Rib12.R",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "Rib12.L",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 207,
+   "faces": 230
+  },
+  {
+   "name": "Sternum",
+   "region": "Thorax",
+   "material": "Bone",
+   "vertices": 132,
+   "faces": 130
+  },
+  {
+   "name": "Clavicle.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 62,
+   "faces": 70
+  },
+  {
+   "name": "Scapula.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 297,
+   "faces": 324
+  },
+  {
+   "name": "Humerus.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 638,
+   "faces": 708
+  },
+  {
+   "name": "Radius.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 244,
+   "faces": 272
+  },
+  {
+   "name": "Ulna.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 210,
+   "faces": 234
+  },
+  {
+   "name": "Scaphoid.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Lunate.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Triquetrum.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Pisiform.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Trapezium.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Trapezoid.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Capitate.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Hamate.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Metacarpal2.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx21.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx22.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx23.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal3.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx31.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx32.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx33.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal4.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx41.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx42.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx43.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal5.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx51.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx52.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx53.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal1.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Phalanx11.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx12.R",
+   "region": "UpperLimb.R",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Clavicle.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 62,
+   "faces": 70
+  },
+  {
+   "name": "Scapula.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 297,
+   "faces": 324
+  },
+  {
+   "name": "Humerus.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 638,
+   "faces": 708
+  },
+  {
+   "name": "Radius.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 244,
+   "faces": 272
+  },
+  {
+   "name": "Ulna.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 210,
+   "faces": 234
+  },
+  {
+   "name": "Scaphoid.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Lunate.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Triquetrum.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Pisiform.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Trapezium.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Trapezoid.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Capitate.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Hamate.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 86,
+   "faces": 96
+  },
+  {
+   "name": "Metacarpal2.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx21.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx22.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx23.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal3.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx31.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx32.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx33.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal4.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx41.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx42.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx43.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal5.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "Phalanx51.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx52.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx53.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Metacarpal1.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 26,
+   "faces": 32
+  },
+  {
+   "name": "Phalanx11.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "Phalanx12.L",
+   "region": "UpperLimb.L",
+   "material": "Bone",
+   "vertices": 68,
+   "faces": 80
+  },
+  {
+   "name": "OsCoxae.R",
+   "region": "Pelvis",
+   "material": "Bone",
+   "vertices": 396,
+   "faces": 438
+  },
+  {
+   "name": "OsCoxae.L",
+   "region": "Pelvis",
+   "material": "Bone",
+   "vertices": 396,
+   "faces": 438
+  },
+  {
+   "name": "Femur.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 706,
+   "faces": 782
+  },
+  {
+   "name": "Patella.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 24,
+   "faces": 18
+  },
+  {
+   "name": "Tibia.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 344,
+   "faces": 382
+  },
+  {
+   "name": "Fibula.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 158,
+   "faces": 176
+  },
+  {
+   "name": "Talus.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Calcaneus.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Navicular.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Cuboid.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CuneiformMedial.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CuneiformIntermediate.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CuneiformLateral.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CalcanealTuberosity.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Metatarsal1.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx11.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx12.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal2.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx21.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx22.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx23.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal3.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx31.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx32.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx33.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal4.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx41.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx42.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx43.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal5.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx51.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx52.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx53.R",
+   "region": "LowerLimb.R",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Femur.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 706,
+   "faces": 782
+  },
+  {
+   "name": "Patella.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 24,
+   "faces": 18
+  },
+  {
+   "name": "Tibia.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 344,
+   "faces": 382
+  },
+  {
+   "name": "Fibula.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 158,
+   "faces": 176
+  },
+  {
+   "name": "Talus.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Calcaneus.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Navicular.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Cuboid.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CuneiformMedial.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CuneiformIntermediate.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CuneiformLateral.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "CalcanealTuberosity.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 98,
+   "faces": 108
+  },
+  {
+   "name": "Metatarsal1.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx11.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx12.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal2.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx21.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx22.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx23.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal3.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx31.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx32.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx33.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal4.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx41.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx42.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx43.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "Metatarsal5.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 88,
+   "faces": 102
+  },
+  {
+   "name": "ToePhalanx51.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx52.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  },
+  {
+   "name": "ToePhalanx53.L",
+   "region": "LowerLimb.L",
+   "material": "Bone",
+   "vertices": 66,
+   "faces": 80
+  }
+ ],
+ "count": 218
 }
