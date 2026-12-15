@@ -1,4 +1,4 @@
-Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-15 21:06 UTC
+Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-15 21:15 UTC
 target height 1.300 m, voxel size 1.0 mm, origin ground between feet
 shading: flat-shaded greedy mesh of 1 mm cubes, plate-derived occupancy
 OK    Skull          Skull                  voxels=1708298  verts= 22200  faces= 17001
@@ -26,7 +26,7 @@ OK    VertebralColumn L2                     voxels= 32364  verts=  2984  faces=
 OK    VertebralColumn L3                     voxels= 33519  verts=  3424  faces=  2676
 OK    VertebralColumn L4                     voxels= 38864  verts=  3174  faces=  2468
 OK    VertebralColumn L5                     voxels= 31748  verts=  2252  faces=  1726
-OK    Thorax         Thorax                 voxels=3456434  verts=  6504  faces=  4630
+OK    Thorax         Thorax                 voxels=3231365  verts=  8129  faces=  5812
 OK    Pelvis         Sacrum                 voxels=116816  verts= 11712  faces=  8813
 OK    Pelvis         Coccyx                 voxels= 39642  verts=  5146  faces=  3855
 OK    Pelvis         OsCoxae.R              voxels=219100  verts= 21794  faces= 16367
@@ -59,7 +59,7 @@ OK    LowerLimb.R    Metatarsals.R          voxels= 49158  verts=  2654  faces= 
 OK    LowerLimb.L    Metatarsals.L          voxels= 49158  verts=  2660  faces=  2205
 OK    LowerLimb.R    Phalanges.R_x          voxels= 11788  verts=  1595  faces=  1265
 OK    LowerLimb.L    Phalanges.L_x          voxels= 11788  verts=  1610  faces=  1272
-TOTAL 58 objects, 8304802 voxels, 284955 vertices, 215349 faces
+TOTAL 58 objects, 8079733 voxels, 286580 vertices, 216531 faces
 BOUNDS min (-0.2050, -0.0940, 0.0000) max (0.2050, 0.1460, 1.3000)
 HEIGHT 1.3000 m  WIDTH 0.4100 m  DEPTH 0.2400 m
 VOXEL SIZE 1.0 mm; all vertices on the 1 mm grid; faces axis-aligned

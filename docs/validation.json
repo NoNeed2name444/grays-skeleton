@@ -13,11 +13,11 @@
     "LowerLimb.R": 6,
     "LowerLimb.L": 6
   },
-  "vertices": 284955,
-  "faces": 215349,
+  "vertices": 286580,
+  "faces": 216531,
   "voxel_size_mm": 1.0,
   "target_height_m": 1.3,
-  "total_voxels": 8304802,
+  "total_voxels": 8079733,
   "bounds": {
     "min": [
       -0.205,

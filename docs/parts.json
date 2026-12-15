@@ -479,9 +479,9 @@
    "name": "Thorax",
    "region": "Thorax",
    "material": "Bone",
-   "vertices": 6504,
-   "faces": 4630,
-   "voxels": 3456434,
+   "vertices": 8129,
+   "faces": 5812,
+   "voxels": 3231365,
    "min": [
     -0.092,
     -0.068,
@@ -1118,5 +1118,5 @@
  },
  "voxel_mm": 1.0,
  "target_height_m": 1.3,
- "total_voxels": 8304802
+ "total_voxels": 8079733
 }

@@ -26,7 +26,7 @@ PART L3                     VertebralColumn voxels= 33519  mesh=  3424 v/  2676 
 PART L4                     VertebralColumn voxels= 38864  mesh=  3174 v/  2468 f  bbox_mm=(-20..21, -49..27, 765..790)
 PART L5                     VertebralColumn voxels= 31748  mesh=  2252 v/  1726 f  bbox_mm=(-20..21, -45..27, 743..765)
 == Thorax ==
-PART Thorax                 Thorax         voxels=3456434  mesh=  6504 v/  4630 f  bbox_mm=(-92..92, -68..77, 827..1077)
+PART Thorax                 Thorax         voxels=3231365  mesh=  8129 v/  5812 f  bbox_mm=(-92..92, -68..77, 827..1077)
 == Pelvis ==
 PART Sacrum                 Pelvis         voxels=116816  mesh= 11712 v/  8813 f  bbox_mm=(-31..32, -26..19, 664..770)
 PART Coccyx                 Pelvis         voxels= 39642  mesh=  5146 v/  3855 f  bbox_mm=(-31..32, -22..15, 626..664)
@@ -68,4 +68,4 @@ PART Metatarsals.R          LowerLimb.R    voxels= 49158  mesh=  2654 v/  2203 f
 PART Metatarsals.L          LowerLimb.L    voxels= 49158  mesh=  2660 v/  2205 f  bbox_mm=(-104..-32, 55..100, 0..52)
 PART Phalanges.R            LowerLimb.R    voxels= 11788  mesh=  1595 v/  1265 f  bbox_mm=(34..109, 100..146, 0..18)
 PART Phalanges.L            LowerLimb.L    voxels= 11788  mesh=  1610 v/  1272 f  bbox_mm=(-109..-34, 100..146, 0..18)
-VOXEL BUILD: 58 parts, 8304802 voxels, 284955 verts, 215349 quads
+VOXEL BUILD: 58 parts, 8079733 voxels, 286580 verts, 216531 quads
