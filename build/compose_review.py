@@ -19,6 +19,10 @@ from collections import deque
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
+_RES = getattr(Image, "Resampling", Image)
+LANCZOS = _RES.LANCZOS
+NEAREST = _RES.NEAREST
+
 PAPER = (246, 243, 236)
 INK = (32, 34, 38)
 ACCENT = (36, 126, 170)
@@ -27,21 +31,21 @@ LABEL_BG = (38, 40, 44)
 # plate crop boxes as fractions (x0, y0, x1, y1) to exclude plate margins and
 # lettering where possible; the mask step removes remaining disconnected labels.
 PLATES = {
-    "skull_anterior": ("Gray190_skull_anterior.png", (0.045, 0.004, 0.705, 0.998)),
-    "skull_lateral": ("Gray188_skull_lateral.png", (0.015, 0.002, 0.992, 0.997)),
-    "thorax_anterior": ("Gray112_thorax_anterior.png", (0.015, 0.028, 0.990, 0.992)),
-    "thorax_posterior": ("Gray113_thorax_posterior.png", (0.020, 0.015, 0.980, 0.995)),
-    "thorax_lateral": ("Gray114_thorax_lateral.png", (0.035, 0.015, 0.965, 0.995)),
-    "pelvis": ("Gray241_pelvis.png", (0.008, 0.008, 0.992, 0.992)),
-    "spine_lateral": ("Gray111_vertebral_column_lateral.png", (0.13, 0.006, 0.995, 0.996)),
-    "hand_right": ("Gray220_hand_volar.png", (0.045, 0.018, 0.955, 0.985)),
-    "foot_right": ("Gray268_foot_dorsal.png", (0.055, 0.015, 0.945, 0.992)),
-    "femur_right": ("Gray244_femur_anterior.png", (0.045, 0.006, 0.955, 0.994)),
-    "leg_right": ("Gray258_leg_anterior.png", (0.040, 0.012, 0.970, 0.994)),
-    "forearm_left": ("Gray213_forearm_anterior.png", (0.045, 0.008, 0.955, 0.994)),
-    "humerus_left": ("Gray207_humerus_anterior.png", (0.090, 0.008, 0.920, 0.994)),
-    "scapula_left": ("Gray203_scapula_posterior.png", (0.035, 0.015, 0.965, 0.992)),
-    "sacrum": ("Gray96_sacrum_dorsal.png", (0.025, 0.020, 0.975, 0.992)),
+    "skull_anterior": ("Gray190_skull_anterior.png", (0.050, 0.004, 0.700, 0.998), 0.15),
+    "skull_lateral": ("Gray188_skull_lateral.png", (0.015, 0.002, 0.992, 0.997), 0.15),
+    "thorax_anterior": ("Gray112_thorax_anterior.png", (0.020, 0.035, 0.988, 0.992), 0.06),
+    "thorax_posterior": ("Gray113_thorax_posterior.png", (0.025, 0.020, 0.975, 0.992), 0.06),
+    "thorax_lateral": ("Gray114_thorax_lateral.png", (0.060, 0.035, 0.930, 0.985), 0.06),
+    "pelvis": ("Gray241_pelvis.png", (0.008, 0.008, 0.992, 0.992), 0.10),
+    "spine_lateral": ("Gray111_vertebral_column_lateral.png", (0.14, 0.006, 0.995, 0.996), 0.10),
+    "hand_right": ("Gray220_hand_volar.png", (0.050, 0.030, 0.870, 0.995), 0.20),
+    "foot_right": ("Gray268_foot_dorsal.png", (0.055, 0.020, 0.930, 0.990), 0.20),
+    "femur_right": ("Gray244_femur_anterior.png", (0.055, 0.010, 0.945, 0.992), 0.55),
+    "leg_right": ("Gray258_leg_anterior.png", (0.045, 0.012, 0.955, 0.992), 0.15),
+    "forearm_left": ("Gray213_forearm_anterior.png", (0.060, 0.010, 0.940, 0.990), 0.15),
+    "humerus_left": ("Gray207_humerus_anterior.png", (0.100, 0.010, 0.900, 0.992), 0.50),
+    "scapula_left": ("Gray203_scapula_posterior.png", (0.030, 0.010, 0.940, 0.990), 0.35),
+    "sacrum": ("Gray96_sacrum_dorsal.png", (0.040, 0.030, 0.960, 0.985), 0.20),
 }
 
 BLOCKOUT_SHEETS = ("skull_anterior", "skull_lateral", "thorax_anterior",
@@ -86,13 +90,13 @@ def crop_pad(img, mask, pad_frac=0.035):
 
 def fit_height(img, height):
     s = height / img.height
-    return img.resize((max(1, int(round(img.width * s))), height), Image.LANCZOS)
+    return img.resize((max(1, int(round(img.width * s))), height), LANCZOS)
 
 
 def fit_height_mask(mask, height):
     mh, mw = mask.shape
     w = max(1, int(round(mw * height / mh)))
-    im = Image.fromarray((mask.astype(np.uint8) * 255)).resize((w, height), Image.NEAREST)
+    im = Image.fromarray((mask.astype(np.uint8) * 255)).resize((w, height), NEAREST)
     return np.asarray(im) > 127
 
 
@@ -123,7 +127,7 @@ def components(mask):
     return comps
 
 
-def plate_mask_and_image(plate_img, crop):
+def plate_mask_and_image(plate_img, crop, keep_frac=0.10):
     W, H = plate_img.size
     x0, y0, x1, y1 = crop
     box = (int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H))
@@ -131,11 +135,14 @@ def plate_mask_and_image(plate_img, crop):
     # work at a convenient height
     if img.height > 760:
         s = 760 / img.height
-        img = img.resize((max(1, int(img.width * s)), 760), Image.LANCZOS)
+        img = img.resize((max(1, int(img.width * s)), 760), LANCZOS)
     arr = np.asarray(img).astype(np.int16)
-    gray = arr[..., 0] * 0.299 + arr[..., 1] * 0.587 + arr[..., 2] * 0.114
+    R_, G_, B_ = arr[..., 0], arr[..., 1], arr[..., 2]
+    gray = R_ * 0.299 + G_ * 0.587 + B_ * 0.114
     sat = arr.max(axis=2) - arr.min(axis=2)
-    ink = ((gray < 238) | (sat > 26)).astype(np.uint8) * 255
+    # red/pink ink in Gray's plates is editorial annotation (ligaments, labels)
+    red_annot = (R_ > 105) & ((R_ - G_) > 32) & ((R_ - B_) > 32)
+    ink = (((gray < 238) | (sat > 26)) & ~red_annot).astype(np.uint8) * 255
     # close hairline gaps in the engraved outline
     im_ink = Image.fromarray(ink)
     im_ink = im_ink.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
@@ -158,12 +165,12 @@ def plate_mask_and_image(plate_img, crop):
         if x < w + 1 and not pad[y, x + 1] and not bg_seen[y, x + 1]:
             bg_seen[y, x + 1] = True; q.append((y, x + 1))
     sil = ~bg_seen[1:-1, 1:-1]
-    # remove disconnected lettering / specks, keep substantial parts
+    # remove disconnected lettering / specks, keep the substantial bone parts
     comps = components(sil)
     if comps:
         areas = sorted((len(c) for c in comps), reverse=True)
         biggest = areas[0]
-        keep_min = max(30, int(biggest * 0.025))
+        keep_min = max(40, int(biggest * keep_frac))
         out = np.zeros_like(sil)
         for c in comps:
             if len(c) >= keep_min:
@@ -185,8 +192,18 @@ def render_mask_and_image(raw_rgba):
 # ---------------------------------------------------------------------------
 
 def measure(ref_mask, ren_mask, bands=10, height=256):
-    r = fit_height_mask(ref_mask, height)
-    n = fit_height_mask(ren_mask, height)
+    # align silhouettes by their tight bounding boxes (as the skill's
+    # compose_review.py does); never measure the letterbox frame.
+    rb = mask_bbox(ref_mask)
+    nb = mask_bbox(ren_mask)
+    if rb is None or nb is None:
+        return {"iou": 0.0, "aspect_ref": 0.0, "aspect_render": 0.0, "aspect_diff": 0.0,
+                "band_widths_ref": [0] * bands, "band_widths_render": [0] * bands,
+                "band_width_diff": [0] * bands}
+    rm = ref_mask[rb[1]:rb[3], rb[0]:rb[2]]
+    nm = ren_mask[nb[1]:nb[3], nb[0]:nb[2]]
+    r = fit_height_mask(rm, height)
+    n = fit_height_mask(nm, height)
     W = max(r.shape[1], n.shape[1])
     rc = np.zeros((height, W), dtype=bool)
     nc = np.zeros((height, W), dtype=bool)
@@ -207,8 +224,8 @@ def measure(ref_mask, ren_mask, bands=10, height=256):
         return widths
 
     rp, npf = profile(rc), profile(nc)
-    ref_aspect = round(ref_mask.shape[1] / ref_mask.shape[0], 4)
-    ren_aspect = round(ren_mask.shape[1] / ren_mask.shape[0], 4)
+    ref_aspect = round(rm.shape[1] / rm.shape[0], 4)
+    ren_aspect = round(nm.shape[1] / nm.shape[0], 4)
     return {
         "iou": iou,
         "aspect_ref": ref_aspect,
@@ -293,7 +310,7 @@ def make_contact_sheet(raw_dir, names, out_path, cell_w=500, cell_h=760):
         th = cell_h - 34
         tw = cell_w - 16
         s = min(tw / im.width, th / im.height)
-        res = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+        res = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), LANCZOS)
         x = c * cell_w + (cell_w - res.width) // 2
         y = r * cell_h + 28 + (th - res.height) // 2
         sheet.paste(res, (x, y))
@@ -319,7 +336,7 @@ def process(raw_dir, plates_dir, sheet_dir, out_dir, names_subset=None, titles=N
             raw = Image.open(os.path.join(raw_dir, fn)).convert("RGBA")
             comp_on_paper(raw).save(os.path.join(out_dir, view + ".png"))
     results = {}
-    for view, (plate_name, crop) in PLATES.items():
+    for view, (plate_name, crop, keep_frac) in PLATES.items():
         if names_subset is not None and view not in names_subset:
             continue
         raw_path = os.path.join(raw_dir, view + ".png")
@@ -327,7 +344,7 @@ def process(raw_dir, plates_dir, sheet_dir, out_dir, names_subset=None, titles=N
         if not os.path.exists(raw_path) or not os.path.exists(plate_path):
             continue
         plate = Image.open(plate_path).convert("RGB")
-        ref_img, ref_mask = plate_mask_and_image(plate, crop)
+        ref_img, ref_mask = plate_mask_and_image(plate, crop, keep_frac=keep_frac)
         raw = Image.open(raw_path).convert("RGBA")
         ren_img, ren_mask = render_mask_and_image(raw)
         title = (titles or {}).get(view, view.replace("_", " ").title()) + "  vs  " + plate_name

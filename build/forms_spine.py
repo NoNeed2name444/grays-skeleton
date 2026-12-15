@@ -99,10 +99,10 @@ def build_generic(label):
         lam_r = (0.0050, 0.0058)
         # spinous processes slope steeply down in the mid-thorax
         t = int(label[1:])
-        spin_len = 0.028 + 0.020 * math.sin(math.pi * (t - 1) / 11.0)
-        spin_dz = -0.012 - 0.026 * math.sin(math.pi * (t - 1) / 11.0)
+        spin_len = 0.026 + 0.014 * math.sin(math.pi * (t - 1) / 11.0)
+        spin_dz = -0.018 - 0.040 * math.sin(math.pi * (t - 1) / 11.0)
         spin_rw = (0.0050, 0.0042)
-        spin_rt = (0.0058, 0.0048)
+        spin_rt = (0.0060, 0.0050)
         tp_x = rx + 0.012 + 0.008 * math.sin(math.pi * (t - 1) / 11.0)
         tp_y = y - 0.020
         tp_z = z - 0.003 + 0.008 * math.sin(math.pi * (t - 1) / 11.0)
@@ -114,11 +114,11 @@ def build_generic(label):
         ped_r, ped_h = 0.0068, 0.0078
         lam_r = (0.0070, 0.0082)
         t = int(label[1:])
-        spin_len = 0.034 + 0.003 * t
-        spin_dz = 0.001 + 0.001 * (t - 1)
-        spin_rw = (0.0085, 0.0072)   # hatchet-shaped, tall in Z, thin in X
-        spin_rt = (0.0070, 0.0105)
-        tp_x = rx + 0.013 + 0.0015 * t
+        spin_len = 0.030 + 0.002 * t
+        spin_dz = 0.000
+        spin_rw = (0.0090, 0.0080)   # hatchet-shaped, tall in Z, thin in X
+        spin_rt = (0.0090, 0.0135)
+        tp_x = rx + 0.007 + 0.001 * t
         tp_y = y - 0.009
         tp_z = z + 0.001
         tp_rw = (0.0060, 0.0048)
@@ -172,38 +172,37 @@ def build_generic(label):
 
 def build_sacrum():
     b = K.Builder("Sacrum")
-    # wedge body built from horizontal rings
+    # wedge body built from horizontal rings (narrower than the first pass)
     ts = [0.0, 0.16, 0.36, 0.60, 0.82, 1.0]
-    ys = [-0.006, -0.011, -0.019, -0.029, -0.038, -0.044]
+    ys = [-0.008, -0.013, -0.021, -0.031, -0.040, -0.046]
     zs = [S.SACRUM_TOP - (S.SACRUM_TOP - S.SACRUM_APEX) * t for t in ts]
-    rxs = [0.052, 0.051, 0.046, 0.036, 0.025, 0.016]
-    rys = [0.024, 0.022, 0.019, 0.015, 0.012, 0.009]
+    rxs = [0.042, 0.041, 0.036, 0.028, 0.019, 0.011]
+    rys = [0.022, 0.020, 0.017, 0.014, 0.010, 0.008]
     line = [(0.0, ys[i], zs[i]) for i in range(len(ts))]
-    b.add(K.vertical_loft(line, rxs, rys, n=22, e=0.62))
+    b.add(K.vertical_loft(line, rxs, rys, n=22, e=0.75))
     # sacral promontory
-    b.add(K.superellipsoid((0.0, 0.019, 0.944), (0.032, 0.016, 0.013),
-                           e=0.75, segs=18, rings=8))
+    b.add(K.superellipsoid((0.0, 0.015, 0.944), (0.025, 0.014, 0.012),
+                           e=0.80, segs=18, rings=8))
     # lateral masses (alae) articulating with the ilia
     for sx in (-1, 1):
-        b.add(K.superellipsoid((sx * 0.040, -0.024, 0.929), (0.020, 0.021, 0.034),
-                               e=0.70, segs=16, rings=10, rot=(-8, 0, sx * 8)))
+        b.add(K.superellipsoid((sx * 0.031, -0.025, 0.930), (0.014, 0.015, 0.022),
+                               e=0.75, segs=16, rings=10, rot=(-8, 0, sx * 8)))
     # median sacral crest with tubercles
-    crest = [(0, -0.031, 0.948), (0, -0.035, 0.930), (0, -0.041, 0.910),
+    crest = [(0, -0.030, 0.948), (0, -0.034, 0.930), (0, -0.040, 0.910),
              (0, -0.047, 0.890)]
-    b.add(K.sweep(crest, [0.0055, 0.0050, 0.0048, 0.0040],
-                  [0.0050, 0.0052, 0.0050, 0.0040],
+    b.add(K.sweep(crest, [0.0048, 0.0044, 0.0042, 0.0036],
+                  [0.0046, 0.0048, 0.0046, 0.0036],
                   up_hint=(0, 0, 1), n=10, per_seg=4))
-    for zc, yc in ((0.943, -0.032), (0.925, -0.037), (0.906, -0.043), (0.888, -0.049)):
-        b.add(K.superellipsoid((0.0, yc - 0.001, zc), (0.0065, 0.0050, 0.0050),
+    for zc, yc in ((0.943, -0.031), (0.925, -0.036), (0.906, -0.042), (0.888, -0.048)):
+        b.add(K.superellipsoid((0.0, yc - 0.001, zc), (0.0055, 0.0045, 0.0045),
                                e=0.8, segs=10, rings=6))
-    # sacral cornua and hiatus edges
+    # sacral cornua and intermediate crests
     for sx in (-1, 1):
-        b.add(K.superellipsoid((sx * 0.009, -0.049, 0.877), (0.0045, 0.0065, 0.0080),
+        b.add(K.superellipsoid((sx * 0.007, -0.048, 0.877), (0.0040, 0.0055, 0.0070),
                                e=0.85, segs=10, rings=6))
-        # intermediate crest hint
-        b.add(K.sweep([(sx * 0.017, -0.029, 0.940), (sx * 0.014, -0.040, 0.912),
-                       (sx * 0.010, -0.046, 0.884)],
-                      [0.0032, 0.0030, 0.0026], [0.0032, 0.0030, 0.0026],
+        b.add(K.sweep([(sx * 0.017, -0.028, 0.940), (sx * 0.014, -0.039, 0.912),
+                       (sx * 0.010, -0.045, 0.884)],
+                      [0.0030, 0.0028, 0.0024], [0.0030, 0.0028, 0.0024],
                       up_hint=(0, 0, 1), n=8, per_seg=3))
     return b
 
@@ -211,16 +210,16 @@ def build_sacrum():
 def build_coccyx():
     b = K.Builder("Coccyx")
     segs = [
-        ((0.0, -0.049, 0.862), (0.0135, 0.0090, 0.0065)),
-        ((0.0, -0.048, 0.852), (0.0110, 0.0080, 0.0055)),
-        ((0.0, -0.045, 0.843), (0.0080, 0.0065, 0.0050)),
-        ((0.0, -0.040, 0.834), (0.0050, 0.0050, 0.0045)),
+        ((0.0, -0.048, 0.862), (0.0095, 0.0070, 0.0055)),
+        ((0.0, -0.047, 0.852), (0.0080, 0.0060, 0.0050)),
+        ((0.0, -0.044, 0.843), (0.0060, 0.0050, 0.0045)),
+        ((0.0, -0.040, 0.834), (0.0040, 0.0040, 0.0040)),
     ]
     for (c, r) in segs:
-        b.add(K.superellipsoid(c, r, e=0.8, segs=12, rings=8))
+        b.add(K.superellipsoid(c, r, e=0.85, segs=12, rings=8))
     # small transverse processes of the first coccygeal segment
     for sx in (-1, 1):
-        b.add(K.superellipsoid((sx * 0.014, -0.048, 0.860), (0.0060, 0.0045, 0.0040),
+        b.add(K.superellipsoid((sx * 0.010, -0.047, 0.860), (0.0045, 0.0035, 0.0030),
                                e=0.85, segs=8, rings=6))
     return b
 

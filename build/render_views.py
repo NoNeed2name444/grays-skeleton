@@ -16,7 +16,7 @@ import math
 import time
 import argparse
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -37,11 +37,11 @@ FINAL_VIEWS = [
     dict(name="skull_lateral", sel="skull", loc=V(-4, 0, 1.60), target=V(0, 0.0, 1.60), scale=0.245, res=(1000, 1050)),
     dict(name="thorax_anterior", sel="thorax", loc=V(0, 4, 1.23), target=V(0, 0.0, 1.23), scale=0.385, res=(1000, 1100)),
     dict(name="thorax_posterior", sel="thorax", loc=V(0, -4, 1.23), target=V(0, 0.0, 1.23), scale=0.385, res=(1000, 1100)),
-    dict(name="thorax_lateral", sel="thorax", loc=V(-4, 0, 1.23), target=V(0, 0.0, 1.23), scale=0.385, res=(1000, 1100)),
+    dict(name="thorax_lateral", sel="thorax", loc=V(4, 0, 1.23), target=V(0, 0.0, 1.23), scale=0.385, res=(1000, 1100)),
     dict(name="pelvis", sel="pelvis", loc=V(0, 4, 0.90), target=V(0, 0, 0.90), scale=0.30, res=(1000, 900)),
     dict(name="spine_lateral", sel="spine", loc=V(-4, 0, 1.17), target=V(0, 0.0, 1.17), scale=0.80, res=(500, 1300)),
     dict(name="hand_right", sel="hand_right", loc=V(0.192, 4, 0.74), target=V(0.192, 0, 0.74), scale=0.225, res=(800, 1100)),
-    dict(name="foot_right", sel="foot_right", loc=V(0.090, 0.055, 4.0), target=V(0.090, 0.055, 0.03), scale=0.30, res=(800, 1100), top_down=True),
+    dict(name="foot_right", sel="foot_right", loc=V(0.090, 0.055, 4.0), target=V(0.090, 0.055, 0.03), scale=0.30, res=(800, 1100), top_down=True, up=(0, -1, 0)),
     dict(name="femur_right", sel="femur_right", loc=V(0.095, 4, 0.70), target=V(0.095, 0, 0.70), scale=0.49, res=(600, 1200)),
     dict(name="leg_right", sel="leg_right", loc=V(0.090, 4, 0.27), target=V(0.090, 0, 0.27), scale=0.45, res=(600, 1200)),
     dict(name="forearm_left", sel="forearm_left", loc=V(-0.185, 4, 0.96), target=V(-0.185, 0, 0.96), scale=0.31, res=(600, 1200)),
@@ -106,8 +106,8 @@ def setup_world(scene):
     world.use_nodes = True
     bg = world.node_tree.nodes.get("Background")
     if bg is not None:
-        bg.inputs["Color"].default_value = (0.72, 0.76, 0.82, 1.0)
-        bg.inputs["Strength"].default_value = 0.45
+        bg.inputs["Color"].default_value = (0.68, 0.72, 0.78, 1.0)
+        bg.inputs["Strength"].default_value = 0.28
     scene.world = world
 
 
@@ -143,7 +143,7 @@ def place_lights(lights, view, right, up_cam, fwd):
         "fill": target - fwd * (1.20 * R) - right * (1.55 * R) + up_cam * (0.15 * R),
         "rim": target + fwd * (1.45 * R) - right * (0.35 * R) + up_cam * (1.30 * R),
     }
-    base_power = {"key": 480.0, "fill": 150.0, "rim": 300.0}
+    base_power = {"key": 620.0, "fill": 110.0, "rim": 340.0}
     base_size = {"key": 0.85, "fill": 1.30, "rim": 0.95}
     for name, obj in lights.items():
         obj.location = positions[name]
@@ -161,19 +161,22 @@ def render_view(scene, cam, lights, view, out_dir, samples):
     loc, target = view["loc"], view["target"]
     fwd = (target - loc).normalized()
     cam.location = loc
-    cam.rotation_euler = fwd.to_track_quat("-Z", "Y").to_euler()
     cam.data.type = "ORTHO"
     cam.data.ortho_scale = view["scale"]
     if view.get("top_down"):
-        up_ref = Vector((0, 1, 0))
-        right = fwd.cross(up_ref).normalized()
-        up_cam = right.cross(fwd).normalized()
+        up_ref = Vector(view.get("up", (0, 1, 0)))
     else:
-        right = fwd.cross(Vector((0, 0, 1)))
-        if right.length < 1e-6:
-            right = Vector((1, 0, 0))
-        right.normalize()
-        up_cam = right.cross(fwd).normalized()
+        up_ref = Vector((0, 0, 1))
+    right = fwd.cross(up_ref)
+    if right.length < 1e-6:
+        right = Vector((1, 0, 0))
+    right.normalize()
+    up_cam = right.cross(fwd).normalized()
+    # camera local axes: X = screen right, Y = screen up, -Z = view direction
+    rot = Matrix(((right.x, up_cam.x, -fwd.x),
+                  (right.y, up_cam.y, -fwd.y),
+                  (right.z, up_cam.z, -fwd.z)))
+    cam.rotation_euler = rot.to_euler()
     place_lights(lights, view, right, up_cam, fwd)
     path = os.path.join(out_dir, view["name"] + ".png")
     scene.render.filepath = path
@@ -214,6 +217,10 @@ def main():
     scene.render.use_file_extension = True
     try:
         scene.view_settings.view_transform = "AgX"
+    except Exception:
+        pass
+    try:
+        scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         pass
     setup_world(scene)

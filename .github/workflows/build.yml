@@ -43,6 +43,7 @@ jobs:
 
       - name: Phase 3 - skeleton forms
         run: |
+          set -o pipefail
           /opt/blender/blender --background --factory-startup \
             --python build/02_forms.py -- --out out/GraysSkeleton.blend 2>&1 | tail -80
           echo "--- build log ---"
@@ -57,6 +58,7 @@ jobs:
 
       - name: Render review views (final + blockout)
         run: |
+          set -o pipefail
           /opt/blender/blender --background out/GraysSkeleton.blend \
             --python build/render_views.py -- --out out/review/raw --mode final --samples 24 2>&1 | tail -60
           echo "--- final render log ---"

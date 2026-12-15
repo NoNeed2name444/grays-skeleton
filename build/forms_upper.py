@@ -78,18 +78,18 @@ def build_scapula(sx):
             z += 0.004 * math.sin(math.pi * u) * (1.0 - t) * t * 4.0
             row.append((sx * x, y, z))
         rows.append(row)
-    b.add(K.sheet_shell(rows, 0.0055))
+    b.add(K.sheet_shell(rows, 0.0065))
     # spine of the scapula on the dorsal surface
     spine_path = [
-        (sx * 0.074, -0.094, 1.360),
-        (sx * 0.094, -0.082, 1.386),
-        (sx * 0.118, -0.064, 1.412),
-        (sx * 0.136, -0.050, 1.428),
+        (sx * 0.071, -0.094, 1.362),
+        (sx * 0.090, -0.088, 1.386),
+        (sx * 0.116, -0.075, 1.412),
+        (sx * 0.136, -0.058, 1.430),
     ]
-    add_sweep(b, spine_path, [0.0058, 0.0068, 0.0075, 0.0080],
-              [0.0065, 0.0075, 0.0082, 0.0085], n=12, per_seg=5, e=0.85)
+    add_sweep(b, spine_path, [0.0065, 0.0080, 0.0090, 0.0100],
+              [0.0075, 0.0095, 0.0110, 0.0110], n=12, per_seg=5, e=0.85)
     # acromion: flattened process from the spine end over the shoulder joint
-    b.add(K.superellipsoid((sx * 0.157, -0.0275, 1.436), (0.033, 0.014, 0.0070),
+    b.add(K.superellipsoid((sx * 0.160, -0.026, 1.438), (0.034, 0.014, 0.0075),
                            e=0.72, segs=20, rings=10, rot=(0, 0, sx * 40)))
     # coracoid process hooking forward and laterally
     cor = [
@@ -98,12 +98,12 @@ def build_scapula(sx):
         (sx * 0.156, 0.004, 1.423),
         (sx * 0.160, 0.020, 1.418),
     ]
-    add_sweep(b, cor, [0.0072, 0.0066, 0.0058, 0.0044],
-              [0.0090, 0.0078, 0.0066, 0.0046], n=12, per_seg=5, e=0.88)
+    add_sweep(b, cor, [0.0078, 0.0072, 0.0064, 0.0050],
+              [0.0095, 0.0085, 0.0072, 0.0050], n=12, per_seg=5, e=0.88)
     # glenoid cavity and neck
-    b.add(K.superellipsoid((sx * 0.149, -0.024, 1.398), (0.0075, 0.0155, 0.0220),
+    b.add(K.superellipsoid((sx * 0.150, -0.024, 1.398), (0.0080, 0.0160, 0.0230),
                            e=0.80, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.140, -0.036, 1.398), (0.0145, 0.0190, 0.0220),
+    b.add(K.superellipsoid((sx * 0.141, -0.036, 1.398), (0.0150, 0.0195, 0.0230),
                            e=0.75, segs=16, rings=10))
     return b
 
@@ -116,11 +116,11 @@ def build_humerus(sx):
     b = K.Builder("Humerus." + ("R" if sx > 0 else "L"))
     # head and tubercles
     b.add(K.ellipsoid((sx * 0.174, -0.005, 1.402), (0.0225, 0.0225, 0.0225), segs=22, rings=12))
-    b.add(K.superellipsoid((sx * 0.182, -0.004, 1.393), (0.018, 0.020, 0.016),
+    b.add(K.superellipsoid((sx * 0.182, -0.003, 1.394), (0.019, 0.021, 0.018),
                            e=0.90, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.196, -0.002, 1.417), (0.014, 0.016, 0.018),
+    b.add(K.superellipsoid((sx * 0.194, -0.001, 1.416), (0.012, 0.015, 0.017),
                            e=0.88, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.174, 0.014, 1.405), (0.010, 0.009, 0.012),
+    b.add(K.superellipsoid((sx * 0.174, 0.012, 1.405), (0.009, 0.008, 0.011),
                            e=0.88, segs=14, rings=8))
     # shaft
     line = [
@@ -131,21 +131,21 @@ def build_humerus(sx):
         (sx * 0.186, 0.000, 1.155),
         (sx * 0.184, 0.002, 1.128),
     ]
-    b.add(K.vertical_loft(line, [0.0165, 0.0140, 0.0110, 0.0105, 0.0125, 0.0170],
-                          [0.0170, 0.0150, 0.0120, 0.0115, 0.0120, 0.0135], n=18, e=0.92))
+    b.add(K.vertical_loft(line, [0.0170, 0.0145, 0.0120, 0.0115, 0.0135, 0.0185],
+                          [0.0175, 0.0155, 0.0130, 0.0125, 0.0130, 0.0145], n=18, e=0.92))
     # deltoid tuberosity
-    b.add(K.superellipsoid((sx * 0.195, 0.004, 1.255), (0.009, 0.008, 0.020),
+    b.add(K.superellipsoid((sx * 0.195, 0.004, 1.255), (0.008, 0.007, 0.019),
                            e=0.85, segs=12, rings=8))
-    # distal block and condyles
-    b.add(K.superellipsoid((sx * 0.183, 0.002, 1.110), (0.028, 0.014, 0.016),
+    # distal flared block and blended condyles
+    b.add(K.superellipsoid((sx * 0.183, 0.002, 1.116), (0.029, 0.015, 0.022),
                            e=0.75, segs=20, rings=10))
-    b.add(K.superellipsoid((sx * 0.199, 0.000, 1.095), (0.0115, 0.0135, 0.0120),
+    b.add(K.superellipsoid((sx * 0.199, 0.000, 1.098), (0.0115, 0.0135, 0.0125),
                            e=0.90, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.174, 0.002, 1.092), (0.0135, 0.0150, 0.0130),
-                           e=0.86, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.154, -0.003, 1.087), (0.0090, 0.0095, 0.0110),
+    b.add(K.superellipsoid((sx * 0.174, 0.002, 1.095), (0.0135, 0.0150, 0.0135),
+                           e=0.88, segs=18, rings=10))
+    b.add(K.superellipsoid((sx * 0.152, -0.003, 1.092), (0.0080, 0.0090, 0.0100),
                            e=0.90, segs=14, rings=8))
-    b.add(K.superellipsoid((sx * 0.208, -0.002, 1.099), (0.0075, 0.0080, 0.0085),
+    b.add(K.superellipsoid((sx * 0.209, -0.002, 1.103), (0.0065, 0.0070, 0.0075),
                            e=0.90, segs=14, rings=8))
     return b
 
@@ -153,14 +153,14 @@ def build_humerus(sx):
 def build_radius(sx):
     b = K.Builder("Radius." + ("R" if sx > 0 else "L"))
     # head and neck
-    b.add(K.superellipsoid((sx * 0.196, 0.000, 1.082), (0.0120, 0.0120, 0.0060),
+    b.add(K.superellipsoid((sx * 0.196, 0.000, 1.082), (0.0125, 0.0125, 0.0065),
                            e=0.86, segs=18, rings=8))
     b.add(K.vertical_loft([(sx * 0.196, 0.000, 1.079), (sx * 0.1945, 0.002, 1.058)],
-                          [0.0082, 0.0076], [0.0082, 0.0076], n=14, e=0.95))
+                          [0.0088, 0.0082], [0.0088, 0.0082], n=14, e=0.95))
     # radial tuberosity
-    b.add(K.superellipsoid((sx * 0.189, 0.008, 1.050), (0.0070, 0.0070, 0.0100),
+    b.add(K.superellipsoid((sx * 0.189, 0.008, 1.050), (0.0075, 0.0075, 0.0110),
                            e=0.86, segs=12, rings=8))
-    # shaft
+    # shaft (thicker and flared at both ends)
     line = [
         (sx * 0.194, 0.000, 1.062),
         (sx * 0.196, -0.001, 1.000),
@@ -168,12 +168,12 @@ def build_radius(sx):
         (sx * 0.202, -0.003, 0.885),
         (sx * 0.204, -0.004, 0.858),
     ]
-    b.add(K.vertical_loft(line, [0.0080, 0.0065, 0.0062, 0.0080, 0.0130],
-                          [0.0090, 0.0075, 0.0072, 0.0085, 0.0095], n=16, e=0.92))
+    b.add(K.vertical_loft(line, [0.0090, 0.0078, 0.0075, 0.0095, 0.0150],
+                          [0.0100, 0.0088, 0.0085, 0.0100, 0.0110], n=16, e=0.92))
     # distal expansion and styloid process
-    b.add(K.superellipsoid((sx * 0.203, -0.004, 0.846), (0.0150, 0.0100, 0.0120),
+    b.add(K.superellipsoid((sx * 0.203, -0.004, 0.847), (0.0165, 0.0115, 0.0135),
                            e=0.85, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.210, -0.006, 0.835), (0.0060, 0.0070, 0.0080),
+    b.add(K.superellipsoid((sx * 0.211, -0.006, 0.836), (0.0065, 0.0075, 0.0085),
                            e=0.90, segs=12, rings=8))
     return b
 
@@ -181,9 +181,9 @@ def build_radius(sx):
 def build_ulna(sx):
     b = K.Builder("Ulna." + ("R" if sx > 0 else "L"))
     # olecranon and coronoid process
-    b.add(K.superellipsoid((sx * 0.160, -0.012, 1.100), (0.0105, 0.0130, 0.0150),
+    b.add(K.superellipsoid((sx * 0.160, -0.010, 1.100), (0.0115, 0.0145, 0.0165),
                            e=0.80, segs=18, rings=10))
-    b.add(K.superellipsoid((sx * 0.167, 0.011, 1.076), (0.0090, 0.0100, 0.0080),
+    b.add(K.superellipsoid((sx * 0.166, 0.010, 1.078), (0.0100, 0.0110, 0.0090),
                            e=0.86, segs=14, rings=8))
     # shaft
     line = [
@@ -193,12 +193,12 @@ def build_ulna(sx):
         (sx * 0.172, -0.001, 0.880),
         (sx * 0.173, -0.002, 0.850),
     ]
-    b.add(K.vertical_loft(line, [0.0105, 0.0085, 0.0072, 0.0064, 0.0080],
-                          [0.0105, 0.0085, 0.0074, 0.0066, 0.0085], n=16, e=0.92))
+    b.add(K.vertical_loft(line, [0.0115, 0.0095, 0.0085, 0.0078, 0.0095],
+                          [0.0115, 0.0095, 0.0086, 0.0080, 0.0095], n=16, e=0.92))
     # head and styloid process
-    b.add(K.superellipsoid((sx * 0.173, -0.003, 0.840), (0.0095, 0.0100, 0.0070),
+    b.add(K.superellipsoid((sx * 0.173, -0.003, 0.841), (0.0105, 0.0110, 0.0075),
                            e=0.86, segs=16, rings=8))
-    b.add(K.superellipsoid((sx * 0.164, -0.008, 0.834), (0.0040, 0.0045, 0.0080),
+    b.add(K.superellipsoid((sx * 0.164, -0.008, 0.834), (0.0045, 0.0050, 0.0085),
                            e=0.90, segs=10, rings=8))
     return b
 
