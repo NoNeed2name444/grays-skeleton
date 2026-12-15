@@ -23,8 +23,8 @@
     "IntervertebralDisc": 23,
     "Enamel": 32
   },
-  "vertices": 108288,
-  "faces": 118670,
+  "vertices": 109164,
+  "faces": 119646,
   "bounds": {
     "min": [
       -0.27051,

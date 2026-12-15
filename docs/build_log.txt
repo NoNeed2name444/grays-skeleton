@@ -1,4 +1,4 @@
-Gray's Skeleton build  2026-12-15 19:04 UTC
+Gray's Skeleton build  2026-12-15 19:26 UTC
 subject SK_GraysSkeleton_Rig  height 1.700 m  units metres  Z up, +Y anterior, +X right
 plate set: Gray's Anatomy (1918), reference/plates/
 OK    Skull             61 objects
@@ -9,7 +9,7 @@ OK    UpperLimb.L       32 objects
 OK    Pelvis             2 objects
 OK    LowerLimb.R       30 objects
 OK    LowerLimb.L       30 objects
-TOTAL 281 objects, 108288 vertices, 118670 faces
+TOTAL 281 objects, 109164 vertices, 119646 faces
 BOUNDS min (-0.2705, -0.1150, 0.0020)  max (0.2705, 0.1932, 1.7000)
 HEIGHT 1.6980 m   WIDTH 0.5410 m   DEPTH 0.3082 m
 GLB written: /home/runner/work/grays-skeleton/grays-skeleton/out/GraysSkeleton.glb
