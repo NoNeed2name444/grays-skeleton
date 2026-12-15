@@ -91,9 +91,12 @@ class Part:
     def done(self, thickness=None):
         ob = finish(self.bm, self.name, self.coll, self.mat)
         self.bm = None
+        # weld first: a shell built from independent quads must be continuous
+        # before it is given thickness, or every quad becomes its own slab
+        merge_near(ob, 1e-5)
         if thickness:
             solidify(ob, thickness)
-        merge_near(ob, 1e-5)
+            merge_near(ob, 1e-5)
         return ob
 
     # -- solids ------------------------------------------------------------
@@ -116,6 +119,10 @@ class Part:
 
     def quads(self, quads):
         add_quads(self.bm, quads)
+        return self
+
+    def quad_grid(self, quads):
+        add_quad_grid(self.bm, quads)
         return self
 
 
@@ -258,11 +265,12 @@ def add_sweep(bm, pts, rads, sides=12, cap_a=True, cap_b=True,
                               (cap_b, rings[-1], tangents[-1])):
         if not do_cap:
             continue
-        centre = bm.verts.new(sum((v.co for v in ring), Vector()) / len(ring))
+        centre_co = sum((v.co for v in ring), Vector()) / len(ring)
+        centre = bm.verts.new(centre_co)
         for k in range(sides):
             k2 = (k + 1) % sides
             try:
-                if tip.dot(ring[k].co - centre) >= 0:
+                if tip.dot(ring[k].co - centre_co) >= 0:
                     bm.faces.new((ring[k], ring[k2], centre))
                 else:
                     bm.faces.new((ring[k2], ring[k], centre))
@@ -337,6 +345,30 @@ def add_plate(bm, outline, thickness, matrix):
 def add_quads(bm, quads):
     for quad in quads:
         verts = [bm.verts.new(Vector(p)) for p in quad]
+        try:
+            bm.faces.new(verts)
+        except ValueError:
+            pass
+
+
+def add_quad_grid(bm, quads, tol=1e-5):
+    """Add quads sharing their corner vertices, so a shell is one surface."""
+    pool = {}
+
+    def key(co):
+        return (round(co[0] / tol), round(co[1] / tol), round(co[2] / tol))
+
+    for quad in quads:
+        verts = []
+        for p in quad:
+            k = key(p)
+            v = pool.get(k)
+            if v is None:
+                v = bm.verts.new(Vector(p))
+                pool[k] = v
+            verts.append(v)
+        if len(set(verts)) < 3:
+            continue
         try:
             bm.faces.new(verts)
         except ValueError:

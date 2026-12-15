@@ -23,11 +23,11 @@ SIDES = ((1.0, ".R"), (-1.0, ".L"))
 
 # (label, z of body centre, y of body centre, half-width, half-depth, half-height)
 SPINE = [
-    ("C1", 1.525, -0.030, 0.011, 0.009, 0.008),
-    ("C2", 1.505, -0.032, 0.011, 0.010, 0.009),
-    ("C3", 1.486, -0.033, 0.010, 0.009, 0.008),
-    ("C4", 1.467, -0.034, 0.010, 0.009, 0.008),
-    ("C5", 1.449, -0.035, 0.011, 0.009, 0.008),
+    ("C1", 1.530, -0.030, 0.011, 0.009, 0.008),
+    ("C2", 1.509, -0.032, 0.011, 0.010, 0.009),
+    ("C3", 1.489, -0.033, 0.010, 0.009, 0.008),
+    ("C4", 1.469, -0.034, 0.010, 0.009, 0.008),
+    ("C5", 1.450, -0.035, 0.011, 0.009, 0.008),
     ("C6", 1.432, -0.036, 0.011, 0.010, 0.008),
     ("C7", 1.415, -0.037, 0.012, 0.010, 0.009),
     ("T1", 1.393, -0.042, 0.016, 0.012, 0.010),
@@ -42,11 +42,11 @@ SPINE = [
     ("T10", 1.191, -0.052, 0.024, 0.017, 0.014),
     ("T11", 1.168, -0.048, 0.024, 0.017, 0.014),
     ("T12", 1.146, -0.044, 0.025, 0.018, 0.015),
-    ("L1", 1.115, -0.040, 0.028, 0.019, 0.016),
-    ("L2", 1.080, -0.037, 0.029, 0.020, 0.017),
-    ("L3", 1.043, -0.035, 0.030, 0.021, 0.017),
-    ("L4", 1.005, -0.034, 0.031, 0.021, 0.017),
-    ("L5", 0.965, -0.034, 0.032, 0.021, 0.016),
+    ("L1", 1.118, -0.040, 0.028, 0.019, 0.016),
+    ("L2", 1.084, -0.037, 0.029, 0.020, 0.017),
+    ("L3", 1.049, -0.035, 0.030, 0.021, 0.017),
+    ("L4", 1.012, -0.034, 0.031, 0.021, 0.017),
+    ("L5", 0.973, -0.034, 0.032, 0.021, 0.016),
 ]
 
 SPINE_BY_NAME = {row[0]: row for row in SPINE}
@@ -92,7 +92,7 @@ def build_cranial_vault(coll, mat):
         if not faces:
             continue
         part = Part(name, coll, mat)
-        part.quads(faces)
+        part.quad_grid(faces)
         obj = part.done(thickness=0.0055)
         objs.append(obj)
     return objs
@@ -214,40 +214,52 @@ def build_face(coll, mat):
 
 
 def build_mandible(coll, mat):
+    # The alveolar (upper) border of the mandible sits 1 cm below the
+    # maxillary teeth at 1.512, so the two dental arches meet. The condyle is
+    # at the temporomandibular joint under the zygomatic root.
     part = Part("Mandible", coll, mat)
-    pts = [(0.058, 0.018, 1.558)]
-    rads = [(0.008, 0.008)]
-    tail = [(0.050, 0.036, 1.528), (0.046, 0.030, 1.498),
-            (0.045, 0.010, 1.478), (0.038, 0.048, 1.478),
-            (0.024, 0.070, 1.480), (0.010, 0.080, 1.482)]
-    tail_r = [(0.007, 0.007), (0.010, 0.009), (0.011, 0.010), (0.010, 0.010),
-              (0.009, 0.010), (0.010, 0.011)]
+    pts = [(0.060, 0.020, 1.548)]
+    rads = [(0.009, 0.009)]
+    tail = [(0.053, 0.038, 1.520), (0.051, 0.030, 1.498),
+            (0.050, 0.012, 1.486), (0.046, 0.048, 1.490),
+            (0.030, 0.072, 1.496), (0.014, 0.084, 1.500),
+            (0.000, 0.087, 1.501)]
+    tail_r = [(0.008, 0.008), (0.010, 0.009), (0.011, 0.010), (0.010, 0.010),
+              (0.009, 0.010), (0.009, 0.011), (0.009, 0.011)]
     pts += tail
     rads += tail_r
     # mirror up the other side
-    for p, r in zip(reversed(tail), reversed(tail_r)):
+    for p, r in zip(reversed(tail[:-1]), reversed(tail_r[:-1])):
         pts.append((-p[0], p[1], p[2]))
         rads.append(r)
-    pts.append((-0.058, 0.018, 1.558))
-    rads.append((0.008, 0.008))
+    pts.append((-0.060, 0.020, 1.548))
+    rads.append((0.009, 0.009))
     part.sweep(pts, rads, sides=10)
 
     for s, suf in SIDES:
         # ramus as a thin sheet
-        ramus = [(s * 0.030, 0.014, 1.560), (s * 0.030, 0.020, 1.520),
-                 (s * 0.032, 0.026, 1.480)]
+        ramus = [(s * 0.032, 0.014, 1.550), (s * 0.032, 0.020, 1.520),
+                 (s * 0.033, 0.026, 1.490)]
         quads = []
         for i in range(len(ramus) - 1):
             a0, a1 = ramus[i], ramus[i + 1]
             inner0 = (a0[0] - s * 0.010, a0[1] - 0.008, a0[2])
             inner1 = (a1[0] - s * 0.010, a1[1] - 0.008, a1[2])
             quads.append([a0, a1, inner1, inner0])
-        part.quads(quads)
+        part.quad_grid(quads)
         # condyle and coronoid
-        part.ellipsoid((s * 0.058, 0.018, 1.558), (0.010, 0.007, 0.006), 10, 7)
-        part.sweep([(s * 0.040, 0.038, 1.520), (s * 0.036, 0.045, 1.545)],
+        part.ellipsoid((s * 0.058, 0.018, 1.552), (0.010, 0.007, 0.006), 10, 7)
+        part.sweep([(s * 0.038, 0.036, 1.512), (s * 0.035, 0.044, 1.538)],
                    [(0.006, 0.007), (0.003, 0.004)], sides=6)
-    return [part.done(thickness=0.004)]
+
+    # lower teeth on the mandibular alveolar arch
+    part_low = Part("TeethLower", coll, mat)
+    for s, suf in SIDES:
+        for u in (0.10, 0.26, 0.42, 0.56, 0.70, 0.83, 0.93, 1.00):
+            x, y = dental_arch(u * 0.94)
+            w = 0.0055 + 0.0030 * u
+            part_low.box((s * x, y - 0.002, 1.499), (w, 0.007, 0.011))
+    return [part.done(thickness=0.004), part_low.done()]
 
 
 def build_hyoid(coll, mat):
@@ -360,7 +372,7 @@ def build_spine(coll, bone, disc_mat):
                 (math.cos(a1) * w0, y0 + math.sin(a1) * d0, z0),
                 (math.cos(a1) * w1, y1 + math.sin(a1) * d1, z1),
                 (math.cos(a0) * w1, y1 + math.sin(a0) * d1, z1)])
-    part.quads(quads)
+    part.quad_grid(quads)
     for s, suf in SIDES:
         # ala spreading to the sacroiliac joint
         part.sweep([(s * 0.030, -0.040, 0.940), (s * 0.048, -0.046, 0.930),
@@ -397,7 +409,7 @@ RIB_TABLE = [
     (12, 0.096, 0.074, 0.078, 1.120, 0.024),
 ]
 
-# profile of the rib as (fraction along, x factor of a, y factor of d, z factor)
+# profile of the rib as (fraction along, x factor of a, y offset in depths, z factor)
 RIB_PROFILE = [
     (0.00, 0.10, 0.00, 0.00),
     (0.12, 0.26, -0.18, -0.05),
@@ -406,6 +418,8 @@ RIB_PROFILE = [
     (0.54, 0.86, -0.30, -0.50),
     (0.68, 0.97, -0.12, -0.66),
     (0.80, 1.00, 0.22, -0.80),
+    (0.94, 0.96, 0.62, -0.95),
+    (1.00, 0.92, 0.78, -1.00),
 ]
 
 STERNUM_Z = {1: 1.400, 2: 1.335, 3: 1.305, 4: 1.278,
@@ -413,28 +427,19 @@ STERNUM_Z = {1: 1.400, 2: 1.335, 3: 1.305, 4: 1.278,
 
 
 def _rib_path(rib, a, d, end_x, end_z, y_vert, z_vert, side):
+    """One rib, from its head at the vertebra round to the costochondral
+    junction. A rib spirals: back at the head, out to its widest at the angle,
+    then forward and down, ending forward of the spine beside the sternum."""
     pts = []
     rads = []
-    first = None
     for frac, fx, fy, fz in RIB_PROFILE:
         x = a * fx
-        y = y_vert + 0.004 + d * fy
+        y = y_vert + 0.006 + d * fy
         z = z_vert + (end_z - z_vert) * fz
-        if first is None:
-            first = (x, y, z)
         pts.append((side * x, y, z))
-        # a rib is flat: wide in the plane of the chest, thin across it
-        t = 0.011 - 0.004 * frac
-        rads.append((t, t * 0.55))
-    # tail into the costochondral junction
-    tip_y = y_vert + 0.004 + d * 0.55
-    for k in range(1, 4):
-        t = k / 3.0
-        x = geo.lerp(a * 1.00, end_x, t)
-        y = geo.lerp(y_vert + 0.004 + d * 0.22, y_vert + y_vert_offset(rib), t)
-        z = geo.lerp(z_vert + (end_z - z_vert) * -0.80, end_z, t)
-        pts.append((side * x, y, z))
-        rads.append((0.0070 - 0.0015 * t, 0.0040 - 0.0010 * t))
+        # a rib is flat: deep anteroposteriorly, thin through its width
+        t = 0.012 - 0.0045 * frac
+        rads.append((t, t * 0.6))
     return pts, rads
 
 
@@ -455,8 +460,8 @@ def build_ribs(coll, bone, cart):
             # head and tubercle
             part.ellipsoid((side * 0.012, y_vert + 0.002, z_vert),
                            (0.007, 0.010, 0.008), 10, 7)
-            part.ellipsoid((side * a * 0.26, y_vert + 0.004 - d * 0.18,
-                            z_vert - 0.008), (0.007, 0.008, 0.007), 10, 7)
+            part.ellipsoid((side * a * 0.26, y_vert + 0.006 - d * 0.18,
+                            z_vert - 0.006), (0.007, 0.008, 0.007), 10, 7)
             objs.append(part.done())
 
             # costal cartilage
@@ -483,18 +488,19 @@ def build_ribs(coll, bone, cart):
 
 def build_sternum(coll, mat):
     part = Part("Sternum", coll, mat)
+    # outline in local millimetres about the centre of the manubrium and body,
+    # so the plate's bevelled underside scales about its own centre
+    z0 = 1.282
     outline = [(0.000, 1.412), (0.026, 1.404), (0.024, 1.360),
                (0.017, 1.336), (0.024, 1.310), (0.021, 1.260),
                (0.015, 1.205), (0.013, 1.186), (0.000, 1.152),
                (-0.013, 1.186), (-0.015, 1.205), (-0.021, 1.260),
                (-0.024, 1.310), (-0.017, 1.336), (-0.024, 1.360),
                (-0.026, 1.404)]
-    mtx = frame((0.0, 0.058, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0))
-    # local y of the plate runs up in world Z, so shift the outline
-    shifted = [(u, v) for u, v in outline]
-    mtx = geo.trans(0.0, 0.058, 0.0) @ geo.Matrix(((1, 0, 0, 0), (0, 0, -1, 0),
-                                                   (0, 1, 0, 0), (0, 0, 0, 1)))
-    part.plate(shifted, 0.013, mtx)
+    local = [(u, v - z0) for u, v in outline]
+    mtx = geo.trans(0.0, 0.058, z0) @ geo.Matrix(((1, 0, 0, 0), (0, 0, -1, 0),
+                                                  (0, 1, 0, 0), (0, 0, 0, 1)))
+    part.plate(local, 0.013, mtx)
     # manubrial clavicular notches
     for s, suf in SIDES:
         part.ellipsoid((s * 0.024, 0.056, 1.404), (0.006, 0.008, 0.008), 8, 6)

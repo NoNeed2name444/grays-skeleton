@@ -49,7 +49,7 @@ HUMERUS = {
     "condyle": Vector((0.176, 0.004, 1.110)),
 }
 ELBOW = Vector((0.176, 0.004, 1.108))
-WRIST = Vector((0.178, 0.014, 0.868))
+WRIST = Vector((0.178, 0.014, 0.884))
 
 
 def shoulder_girdle(coll, bone, side, suf):
@@ -122,18 +122,18 @@ def radius_bone(coll, bone, side, suf):
     part = Part("Radius" + suf, coll, bone)
     pts = [
         (side * 0.188, 0.002, 1.106),
-        (side * 0.189, 0.008, 1.080),
+        (side * 0.189, 0.008, 1.078),
         (side * 0.191, 0.012, 1.030),
-        (side * 0.193, 0.014, 0.970),
-        (side * 0.194, 0.016, 0.920),
-        (side * 0.195, 0.018, 0.884),
-        (side * 0.196, 0.019, 0.868),
+        (side * 0.193, 0.014, 0.976),
+        (side * 0.194, 0.016, 0.932),
+        (side * 0.195, 0.017, 0.900),
+        (side * 0.196, 0.018, 0.883),
     ]
     rads = [(0.011, 0.011), (0.010, 0.010), (0.010, 0.009),
             (0.011, 0.010), (0.012, 0.010), (0.015, 0.011), (0.017, 0.012)]
     part.sweep(pts, rads, sides=10)
     part.ellipsoid((side * 0.188, 0.002, 1.104), (0.012, 0.013, 0.010), 12, 8)
-    part.ellipsoid((side * 0.196, 0.019, 0.864), (0.017, 0.012, 0.008), 12, 8)
+    part.ellipsoid((side * 0.196, 0.018, 0.880), (0.017, 0.012, 0.008), 12, 8)
     return [part.done()]
 
 
@@ -146,16 +146,16 @@ def ulna(coll, bone, side, suf):
         (side * 0.169, 0.000, 1.102),
         (side * 0.168, 0.004, 1.070),
         (side * 0.166, 0.008, 1.020),
-        (side * 0.164, 0.010, 0.960),
-        (side * 0.163, 0.012, 0.910),
-        (side * 0.162, 0.014, 0.876),
+        (side * 0.164, 0.010, 0.966),
+        (side * 0.163, 0.012, 0.920),
+        (side * 0.162, 0.014, 0.890),
     ]
     rads = [(0.010, 0.010), (0.012, 0.012), (0.013, 0.011),
             (0.011, 0.010), (0.011, 0.009), (0.010, 0.009),
             (0.010, 0.008), (0.008, 0.007)]
     part.sweep(pts, rads, sides=10)
     part.ellipsoid((side * 0.164, 0.002, 1.104), (0.010, 0.014, 0.015), 12, 8)
-    part.ellipsoid((side * 0.162, 0.014, 0.874), (0.007, 0.008, 0.008), 8, 6)
+    part.ellipsoid((side * 0.162, 0.014, 0.888), (0.007, 0.008, 0.008), 8, 6)
     return [part.done()]
 
 
@@ -171,7 +171,6 @@ CARPALS = [
     ("Hamate", -0.014, 0.005, -0.018, (0.0075, 0.007, 0.007)),
 ]
 
-METACARPAL_BASE_Z = 0.834
 FINGER_X = {"2": 0.021, "3": 0.006, "4": -0.008, "5": -0.021}
 FINGER_LEN = {
     "2": (0.040, 0.025, 0.019),
@@ -190,39 +189,41 @@ def hand(coll, bone, side, suf):
                        radii, 12, 8)
         objs.append(part.done())
 
-    # metacarpals: each from a carpal to its knuckle
+    # metacarpals: each from a carpal to its knuckle, 6.5-8.5 cm long
     for finger, dx in FINGER_X.items():
-        idx = int(finger)
-        base_z = wrist.z - 0.030
-        knuckle_z = base_z - 0.060
-        spread = dx * 1.25
+        base_z = wrist.z - 0.034
+        knuckle_z = base_z - (0.062 + 0.004 * (int(finger) - 3))
+        spread = dx * 1.30
         part = Part("Metacarpal%s%s" % (finger, suf), coll, bone)
         pts = [(wrist.x + side * dx, wrist.y + 0.006, base_z),
-               (wrist.x + side * dx * 1.15, wrist.y + 0.008, base_z - 0.030),
+               (wrist.x + side * dx * 1.15, wrist.y + 0.008, base_z - 0.032),
                (wrist.x + side * spread, wrist.y + 0.010, knuckle_z)]
         rads = [(0.0070, 0.0070), (0.0058, 0.0062), (0.0080, 0.0085)]
         part.sweep(pts, rads, sides=8)
         part.ellipsoid(pts[-1], (0.0080, 0.0082, 0.0080), 10, 7)
         objs.append(part.done())
 
-        # phalanges
+        # phalanges, fanning apart towards the tip and drawing forward
+        x0 = wrist.x + side * spread
         lengths = FINGER_LEN[finger]
         z = knuckle_z
-        x = wrist.x + side * spread
         for pidx, plen in enumerate(lengths, start=1):
             part = Part("Phalanx%s%d%s" % (finger, pidx, suf), coll, bone)
             z2 = z - plen
-            pts = [(x, wrist.y + 0.010, z),
-                   (x + side * 0.001, wrist.y + 0.008, (z + z2) * 0.5),
-                   (x + side * 0.002, wrist.y + 0.006, z2)]
+            x1 = x0 + side * (0.002 if side > 0 else -0.002) * pidx
+            y1 = wrist.y + 0.010 - 0.0015 * pidx
+            pts = [(x0, wrist.y + 0.010, z),
+                   ((x0 + x1) * 0.5, (wrist.y + 0.010 + y1) * 0.5, (z + z2) * 0.5),
+                   (x1, y1, z2)]
             r = 0.0072 - 0.0009 * pidx
             rads = [(r * 0.85, r * 0.85), (r * 0.78, r * 0.78), (r, r)]
             part.sweep(pts, rads, sides=8)
             part.ellipsoid(pts[-1], (r, r, r * 0.9), 8, 6)
             objs.append(part.done())
-            z = z2
+            x0, z = x1, z2
 
-    # thumb: metacarpal off the trapezium, angled forward and laterally
+    # thumb: metacarpal off the trapezium, angled forward and laterally,
+    # then two phalanges running on down and in towards the palm
     part = Part("Metacarpal1" + suf, coll, bone)
     pts = [(wrist.x + side * 0.020, wrist.y + 0.008, wrist.z - 0.040),
            (wrist.x + side * 0.035, wrist.y + 0.026, wrist.z - 0.058),
@@ -233,18 +234,19 @@ def hand(coll, bone, side, suf):
     tx = wrist.x + side * 0.045
     ty = wrist.y + 0.040
     tz = wrist.z - 0.072
-    for pidx, (plen, dy) in enumerate(((0.030, 0.014), (0.024, 0.010)), start=1):
+    for pidx, (plen, ddx, ddy) in enumerate(((0.028, -0.004, 0.012),
+                                             (0.022, -0.006, 0.008)), start=1):
         part = Part("Phalanx1%d%s" % (pidx, suf), coll, bone)
         pts = [(tx, ty, tz),
-               (tx + side * 0.004, ty + dy * 0.5, tz - plen * 0.5),
-               (tx + side * 0.007, ty + dy, tz - plen)]
+               (tx + side * ddx * 0.5, ty + ddy * 0.5, tz - plen * 0.5),
+               (tx + side * ddx, ty + ddy, tz - plen)]
         r = 0.0085 - 0.0012 * pidx
         part.sweep(pts, [(r * 0.9, r * 0.9), (r * 0.85, r * 0.85), (r, r)],
                    sides=8)
         part.ellipsoid(pts[-1], (r, r, r * 0.9), 8, 6)
         objs.append(part.done())
-        tx += side * 0.007
-        ty += dy
+        tx += side * ddx
+        ty += ddy
         tz -= plen
     return objs
 
@@ -421,7 +423,7 @@ def foot(coll, bone, side, suf):
         objs.append(part.done())
 
     # calcaneal tuberosity at the heel
-    part = Part("Calcaneus" + suf, coll, bone)
+    part = Part("CalcanealTuberosity" + suf, coll, bone)
     part.ellipsoid((ankle.x, -0.062, 0.024), (0.017, 0.020, 0.018), 12, 9)
     objs.append(part.done())
 
