@@ -2,13 +2,13 @@
   "status": "PASS",
   "failures": [],
   "warnings": [],
-  "objects": 275,
-  "bones_excluding_teeth_discs_cartilages": 200,
+  "objects": 281,
+  "bones_excluding_teeth_discs_cartilages": 206,
   "teeth": 32,
   "intervertebral_discs": 23,
   "costal_cartilages": 20,
   "region_counts": {
-    "Skull": 55,
+    "Skull": 61,
     "VertebralColumn": 49,
     "Thorax": 45,
     "UpperLimb.R": 32,
@@ -18,13 +18,13 @@
     "LowerLimb.L": 30
   },
   "material_counts": {
-    "Bone": 200,
+    "Bone": 206,
     "Cartilage": 20,
     "IntervertebralDisc": 23,
     "Enamel": 32
   },
-  "vertices": 109488,
-  "faces": 119612,
+  "vertices": 125342,
+  "faces": 135634,
   "bounds": {
     "min": [
       -0.27051,
@@ -40,13 +40,13 @@
   "height_m": 1.698,
   "width_m": 0.54103,
   "depth_m": 0.30822,
-  "mirrored_pairs_checked": 109,
+  "mirrored_pairs_checked": 112,
   "mirror_mismatches": [],
   "joint_report": {
     "skull_bounds": {
       "min": [
         -0.0721,
-        -0.1149,
+        -0.1074,
         1.4645
       ],
       "max": [
