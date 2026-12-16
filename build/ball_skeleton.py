@@ -518,10 +518,39 @@ def write_manifest(path, height_m):
                    "parts": rows, "total_balls": sum(p["balls"] for p in PARTS)}, f, indent=1)
 
 
+PREVIEW_PX_PER_M = 720.0
+BONE_RGB = np.array([178, 154, 116], dtype=np.uint8)
+PAPER_RGB = np.array([246, 243, 236], dtype=np.uint8)
+
+
+def write_previews(out_dir):
+    """Front and side projections of every ball mesh vertex, as PNG images.
+
+    These are dot projections of the delivery mesh, not Blender renders.
+    """
+    os.makedirs(out_dir, exist_ok=True)
+    allv = np.concatenate([p["verts"] for p in PARTS], axis=0)
+    cx = 0.5 * float(allv[:, 0].min() + allv[:, 0].max())
+    cy = 0.5 * float(allv[:, 1].min() + allv[:, 1].max())
+    W, H = 700, 1400
+    for name, h_axis, centre in (("front", 0, cx), ("side", 1, cy)):
+        canvas = np.empty((H, W, 3), dtype=np.uint8)
+        canvas[:] = PAPER_RGB
+        for p in PARTS:
+            v = p["verts"]
+            u = np.round((v[:, h_axis] - centre) * PREVIEW_PX_PER_M + W / 2.0).astype(np.int64)
+            r = np.round(H - 40 - v[:, 2] * PREVIEW_PX_PER_M).astype(np.int64)
+            ok = (u >= 0) & (u < W) & (r >= 0) & (r < H)
+            canvas[r[ok], u[ok]] = BONE_RGB
+        Image.fromarray(canvas).save(os.path.join(out_dir, name + ".png"))
+        print("preview written:", name)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out/ball")
     ap.add_argument("--glb", default="out/GraysSkeleton_0p5mm.glb")
+    ap.add_argument("--previews", default="out/previews")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     t0 = time.time()
@@ -543,6 +572,7 @@ def main():
     print("height %.4f m, width %.4f m, depth %.4f m" % (
         height, float(allv[:, 0].max() - allv[:, 0].min()), float(allv[:, 1].max() - allv[:, 1].min())))
     write_glb(args.glb)
+    write_previews(args.previews)
     write_manifest(os.path.join(args.out, "manifest.json"), height)
     print("BALL BUILD: %d parts, %d balls, %.1fs" % (
         len(PARTS), sum(p["balls"] for p in PARTS), time.time() - t0))

@@ -11,7 +11,7 @@ on:
       - '.github/workflows/ball-build.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -37,6 +37,20 @@ jobs:
       - name: Show manifest summary
         run: |
           python3 -c "import json; m=json.load(open('out/ball/manifest.json')); print('parts', len(m['parts']), 'balls', m['total_balls'], 'height_m', m['measured_height_m'])"
+
+      - name: Commit GLB and previews to docs/ball
+        if: always()
+        run: |
+          git config user.name "skeleton-bot"
+          git config user.email "skeleton-bot@users.noreply.github.com"
+          mkdir -p docs/ball/previews
+          cp -f out/GraysSkeleton_0p5mm.glb docs/ball/ 2>/dev/null || true
+          cp -f out/ball/manifest.json docs/ball/ 2>/dev/null || true
+          cp -f out/ball_build_log.txt docs/ball/ 2>/dev/null || true
+          cp -f out/previews/*.png docs/ball/previews/ 2>/dev/null || true
+          git add -A docs/ball
+          git diff --quiet --cached || git commit -m "Build: 0.5 mm ball skeleton GLB and previews"
+          git push
 
       - uses: actions/upload-artifact@v4
         with:
