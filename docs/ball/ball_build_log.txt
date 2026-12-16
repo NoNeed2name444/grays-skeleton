@@ -1,0 +1,75 @@
+== Skull ==
+PART Skull                  balls= 28616827 tris= 2655740
+== Thorax ==
+PART Thorax                 balls=  9566296 tris= 6103740
+== Spine ==
+PART C1                     balls=    68611 tris=   34988
+PART C2                     balls=   178967 tris=   52100
+PART C3                     balls=   131698 tris=   45648
+PART C4                     balls=   118627 tris=   43040
+PART C5                     balls=   140290 tris=   44612
+PART C6                     balls=   102677 tris=   42708
+PART C7                     balls=   180711 tris=   58776
+PART T1                     balls=   175766 tris=   65308
+PART T2                     balls=   188261 tris=   66336
+PART T3                     balls=   272169 tris=   73696
+PART T4                     balls=   280514 tris=   73088
+PART T5                     balls=   287729 tris=   73588
+PART T6                     balls=   343640 tris=   77824
+PART T7                     balls=   371221 tris=   81100
+PART T8                     balls=   381448 tris=   80956
+PART T9                     balls=   407152 tris=   85244
+PART T10                    balls=   417292 tris=   90048
+PART T11                    balls=   439990 tris=   92440
+PART T12                    balls=   514079 tris=  101392
+PART L1                     balls=   551843 tris=  116980
+PART L2                     balls=   553629 tris=  112380
+PART L3                     balls=   588130 tris=  121864
+PART L4                     balls=   653652 tris=  130268
+PART L5                     balls=   556331 tris=  118628
+== Pelvis ==
+PART Sacrum                 balls=   913880 tris=  192148
+PART Coccyx                 balls=   328856 tris=  119476
+PART OsCoxae.R              balls=  1324649 tris=  279928
+PART OsCoxae.L              balls=  1324649 tris=  279928
+== Scapula ==
+PART Scapula.L              balls=  1195259 tris=  357096
+PART Scapula.R              balls=  1195259 tris=  357096
+== Clavicles ==
+PART Clavicle.R             balls=   229517 tris=  101684
+PART Clavicle.L             balls=   229517 tris=  101684
+== Humerus ==
+PART Humerus.L              balls=  1723646 tris=  413924
+PART Humerus.R              balls=  1723646 tris=  413924
+== Forearm ==
+PART Ulna.L                 balls=   484580 tris=  180352
+PART Ulna.R                 balls=   484580 tris=  180352
+PART Radius.L               balls=   624423 tris=  219864
+PART Radius.R               balls=   624423 tris=  219864
+== Hand ==
+PART Phalanges.R            balls=   174122 tris=  134436
+PART Phalanges.L            balls=   174122 tris=  134436
+PART Metacarpals.R          balls=   580191 tris=  150496
+PART Metacarpals.L          balls=   580191 tris=  150496
+PART Carpals.R              balls=   337012 tris=   90232
+PART Carpals.L              balls=   337012 tris=   90232
+== Femur ==
+PART Femur.R                balls=  3698559 tris=  735720
+PART Femur.L                balls=  3698559 tris=  735720
+== Leg ==
+PART Fibula.R               balls=    90119 tris=   60012
+PART Fibula.L               balls=    90119 tris=   60012
+PART Tibia.R                balls=  3212661 tris=  556404
+PART Tibia.L                balls=  3212661 tris=  556404
+== Foot ==
+PART Tarsals.R              balls=  1740580 tris=  312164
+PART Tarsals.L              balls=  1740580 tris=  312164
+PART Metatarsals.R          balls=   603786 tris=  162412
+PART Metatarsals.L          balls=   603786 tris=  162412
+PART Phalanges.R            balls=   131608 tris=   93720
+PART Phalanges.L            balls=   131608 tris=   93720
+height 1.7001 m, width 0.5376 m, depth 0.3157 m
+GLB written: out/GraysSkeleton_0p5mm.glb bytes 43225656
+preview written: front
+preview written: side
+BALL BUILD: 58 parts, 79631710 balls, 57.6s
