@@ -1,0 +1,48 @@
+name: Build 0.5 mm ball skeleton
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'build/ball_skeleton.py'
+      - 'build/compose_review.py'
+      - 'build/scale.py'
+      - 'reference/plates/**'
+      - '.github/workflows/ball-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --quiet numpy scipy pillow scikit-image pyfqmr
+
+      - name: Build 0.5 mm ball skeleton and GLB
+        run: |
+          set -o pipefail
+          mkdir -p out
+          python3 build/ball_skeleton.py --out out/ball --glb out/GraysSkeleton_0p5mm.glb 2>&1 | tee out/ball_build_log.txt
+
+      - name: Show manifest summary
+        run: |
+          python3 -c "import json; m=json.load(open('out/ball/manifest.json')); print('parts', len(m['parts']), 'balls', m['total_balls'], 'height_m', m['measured_height_m'])"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skeleton-0p5mm
+          path: |
+            out/GraysSkeleton_0p5mm.glb
+            out/ball/manifest.json
+            out/ball_build_log.txt
+          retention-days: 30
