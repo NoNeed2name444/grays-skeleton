@@ -1,6 +1,12 @@
 visualHull descriptor skull top mask 256x163 views ['top', 'side']
 visualHull descriptor thorax top mask 256x189 views ['top', 'side']
 comparison crops written: 6 from /home/runner/work/grays-skeleton/grays-skeleton/build/../docs/ball/previews
+reference converted: Gray190_skull_anterior.png (582, 600)
+reference converted: Gray112_thorax_anterior.png (436, 600)
+reference converted: Gray220_hand_volar.png (733, 900)
+reference converted: Gray111_vertebral_column_lateral.png (233, 800)
+reference converted: Gray241_pelvis.png (1000, 808)
+reference converted: Gray268_foot_dorsal.png (638, 1195)
 == carve docs/img2threejs/visual_hull_skull.json
 carved 20072/32768 voxels (0.6125) into 10828 triangles from views ['top', 'side']
   note: a visual hull is the intersection of silhouette cones: it is an upper bound on the true shape and can never contain a concavity that no supplied view sees as background
@@ -10,12 +16,12 @@ carved 15175/32768 voxels (0.4631) into 33168 triangles from views ['top', 'side
   note: a visual hull is the intersection of silhouette cones: it is an upper bound on the true shape and can never contain a concavity that no supplied view sees as background
   note: only 2 views supplied, so the hull extrudes along z and is loose in that direction
 == sheet skull_anterior
-error: could not decode Gray190_skull_anterior.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+/home/runner/work/grays-skeleton/grays-skeleton/docs/img2threejs/compare_skull_anterior.png
 == sheet thorax_anterior
-error: could not decode Gray112_thorax_anterior.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+/home/runner/work/grays-skeleton/grays-skeleton/docs/img2threejs/compare_thorax_anterior.png
 == sheet pelvis
 /home/runner/work/grays-skeleton/grays-skeleton/docs/img2threejs/compare_pelvis.png
 == sheet hand_volar
-error: could not decode Gray220_hand_volar.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+/home/runner/work/grays-skeleton/grays-skeleton/docs/img2threejs/compare_hand_volar.png
 == sheet spine_lateral
-error: could not decode Gray111_vertebral_column_lateral.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+/home/runner/work/grays-skeleton/grays-skeleton/docs/img2threejs/compare_spine_lateral.png
