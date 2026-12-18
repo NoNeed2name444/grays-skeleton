@@ -296,12 +296,17 @@ def build_thorax():
     z0, z1 = 1082.0, 1332.0
     H = cells(z1 - z0)
     fz, _ = grid("thorax_anterior", H, flip=True, holes="all")
-    Wx = fz.shape[1]
-    bz, _ = grid("thorax_posterior", H, W=Wx, holes="all")
-    lz, _ = grid("thorax_lateral", H, holes="all")
-    occ = fz.T[:, None, :] & bz.T[:, None, :] & lz.T[None, :, :]
-    origin = (ctr(Wx, 0.0), ctr(occ.shape[1], 5.0), zc(z0))
-    part("Thorax", "Thorax", occ, origin, ["thorax_anterior", "thorax_posterior", "thorax_lateral"])
+    lz, _ = grid("thorax_lateral", H, holes="all")        # (z, y), column -> +Y
+    Wx, Wy = fz.shape[1], lz.shape[1]
+    occ = np.zeros((Wx, Wy, H), dtype=bool)
+    for iz in range(H):
+        xs = np.where(fz[iz])[0]
+        ys = np.where(lz[iz])[0]
+        if len(xs) == 0 or len(ys) == 0:
+            continue
+        occ[xs, int(ys.min()):int(ys.max()) + 1, iz] = True
+    origin = (ctr(Wx, 0.0), ctr(Wy, 5.0), zc(z0))
+    part("Thorax", "Thorax", occ, origin, ["thorax_anterior", "thorax_lateral"])
 
 
 def build_spine():
@@ -332,8 +337,9 @@ def build_pelvis():
     print("== Pelvis ==")
     z0, z1 = 790.0, 980.0
     H = cells(z1 - z0)
-    m, _ = grid("pelvis", H, flip=True, holes="lower2")
+    m, gray = grid("pelvis", H, flip=True, holes="lower2")
     occ, mh = inflate(m, depth_k=0.55, base=1, max_half=58.0)
+    carve_front(occ, gray, max_carve_mm=2.0)              # engraved surface lines
     W = occ.shape[0]
     for k in range(W // 2):                             # exact left/right symmetry
         occ[k] = occ[W - 1 - k]
