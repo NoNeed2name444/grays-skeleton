@@ -1,0 +1,92 @@
+name: img2threejs visual hull and comparison sheets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'build/img2three.py'
+      - 'reference/plates/**'
+      - 'docs/ball/previews_0p1mm/**'
+      - 'docs/ball/previews/**'
+      - '.github/workflows/img2threejs.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  img2threejs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow and numpy for the mask builder
+        run: |
+          python -m pip install --quiet numpy pillow
+
+      - name: Check out img2threejs
+        run: |
+          git clone --depth 1 https://github.com/img2threejs/img2threejs /opt/img2threejs
+          mkdir -p docs/img2threejs
+          git -C /opt/img2threejs rev-parse HEAD | tee docs/img2threejs/img2threejs_commit.txt
+
+      - name: Probe the Gray's plates with img2threejs
+        run: |
+          set -o pipefail
+          for p in reference/plates/*.png; do
+            echo "== $p"
+            python3 /opt/img2threejs/forge/stage1_intake/probe_image.py "$p" || true
+          done 2>&1 | tee docs/img2threejs/probe_images.txt
+
+      - name: Build visualHull descriptors and comparison crops
+        run: |
+          set -o pipefail
+          python3 build/img2three.py --out docs/img2threejs --previews docs/ball/previews_0p1mm 2>&1 | tee docs/img2threejs/img2three_build_log.txt
+
+      - name: Carve the visual hulls with img2threejs
+        run: |
+          set -o pipefail
+          for d in docs/img2threejs/visual_hull_*.json; do
+            case "$d" in *_mesh.json) continue ;; esac
+            echo "== carve $d"
+            python3 /opt/img2threejs/forge/stage3_build/visual_hull.py "$d" --out "${d%.json}_mesh.json" || true
+          done 2>&1 | tee -a docs/img2threejs/img2three_build_log.txt
+
+      - name: Package comparison sheets with img2threejs
+        run: |
+          set -o pipefail
+          {
+            sheet() {
+              if [ -f "$2" ] && [ -f "$3" ]; then
+                echo "== sheet $1"
+                python3 /opt/img2threejs/forge/stage4_review/make_comparison_sheet.py \
+                  --reference "$2" --render "$3" --out "docs/img2threejs/compare_$1.png" || true
+              fi
+            }
+            sheet skull_anterior reference/plates/Gray190_skull_anterior.png docs/img2threejs/crops/skull_front.png
+            sheet thorax_anterior reference/plates/Gray112_thorax_anterior.png docs/img2threejs/crops/thorax_front.png
+            sheet pelvis reference/plates/Gray241_pelvis.png docs/img2threejs/crops/pelvis_front.png
+            sheet hand_volar reference/plates/Gray220_hand_volar.png docs/img2threejs/crops/hand_front.png
+            sheet spine_lateral reference/plates/Gray111_vertebral_column_lateral.png docs/img2threejs/crops/spine_side.png
+          } 2>&1 | tee -a docs/img2threejs/img2three_build_log.txt
+
+      - name: Commit img2threejs outputs
+        if: always()
+        run: |
+          git config user.name "skeleton-bot"
+          git config user.email "skeleton-bot@users.noreply.github.com"
+          git add -A docs/img2threejs
+          git diff --quiet --cached || git commit -m "img2threejs: visualHull descriptors, hull meshes and comparison sheets"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: img2threejs
+          path: docs/img2threejs
+          retention-days: 30
