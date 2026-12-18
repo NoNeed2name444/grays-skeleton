@@ -50,7 +50,16 @@ grid and every face is an axis-aligned block face, checked by the validator.
         GraysSkeleton_0p5mm.glb     58 parts, ~95.8M balls of 0.5 mm, 1.700 m
         manifest.json               per-part ball / triangle counts
         previews/                   front and side circle projections
-      viewer.html                   browser viewer for the 0.5 mm GLB
+        GraysSkeleton_0p1mm.glb      0.1 mm ball build (streaming slabs)
+        manifest_0p1mm.json         per-part ball / triangle counts of 0.1 mm
+        previews_0p1mm/              front and side projections of 0.1 mm
+      img2threejs/                   img2threejs visualHull + comparison sheets
+        visual_hull_*.json           visualHull descriptors (skull, thorax)
+        visual_hull_*_mesh.json      carved hull meshes from img2threejs
+        compare_*.png                reference plate | render sheets
+      viewer.html                   browser viewer for the ball GLB
+    build/ball_001.py               0.1 mm ball skeleton -> GLB, previews
+    build/img2three.py               img2threejs visualHull descriptors, crops
 
 ## Build numbers (latest run)
 
@@ -90,6 +99,36 @@ Latest run (`ball-build.yml`, 58 parts):
 * `docs/viewer.html` renders the GLB in the browser with preset views for the
   whole skeleton, skull, thorax, pelvis, spine, right hand and right foot
 
+## 0.1 mm ball skeleton and img2threejs
+
+`build/ball_001.py` evaluates the same plate construction at 0.1 mm pitch: every
+ball is 0.1 mm across, the silhouette, depth profile and carving are sampled 5x
+finer than the 0.5 mm build. The lattice is never held whole — it is meshed one
+3.2 mm slab of height slices at a time with marching cubes on the ball distance
+field (0.4 mm of empty context on each side) and each slab is simplified with
+its cut rings preserved, so neighbouring slabs meet exactly. `ball-build.yml`
+runs it (timeout 330 min) and commits the GLB, manifest, log and previews.
+
+`build/img2three.py` and `img2threejs.yml` use the
+[img2threejs](https://github.com/img2threejs/img2threejs) repository on the
+Gray plates:
+
+* `forge/stage1_intake/probe_image.py` probes every plate (log in
+  `docs/img2threejs/probe_images.txt`).
+* `forge/stage3_build/visual_hull.py` carves the `visualHull` descriptors for
+  the skull (anterior and lateral plate silhouettes) and the thorax (anterior ribs
+  and the lateral plate's depth envelope) at the repository's maximum resolution
+  (32 voxels per axis): 20,072 of 32,768 voxels into 10,828 triangles for the
+  skull, and 15,175 of 32,768 voxels into 33,168 triangles for the thorax.
+* `forge/stage4_review/make_comparison_sheet.py` packages REF | RENDER sheets
+  (`docs/img2threejs/compare_*.png`) from the 0.1 mm preview crops and the
+  plates, which the workflow re-converts to 8-bit PNGs so the stdlib decoder
+  reads them.
+
+Both workflows serialize with a concurrency group and rebase on `origin/main`
+before pushing, so the 1 mm, 0.5 mm, 0.1 mm and img2threejs jobs can finish
+together.
+
 ## Reference plates
 
 All plates are from Gray's *Anatomy of the Human Body*, 20th edition (1918),
@@ -119,12 +158,15 @@ Python 3 with numpy/scipy/Pillow:
       --out out/review/raw --mode final --samples 24
     python3 build/compose_review.py --raw out/review/raw --plates reference/plates --out out/review
 
-The 0.5 mm ball build runs in `.github/workflows/ball-build.yml`:
+The ball builds run in `.github/workflows/ball-build.yml`:
 
     python3 build/ball_skeleton.py --out out/ball --glb out/GraysSkeleton_0p5mm.glb
+    python3 build/ball_001.py --out out/ball01 --glb out/GraysSkeleton_0p1mm.glb
 
-Both workflows rebase on `origin/main` before pushing their committed `docs/`
-outputs, so the 1 mm and 0.5 mm jobs can finish together.
+`.github/workflows/img2threejs.yml` runs img2threejs's probe, visual hull and
+comparison sheet scripts on the plates. All three workflows serialize with a
+concurrency group and rebase on `origin/main` before pushing their committed
+`docs/` outputs, so they can finish together.
 
 ## Scope
 
