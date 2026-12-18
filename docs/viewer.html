@@ -41,20 +41,24 @@ for (var pi = 0; pi < 64; pi++) {
 }
 
 // Presets in glTF axes: +X subject's right, +Y up, -Z anterior.
+var SPINE_PARTS = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "T1", "T2", "T3", "T4", "T5", "T6",
+                   "T7", "T8", "T9", "T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "Sacrum", "Coccyx"];
+var FOOT_PARTS = ["Tarsals.R", "Metatarsals.R", "Phalanges.R"];
+
 var PRESETS = {
   front:        { label: "Front",      c: [0, 0, -1], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   back:         { label: "Back",       c: [0, 0, 1],  up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   side:         { label: "Side",       c: [1, 0, 0],  up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   threequarter: { label: "3/4",        c: [-0.62, 0.12, -0.9], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
-  skull_front:  { label: "Skull",      c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00] },
-  skull_side:   { label: "Skull side", c: [1, 0, 0],  up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00] },
-  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00] },
-  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00] },
-  pelvis_front: { label: "Pelvis",     c: [0, 0, -1], up: [0, 1, 0], scale: 1600, W: 860, H: 860, center: [0, 0.885, 0.005] },
-  spine_side:   { label: "Spine",      c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 1720, center: [0, 1.19, 0.01] },
-  hand_right:   { label: "Hand",       c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0.203, 0.736, -0.006] },
-  foot_top:     { label: "Foot top",   c: [0, 1, 0],  up: [0, 0, -1], scale: 2200, W: 860, H: 860, center: [0.092, 0.03, -0.058] },
-  foot_side:    { label: "Foot side",  c: [1, 0, 0],  up: [0, 1, 0], scale: 2200, W: 860, H: 430, center: [0, 0.03, -0.058] }
+  skull_front:  { label: "Skull",      c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull"] },
+  skull_side:   { label: "Skull side", c: [1, 0, 0],  up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull"] },
+  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax"] },
+  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax"] },
+  pelvis_front: { label: "Pelvis",     c: [0, 0, -1], up: [0, 1, 0], scale: 1600, W: 860, H: 860, center: [0, 0.885, 0.005], parts: ["Sacrum", "Coccyx", "OsCoxae.R", "OsCoxae.L"] },
+  spine_side:   { label: "Spine",      c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 1720, center: [0, 1.19, 0.01], parts: SPINE_PARTS },
+  hand_right:   { label: "Hand",       c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0.203, 0.736, -0.006], parts: ["Carpals.R", "Metacarpals.R", "Phalanges.R"] },
+  foot_top:     { label: "Foot top",   c: [0, 1, 0],  up: [0, 0, -1], scale: 2200, W: 860, H: 860, center: [0.092, 0.03, -0.058], parts: FOOT_PARTS },
+  foot_side:    { label: "Foot side",  c: [1, 0, 0],  up: [0, 1, 0], scale: 2200, W: 860, H: 430, center: [0, 0.03, -0.058], parts: FOOT_PARTS }
 };
 
 var TRIS = null;
@@ -84,10 +88,12 @@ function parseGLB(buf) {
   var cx = new Float32Array(nt), cy = new Float32Array(nt), cz = new Float32Array(nt);
   var nx = new Float32Array(nt), ny = new Float32Array(nt), nz = new Float32Array(nt);
   var k = 0;
+  var ranges = [];
   var mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
   for (var ni = 0; ni < json.nodes.length; ni++) {
     var node = json.nodes[ni];
     if (node.mesh === undefined) continue;
+    var rstart = k;
     var mesh = json.meshes[node.mesh];
     for (var pj = 0; pj < mesh.primitives.length; pj++) {
       var prim = mesh.primitives[pj];
@@ -129,8 +135,9 @@ function parseGLB(buf) {
         k++;
       }
     }
+    ranges.push({ name: node.name || ("mesh" + ni), start: rstart, end: k });
   }
-  TRIS = { cx: cx, cy: cy, cz: cz, nx: nx, ny: ny, nz: nz, count: k };
+  TRIS = { cx: cx, cy: cy, cz: cz, nx: nx, ny: ny, nz: nz, count: k, ranges: ranges };
   BBOX = { center: [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2] };
 }
 
@@ -152,22 +159,31 @@ function renderView(name) {
   var VB = new Uint8Array(n);
   var nv = 0, dmin = Infinity, dmax = -Infinity;
   var ccx = center[0], ccy = center[1], ccz = center[2];
-  for (var i = 0; i < n; i++) {
-    var qx = T.cx[i] - ccx, qy = T.cy[i] - ccy, qz = T.cz[i] - ccz;
-    var uu = (qx * right[0] + qy * right[1] + qz * right[2]) * scale + Wp / 2;
-    if (uu < -4 || uu > Wp + 4) continue;
-    var vv = Hp / 2 - (qx * up[0] + qy * up[1] + qz * up[2]) * scale;
-    if (vv < -4 || vv > Hp + 4) continue;
-    var fx = T.nx[i], fy = T.ny[i], fz = T.nz[i];
-    if (fx * c[0] + fy * c[1] + fz * c[2] < 0) { fx = -fx; fy = -fy; fz = -fz; }
-    var lam = Math.max(0, fx * light[0] + fy * light[1] + fz * light[2]);
-    var b = 0.36 + 0.64 * lam;
-    var dd = qx * c[0] + qy * c[1] + qz * c[2];
-    VU[nv] = uu; VV[nv] = vv; VD[nv] = dd;
-    if (dd < dmin) dmin = dd;
-    if (dd > dmax) dmax = dd;
-    VB[nv] = Math.max(0, Math.min(63, Math.round(b * 63)));
-    nv++;
+  var allowed = null;
+  if (P.parts) {
+    allowed = {};
+    for (var pa2 = 0; pa2 < P.parts.length; pa2++) allowed[P.parts[pa2]] = true;
+  }
+  var ranges = T.ranges;
+  for (var ri = 0; ri < ranges.length; ri++) {
+    if (allowed && !allowed[ranges[ri].name]) continue;
+    for (var i = ranges[ri].start; i < ranges[ri].end; i++) {
+      var qx = T.cx[i] - ccx, qy = T.cy[i] - ccy, qz = T.cz[i] - ccz;
+      var uu = (qx * right[0] + qy * right[1] + qz * right[2]) * scale + Wp / 2;
+      if (uu < -4 || uu > Wp + 4) continue;
+      var vv = Hp / 2 - (qx * up[0] + qy * up[1] + qz * up[2]) * scale;
+      if (vv < -4 || vv > Hp + 4) continue;
+      var fx = T.nx[i], fy = T.ny[i], fz = T.nz[i];
+      if (fx * c[0] + fy * c[1] + fz * c[2] < 0) { fx = -fx; fy = -fy; fz = -fz; }
+      var lam = Math.max(0, fx * light[0] + fy * light[1] + fz * light[2]);
+      var b = 0.36 + 0.64 * lam;
+      var dd = qx * c[0] + qy * c[1] + qz * c[2];
+      VU[nv] = uu; VV[nv] = vv; VD[nv] = dd;
+      if (dd < dmin) dmin = dd;
+      if (dd > dmax) dmax = dd;
+      VB[nv] = Math.max(0, Math.min(63, Math.round(b * 63)));
+      nv++;
+    }
   }
   var img = new ImageData(Wp, Hp);
   var px = new Uint32Array(img.data.buffer);
