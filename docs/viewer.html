@@ -41,22 +41,29 @@ for (var pi = 0; pi < 64; pi++) {
 }
 
 // Presets in glTF axes: +X subject's right, +Y up, -Z anterior.
-var SPINE_PARTS = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "T1", "T2", "T3", "T4", "T5", "T6",
-                   "T7", "T8", "T9", "T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "Sacrum", "Coccyx"];
-var FOOT_PARTS = ["Tarsals.R", "Metatarsals.R", "Phalanges.R"];
+var SPINE_PARTS = ["C1@VertebralColumn", "C2@VertebralColumn", "C3@VertebralColumn", "C4@VertebralColumn",
+                   "C5@VertebralColumn", "C6@VertebralColumn", "C7@VertebralColumn", "T1@VertebralColumn",
+                   "T2@VertebralColumn", "T3@VertebralColumn", "T4@VertebralColumn", "T5@VertebralColumn",
+                   "T6@VertebralColumn", "T7@VertebralColumn", "T8@VertebralColumn", "T9@VertebralColumn",
+                   "T10@VertebralColumn", "T11@VertebralColumn", "T12@VertebralColumn", "L1@VertebralColumn",
+                   "L2@VertebralColumn", "L3@VertebralColumn", "L4@VertebralColumn", "L5@VertebralColumn",
+                   "Sacrum@Pelvis", "Coccyx@Pelvis"];
+var FOOT_PARTS = ["Tarsals.R@LowerLimb.R", "Metatarsals.R@LowerLimb.R", "Phalanges.R@LowerLimb.R"];
 
 var PRESETS = {
   front:        { label: "Front",      c: [0, 0, -1], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   back:         { label: "Back",       c: [0, 0, 1],  up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   side:         { label: "Side",       c: [1, 0, 0],  up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   threequarter: { label: "3/4",        c: [-0.62, 0.12, -0.9], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
-  skull_front:  { label: "Skull",      c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull"] },
-  skull_side:   { label: "Skull side", c: [1, 0, 0],  up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull"] },
-  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax"] },
-  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax"] },
-  pelvis_front: { label: "Pelvis",     c: [0, 0, -1], up: [0, 1, 0], scale: 1600, W: 860, H: 860, center: [0, 0.885, 0.005], parts: ["Sacrum", "Coccyx", "OsCoxae.R", "OsCoxae.L"] },
+  skull_front:  { label: "Skull",      c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull@Skull"] },
+  skull_side:   { label: "Skull side", c: [1, 0, 0],  up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull@Skull"] },
+  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax@Thorax"] },
+  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax@Thorax"] },
+  pelvis_front: { label: "Pelvis",     c: [0, 0, -1], up: [0, 1, 0], scale: 1600, W: 860, H: 860, center: [0, 0.885, 0.005],
+                  parts: ["Sacrum@Pelvis", "Coccyx@Pelvis", "OsCoxae.R@Pelvis", "OsCoxae.L@Pelvis"] },
   spine_side:   { label: "Spine",      c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 1720, center: [0, 1.19, 0.01], parts: SPINE_PARTS },
-  hand_right:   { label: "Hand",       c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0.203, 0.736, -0.006], parts: ["Carpals.R", "Metacarpals.R", "Phalanges.R"] },
+  hand_right:   { label: "Hand",       c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0.203, 0.736, -0.006],
+                  parts: ["Carpals.R@UpperLimb.R", "Metacarpals.R@UpperLimb.R", "Phalanges.R@UpperLimb.R"] },
   foot_top:     { label: "Foot top",   c: [0, 1, 0],  up: [0, 0, -1], scale: 2200, W: 860, H: 860, center: [0.092, 0.03, -0.058], parts: FOOT_PARTS },
   foot_side:    { label: "Foot side",  c: [1, 0, 0],  up: [0, 1, 0], scale: 2200, W: 860, H: 430, center: [0, 0.03, -0.058], parts: FOOT_PARTS }
 };
@@ -135,7 +142,8 @@ function parseGLB(buf) {
         k++;
       }
     }
-    ranges.push({ name: node.name || ("mesh" + ni), start: rstart, end: k });
+    ranges.push({ key: (node.name || ("mesh" + ni)) + "@" + ((node.extras && node.extras.region) || ""),
+                  start: rstart, end: k });
   }
   TRIS = { cx: cx, cy: cy, cz: cz, nx: nx, ny: ny, nz: nz, count: k, ranges: ranges };
   BBOX = { center: [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2] };
@@ -166,7 +174,7 @@ function renderView(name) {
   }
   var ranges = T.ranges;
   for (var ri = 0; ri < ranges.length; ri++) {
-    if (allowed && !allowed[ranges[ri].name]) continue;
+    if (allowed && !allowed[ranges[ri].key]) continue;
     for (var i = ranges[ri].start; i < ranges[ri].end; i++) {
       var qx = T.cx[i] - ccx, qy = T.cy[i] - ccy, qz = T.cz[i] - ccz;
       var uu = (qx * right[0] + qy * right[1] + qz * right[2]) * scale + Wp / 2;
