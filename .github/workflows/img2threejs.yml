@@ -56,6 +56,21 @@ jobs:
             python3 /opt/img2threejs/forge/stage3_build/visual_hull.py "$d" --out "${d%.json}_mesh.json" || true
           done 2>&1 | tee -a docs/img2threejs/img2three_build_log.txt
 
+      - name: Convert the reference plates to 8-bit PNGs for the sheet tool
+        run: |
+          mkdir -p docs/img2threejs/refs
+          python3 - <<'PY'
+from PIL import Image
+import os
+names = ("Gray190_skull_anterior.png", "Gray112_thorax_anterior.png", "Gray220_hand_volar.png",
+         "Gray111_vertebral_column_lateral.png", "Gray241_pelvis.png", "Gray268_foot_dorsal.png")
+for name in names:
+    src = os.path.join("reference", "plates", name)
+    im = Image.open(src).convert("RGB")
+    im.save(os.path.join("docs/img2threejs", "refs", name))
+    print("converted", name, im.size)
+PY
+
       - name: Package comparison sheets with img2threejs
         run: |
           set -o pipefail
@@ -67,11 +82,11 @@ jobs:
                   --reference "$2" --render "$3" --out "docs/img2threejs/compare_$1.png" || true
               fi
             }
-            sheet skull_anterior reference/plates/Gray190_skull_anterior.png docs/img2threejs/crops/skull_front.png
-            sheet thorax_anterior reference/plates/Gray112_thorax_anterior.png docs/img2threejs/crops/thorax_front.png
-            sheet pelvis reference/plates/Gray241_pelvis.png docs/img2threejs/crops/pelvis_front.png
-            sheet hand_volar reference/plates/Gray220_hand_volar.png docs/img2threejs/crops/hand_front.png
-            sheet spine_lateral reference/plates/Gray111_vertebral_column_lateral.png docs/img2threejs/crops/spine_side.png
+            sheet skull_anterior docs/img2threejs/refs/Gray190_skull_anterior.png docs/img2threejs/crops/skull_front.png
+            sheet thorax_anterior docs/img2threejs/refs/Gray112_thorax_anterior.png docs/img2threejs/crops/thorax_front.png
+            sheet pelvis docs/img2threejs/refs/Gray241_pelvis.png docs/img2threejs/crops/pelvis_front.png
+            sheet hand_volar docs/img2threejs/refs/Gray220_hand_volar.png docs/img2threejs/crops/hand_front.png
+            sheet spine_lateral docs/img2threejs/refs/Gray111_vertebral_column_lateral.png docs/img2threejs/crops/spine_side.png
           } 2>&1 | tee -a docs/img2threejs/img2three_build_log.txt
 
       - name: Commit img2threejs outputs
