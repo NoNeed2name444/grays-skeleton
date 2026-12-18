@@ -1,0 +1,303 @@
+== reference/plates/Gray111_vertebral_column_lateral.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray111_vertebral_column_lateral.png",
+  "type": "png",
+  "bytes": 27099,
+  "width": 233,
+  "height": 800,
+  "aspectRatio": 0.29125,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable",
+    "extreme aspect ratio; object may be cropped or surrounded by empty space"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray112_thorax_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray112_thorax_anterior.png",
+  "type": "png",
+  "bytes": 73595,
+  "width": 436,
+  "height": 600,
+  "aspectRatio": 0.7266666666666667,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray113_thorax_posterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray113_thorax_posterior.png",
+  "type": "png",
+  "bytes": 71239,
+  "width": 413,
+  "height": 600,
+  "aspectRatio": 0.6883333333333334,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray114_thorax_lateral.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray114_thorax_lateral.png",
+  "type": "png",
+  "bytes": 49067,
+  "width": 459,
+  "height": 600,
+  "aspectRatio": 0.765,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray115_sternum_cartilages.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray115_sternum_cartilages.png",
+  "type": "png",
+  "bytes": 33404,
+  "width": 526,
+  "height": 650,
+  "aspectRatio": 0.8092307692307692,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray188_skull_lateral.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray188_skull_lateral.png",
+  "type": "png",
+  "bytes": 63581,
+  "width": 500,
+  "height": 463,
+  "aspectRatio": 1.079913606911447,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray190_skull_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray190_skull_anterior.png",
+  "type": "png",
+  "bytes": 67672,
+  "width": 582,
+  "height": 600,
+  "aspectRatio": 0.97,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray194_skull_sagittal.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray194_skull_sagittal.png",
+  "type": "png",
+  "bytes": 85692,
+  "width": 650,
+  "height": 420,
+  "aspectRatio": 1.5476190476190477,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray202_scapula_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray202_scapula_anterior.png",
+  "type": "png",
+  "bytes": 44816,
+  "width": 483,
+  "height": 700,
+  "aspectRatio": 0.69,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray203_scapula_posterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray203_scapula_posterior.png",
+  "type": "png",
+  "bytes": 62451,
+  "width": 591,
+  "height": 850,
+  "aspectRatio": 0.6952941176470588,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray204_thorax_girdle_posterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray204_thorax_girdle_posterior.png",
+  "type": "png",
+  "bytes": 41070,
+  "width": 400,
+  "height": 388,
+  "aspectRatio": 1.0309278350515463,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray207_humerus_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray207_humerus_anterior.png",
+  "type": "png",
+  "bytes": 76554,
+  "width": 653,
+  "height": 1235,
+  "aspectRatio": 0.5287449392712551,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray213_forearm_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray213_forearm_anterior.png",
+  "type": "png",
+  "bytes": 71665,
+  "width": 700,
+  "height": 1245,
+  "aspectRatio": 0.5622489959839357,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray220_hand_volar.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray220_hand_volar.png",
+  "type": "png",
+  "bytes": 75260,
+  "width": 733,
+  "height": 900,
+  "aspectRatio": 0.8144444444444444,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray235_hip_bone.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray235_hip_bone.png",
+  "type": "png",
+  "bytes": 125193,
+  "width": 793,
+  "height": 911,
+  "aspectRatio": 0.8704720087815587,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray241_pelvis.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray241_pelvis.png",
+  "type": "png",
+  "bytes": 395989,
+  "width": 1000,
+  "height": 808,
+  "aspectRatio": 1.2376237623762376,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray244_femur_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray244_femur_anterior.png",
+  "type": "png",
+  "bytes": 47276,
+  "width": 467,
+  "height": 1253,
+  "aspectRatio": 0.37270550678371905,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray258_leg_anterior.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray258_leg_anterior.png",
+  "type": "png",
+  "bytes": 46958,
+  "width": 346,
+  "height": 1000,
+  "aspectRatio": 0.346,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray268_foot_dorsal.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray268_foot_dorsal.png",
+  "type": "png",
+  "bytes": 98978,
+  "width": 638,
+  "height": 1195,
+  "aspectRatio": 0.5338912133891214,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray84_cervical_vertebra.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray84_cervical_vertebra.png",
+  "type": "png",
+  "bytes": 16496,
+  "width": 500,
+  "height": 252,
+  "aspectRatio": 1.9841269841269842,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray93_lumbar_vertebra.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray93_lumbar_vertebra.png",
+  "type": "png",
+  "bytes": 30320,
+  "width": 500,
+  "height": 357,
+  "aspectRatio": 1.4005602240896358,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray95_sacrum_pelvic.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray95_sacrum_pelvic.png",
+  "type": "png",
+  "bytes": 71508,
+  "width": 525,
+  "height": 550,
+  "aspectRatio": 0.9545454545454546,
+  "technicalSuitability": "pass",
+  "warnings": [],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
+== reference/plates/Gray96_sacrum_dorsal.png
+{
+  "path": "/home/runner/work/grays-skeleton/grays-skeleton/reference/plates/Gray96_sacrum_dorsal.png",
+  "type": "png",
+  "bytes": 46040,
+  "width": 567,
+  "height": 500,
+  "aspectRatio": 1.134,
+  "technicalSuitability": "conditional",
+  "warnings": [
+    "low resolution; small geometry/material details may be unreliable"
+  ],
+  "note": "This is only technical image probing. Semantic object suitability still requires visual inspection."
+}
