@@ -1,4 +1,4 @@
-# Gray's Skeleton — 1 mm voxel rebuild
+# Gray's Skeleton — 1 mm voxel and 0.5 mm ball rebuild
 
 An adult skeleton rebuilt **brick by brick as 1 mm voxel blocks at 1.30 m tall**,
 using the cleaned plates of Gray's Anatomy (1918, public domain) as the shape
@@ -46,6 +46,11 @@ grid and every face is an axis-aligned block face, checked by the validator.
       voxel_prepare_log.txt        per-part voxel counts and mesh sizes
       render/                      full-body and close-up review renders
       review/                      compare sheets vs each plate + metrics.json
+      ball/                        0.5 mm ball build (GLB, manifest, log)
+        GraysSkeleton_0p5mm.glb     58 parts, ~95.8M balls of 0.5 mm, 1.700 m
+        manifest.json               per-part ball / triangle counts
+        previews/                   front and side circle projections
+      viewer.html                   browser viewer for the 0.5 mm GLB
 
 ## Build numbers (latest run)
 
@@ -56,6 +61,34 @@ grid and every face is an axis-aligned block face, checked by the validator.
   14 mirrored pairs checked, 0 mismatches
 * Units: 1 Blender unit = 1 m; each building block = 0.001 m = 1 mm;
   Z up, +Y anterior, +X the subject's right
+
+## 0.5 mm ball skeleton
+
+`build/ball_skeleton.py` traces the same Gray's plates onto a 0.5 mm lattice and
+fills every traced part with 0.5 mm balls:
+
+* **Skull** — anterior and lateral silhouettes are kept solid and intersected as a
+  visual hull; the front face is then carved from the anterior plate engraving so
+  the orbits, nasal aperture, teeth and jaw read in relief.
+* **Thorax** — the ribs of the anterior plate (intercostal spaces open) are filled
+  between the anterior and posterior surfaces of the lateral plate.
+* **Pelvis** — front plate with the two obturator foramina open, inflated in
+  depth, engraved 2 mm into the front face, mirrored left/right, and split into
+  Sacrum, Coccyx and the two hip bones.
+* **Spine, scapulae, clavicles, limbs, hands, feet** — inflated from their
+  plate silhouettes by distance transform; paired bones are mirrored exactly.
+* Every occupied cell is a ball of 0.5 mm diameter; the balls of a bone are fused
+  into one surface by marching cubes on the ball distance field. All bones go into
+  one GLB under `SK_GraysSkeleton`.
+
+Latest run (`ball-build.yml`, 58 parts):
+
+* **95,789,555 balls of 0.5 mm**, **1.700 m tall**, 0.538 m wide, 0.316 m deep
+* `docs/ball/GraysSkeleton_0p5mm.glb` (43.2 MB), `docs/ball/manifest.json`,
+  `docs/ball/ball_build_log.txt`, front and side previews in
+  `docs/ball/previews/`
+* `docs/viewer.html` renders the GLB in the browser with preset views for the
+  whole skeleton, skull, thorax, pelvis, spine, right hand and right foot
 
 ## Reference plates
 
@@ -85,6 +118,13 @@ Python 3 with numpy/scipy/Pillow:
     blender --background out/GraysSkeleton.blend --python build/render_views.py -- \
       --out out/review/raw --mode final --samples 24
     python3 build/compose_review.py --raw out/review/raw --plates reference/plates --out out/review
+
+The 0.5 mm ball build runs in `.github/workflows/ball-build.yml`:
+
+    python3 build/ball_skeleton.py --out out/ball --glb out/GraysSkeleton_0p5mm.glb
+
+Both workflows rebase on `origin/main` before pushing their committed `docs/`
+outputs, so the 1 mm and 0.5 mm jobs can finish together.
 
 ## Scope
 
