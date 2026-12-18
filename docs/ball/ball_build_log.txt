@@ -1,5 +1,5 @@
 == Skull ==
-PART Skull                  balls= 28616827 tris= 2655740
+PART Skull                  balls= 30765594 tris= 1965364
 == Thorax ==
 PART Thorax                 balls=  9566296 tris= 6103740
 == Spine ==
@@ -68,8 +68,8 @@ PART Metatarsals.R          balls=   603786 tris=  162412
 PART Metatarsals.L          balls=   603786 tris=  162412
 PART Phalanges.R            balls=   131608 tris=   93720
 PART Phalanges.L            balls=   131608 tris=   93720
-height 1.7001 m, width 0.5376 m, depth 0.3157 m
-GLB written: out/GraysSkeleton_0p5mm.glb bytes 43225656
+height 1.7002 m, width 0.5376 m, depth 0.3157 m
+GLB written: out/GraysSkeleton_0p5mm.glb bytes 43229216
 preview written: front
 preview written: side
-BALL BUILD: 58 parts, 79631710 balls, 57.6s
+BALL BUILD: 58 parts, 81780477 balls, 44.4s
