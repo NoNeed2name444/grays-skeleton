@@ -255,12 +255,17 @@ async function boot() {
     if (m) base = "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/docs/ball/";
     var params = new URLSearchParams(location.search);
     if (params.get("base")) base = params.get("base");
-    var res = await fetch(base + "GraysSkeleton_0p5mm.glb");
+    var res = await fetch(base + "GraysSkeleton_0p1mm.glb");
+    var manifestName = "manifest_0p1mm.json";
+    if (!res.ok) {
+      res = await fetch(base + "GraysSkeleton_0p5mm.glb");
+      manifestName = "manifest.json";
+    }
     if (!res.ok) throw new Error("GLB HTTP " + res.status);
     var buf = await res.arrayBuffer();
     parseGLB(buf);
     try {
-      var mr = await fetch(base + "manifest.json");
+      var mr = await fetch(base + manifestName);
       if (mr.ok) {
         var man = await mr.json();
         META = man.parts.length + " parts · " + man.total_balls.toLocaleString("en-US") +
