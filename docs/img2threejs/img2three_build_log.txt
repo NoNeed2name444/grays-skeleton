@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/img2three.py", line 34, in <module>
+    import ball_001 as B
+  File "/home/runner/work/grays-skeleton/grays-skeleton/build/ball_001.py", line 36, in <module>
+    from scipy import ndimage
+ModuleNotFoundError: No module named 'scipy'
