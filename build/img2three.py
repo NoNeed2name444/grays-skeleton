@@ -121,6 +121,21 @@ CROPS = {
 }
 
 
+PLATES = ("Gray190_skull_anterior.png", "Gray112_thorax_anterior.png", "Gray220_hand_volar.png",
+          "Gray111_vertebral_column_lateral.png", "Gray241_pelvis.png", "Gray268_foot_dorsal.png")
+PLATES_DIR = os.path.join(HERE, "..", "reference", "plates")
+
+
+def write_refs(out_dir):
+    """Convert the reference plates to 8-bit RGB PNGs the sheet tool can decode."""
+    refs = os.path.join(out_dir, "refs")
+    os.makedirs(refs, exist_ok=True)
+    for name in PLATES:
+        im = Image.open(os.path.join(PLATES_DIR, name)).convert("RGB")
+        im.save(os.path.join(refs, name))
+        print("reference converted:", name, im.size)
+
+
 def write_crops(previews_dir, crop_dir):
     os.makedirs(crop_dir, exist_ok=True)
     wrote = 0
@@ -153,6 +168,7 @@ def main():
               "views", [v["axis"] for v in desc["views"]])
     preceding = args.previews if os.path.isdir(args.previews) else os.path.join(HERE, "..", "docs", "ball", "previews")
     write_crops(preceding, os.path.join(args.out, "crops"))
+    write_refs(args.out)
 
 
 if __name__ == "__main__":

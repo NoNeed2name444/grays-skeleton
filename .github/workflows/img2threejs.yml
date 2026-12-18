@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: img2threejs-gates
+  cancel-in-progress: false
+
 jobs:
   img2threejs:
     runs-on: ubuntu-latest
@@ -55,21 +59,6 @@ jobs:
             echo "== carve $d"
             python3 /opt/img2threejs/forge/stage3_build/visual_hull.py "$d" --out "${d%.json}_mesh.json" || true
           done 2>&1 | tee -a docs/img2threejs/img2three_build_log.txt
-
-      - name: Convert the reference plates to 8-bit PNGs for the sheet tool
-        run: |
-          mkdir -p docs/img2threejs/refs
-          python3 - <<'PY'
-from PIL import Image
-import os
-names = ("Gray190_skull_anterior.png", "Gray112_thorax_anterior.png", "Gray220_hand_volar.png",
-         "Gray111_vertebral_column_lateral.png", "Gray241_pelvis.png", "Gray268_foot_dorsal.png")
-for name in names:
-    src = os.path.join("reference", "plates", name)
-    im = Image.open(src).convert("RGB")
-    im.save(os.path.join("docs/img2threejs", "refs", name))
-    print("converted", name, im.size)
-PY
 
       - name: Package comparison sheets with img2threejs
         run: |
