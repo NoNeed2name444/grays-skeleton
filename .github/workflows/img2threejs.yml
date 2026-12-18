@@ -24,9 +24,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Pillow and numpy for the mask builder
+      - name: Install the mask builder packages
         run: |
-          python -m pip install --quiet numpy pillow
+          python -m pip install --quiet numpy pillow scipy scikit-image pyfqmr
 
       - name: Check out img2threejs
         run: |
