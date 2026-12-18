@@ -166,6 +166,30 @@ def split_mask(m):
     return left, right
 
 
+def carve_front(occ, gray_zx, max_carve_mm=18.0):
+    """Carve the +Y (anterior) face of a visual hull from the plate engraving.
+
+    occ is (x, y, z); gray_zx is the plate lightness with z rows bottom-up
+    and x columns toward the subject's right. Dark engraving (orbits, nasal
+    aperture, teeth, suture lines) is cut into the front surface in ball
+    cells, the same way the 1 mm skull is carved.
+    """
+    d = ndimage.gaussian_filter(1.0 - gray_zx, sigma=1.1)
+    max_carve = cells(max_carve_mm)
+    nx, _, nz = occ.shape
+    for ix in range(nx):
+        for iz in range(nz):
+            col = np.where(occ[ix, :, iz])[0]
+            if len(col) == 0:
+                continue
+            frac = min(max((float(d[iz, ix]) - 0.32) / 0.36, 0.0), 1.0)
+            carve = int(round(frac * max_carve))
+            carve = min(carve, max(0, int(len(col) * 0.62)))
+            if carve > 0:
+                hi = col.max()
+                occ[ix, hi - carve + 1:hi + 1, iz] = False
+
+
 # ---------------------------------------------------------------------------
 # placement and meshing
 # ---------------------------------------------------------------------------
@@ -259,9 +283,10 @@ def build_skull():
     print("== Skull ==")
     z0, z1 = 1486.0, 1700.0
     H = cells(z1 - z0)
-    fz, _ = grid("skull_anterior", H, flip=True, holes="all")
-    sz, _ = grid("skull_lateral", H, flip=True, holes="all")
+    fz, fgray = grid("skull_anterior", H, flip=True)
+    sz, _ = grid("skull_lateral", H, flip=True)
     occ = fz.T[:, None, :] & sz.T[None, :, :]          # visual hull (x, y, z)
+    carve_front(occ, fgray)                              # orbits, nose, teeth
     origin = (ctr(occ.shape[0], 0.0), ctr(occ.shape[1], 0.0), zc(z0))
     part("Skull", "Skull", occ, origin, ["skull_anterior", "skull_lateral"])
 

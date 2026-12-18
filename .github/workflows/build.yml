@@ -94,4 +94,5 @@ jobs:
           cp -f out/review/blockout_sheets/* docs/review/blockout/ 2>/dev/null || true
           git add -A docs
           git diff --quiet --cached || git commit -m "Build: 1 mm voxel skeleton from the Gray plates"
-          git push
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

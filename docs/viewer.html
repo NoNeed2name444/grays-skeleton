@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gray's Skeleton · 0.5 mm balls</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f6f3ec; color: #2b2d31;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  header { flex: 0 0 auto; padding: 7px 12px; font-size: 12px; line-height: 1.35;
+    text-align: center; background: #efeade; border-bottom: 1px solid #ddd6c6; }
+  header b { font-size: 13px; letter-spacing: .01em; }
+  #stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #view { display: block; max-width: 100vw; max-height: 100%; background: #f6f3ec; }
+  #bar { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: #26282c; -webkit-overflow-scrolling: touch; }
+  #bar button { flex: 0 0 auto; border: 0; border-radius: 8px; padding: 9px 12px; font-size: 13px;
+    background: #3d4148; color: #e9e7e2; font-weight: 500; }
+  #bar button.on { background: #b29a74; color: #171717; }
+</style>
+</head>
+<body>
+<header><b>Gray's Skeleton</b> · 0.5 mm ball build<br><span id="meta">loading 0.5 mm model…</span></header>
+<div id="stage"><canvas id="view" width="860" height="1720"></canvas></div>
+<div id="bar"></div>
+<script>
+"use strict";
+
+var PAPER = [246, 243, 236];
+var BONE = [178, 154, 116];
+var PAPER32 = (255 << 24) | (PAPER[2] << 16) | (PAPER[1] << 8) | PAPER[0];
+
+var PAL = new Uint32Array(64);
+for (var pi = 0; pi < 64; pi++) {
+  var pv = 0.36 + 0.64 * (pi / 63);
+  var pr = Math.min(255, Math.round(BONE[0] * pv));
+  var pg = Math.min(255, Math.round(BONE[1] * pv));
+  var pb = Math.min(255, Math.round(BONE[2] * pv));
+  PAL[pi] = (255 << 24) | (pb << 16) | (pg << 8) | pr;
+}
+
+// Presets in glTF axes: +X subject's right, +Y up, -Z anterior.
+var PRESETS = {
+  front:        { label: "Front",      c: [0, 0, -1], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
+  back:         { label: "Back",       c: [0, 0, 1],  up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
+  side:         { label: "Side",       c: [1, 0, 0],  up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
+  threequarter: { label: "3/4",        c: [-0.62, 0.12, -0.9], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
+  skull_front:  { label: "Skull",      c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00] },
+  skull_side:   { label: "Skull side", c: [1, 0, 0],  up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00] },
+  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00] },
+  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00] },
+  pelvis_front: { label: "Pelvis",     c: [0, 0, -1], up: [0, 1, 0], scale: 1600, W: 860, H: 860, center: [0, 0.885, 0.005] },
+  spine_side:   { label: "Spine",      c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 1720, center: [0, 1.19, 0.01] },
+  hand_right:   { label: "Hand",       c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0.203, 0.736, -0.006] },
+  foot_top:     { label: "Foot top",   c: [0, 1, 0],  up: [0, 0, -1], scale: 2200, W: 860, H: 860, center: [0.092, 0.03, -0.058] },
+  foot_side:    { label: "Foot side",  c: [1, 0, 0],  up: [0, 1, 0], scale: 2200, W: 860, H: 430, center: [0, 0.03, -0.058] }
+};
+
+var TRIS = null;
+var BBOX = null;
+var META = "0.5 mm ball skeleton";
+
+function norm(v) {
+  var l = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+}
+function cross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+
+function parseGLB(buf) {
+  var dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error("not a GLB");
+  var jlen = dv.getUint32(12, true);
+  var json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jlen)));
+  var binOff = 20 + jlen + 8;
+  var nt = 0, mi, pi;
+  for (mi = 0; mi < json.meshes.length; mi++) {
+    var prims = json.meshes[mi].primitives;
+    for (pi = 0; pi < prims.length; pi++) nt += json.accessors[prims[pi].indices].count / 3;
+  }
+  nt = Math.floor(nt);
+  var cx = new Float32Array(nt), cy = new Float32Array(nt), cz = new Float32Array(nt);
+  var nx = new Float32Array(nt), ny = new Float32Array(nt), nz = new Float32Array(nt);
+  var k = 0;
+  var mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (var ni = 0; ni < json.nodes.length; ni++) {
+    var node = json.nodes[ni];
+    if (node.mesh === undefined) continue;
+    var mesh = json.meshes[node.mesh];
+    for (var pj = 0; pj < mesh.primitives.length; pj++) {
+      var prim = mesh.primitives[pj];
+      var pa = json.accessors[prim.attributes.POSITION];
+      var pv = json.bufferViews[pa.bufferView];
+      var poff = binOff + (pv.byteOffset || 0) + (pa.byteOffset || 0);
+      var pos = (poff % 4 === 0)
+        ? new Float32Array(buf, poff, pa.count * 3)
+        : new Float32Array(buf.slice(poff, poff + pa.count * 12));
+      var vi, x, y, z;
+      for (vi = 0; vi < pa.count; vi++) {
+        x = pos[vi * 3]; y = pos[vi * 3 + 1]; z = pos[vi * 3 + 2];
+        if (x < mn[0]) mn[0] = x;
+        if (x > mx[0]) mx[0] = x;
+        if (y < mn[1]) mn[1] = y;
+        if (y > mx[1]) mx[1] = y;
+        if (z < mn[2]) mn[2] = z;
+        if (z > mx[2]) mx[2] = z;
+      }
+      var ia = json.accessors[prim.indices];
+      var iv = json.bufferViews[ia.bufferView];
+      var ioff = binOff + (iv.byteOffset || 0) + (ia.byteOffset || 0);
+      var idx = (ioff % 4 === 0)
+        ? new Uint32Array(buf, ioff, ia.count)
+        : new Uint32Array(buf.slice(ioff, ioff + ia.count * 4));
+      for (var ti = 0; ti < ia.count; ti += 3) {
+        var a3 = idx[ti] * 3, b3 = idx[ti + 1] * 3, c3 = idx[ti + 2] * 3;
+        var ax = pos[a3], ay = pos[a3 + 1], az = pos[a3 + 2];
+        var bx = pos[b3], by = pos[b3 + 1], bz = pos[b3 + 2];
+        var gx = pos[c3], gy = pos[c3 + 1], gz = pos[c3 + 2];
+        cx[k] = (ax + bx + gx) / 3;
+        cy[k] = (ay + by + gy) / 3;
+        cz[k] = (az + bz + gz) / 3;
+        var ux = bx - ax, uy = by - ay, uz = bz - az;
+        var vx = gx - ax, vy = gy - ay, vz = gz - az;
+        var fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+        var fl = Math.hypot(fx, fy, fz) || 1;
+        nx[k] = fx / fl; ny[k] = fy / fl; nz[k] = fz / fl;
+        k++;
+      }
+    }
+  }
+  TRIS = { cx: cx, cy: cy, cz: cz, nx: nx, ny: ny, nz: nz, count: k };
+  BBOX = { center: [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2] };
+}
+
+function renderView(name) {
+  var P = PRESETS[name] || PRESETS.front;
+  var c = norm(P.c);
+  var right = norm(cross(norm(P.up || [0, 1, 0]), c));
+  var up = norm(cross(c, right));
+  var SS = 2;
+  var W = P.W, H = P.H, Wp = W * SS, Hp = H * SS;
+  var scale = P.scale * SS;
+  var center = (P.center === "auto") ? BBOX.center : P.center;
+  var light = norm([c[0] * 0.55 - right[0] * 0.45 + up[0] * 0.6,
+                    c[1] * 0.55 - right[1] * 0.45 + up[1] * 0.6,
+                    c[2] * 0.55 - right[2] * 0.45 + up[2] * 0.6]);
+  var T = TRIS;
+  var n = T.count;
+  var VU = new Float32Array(n), VV = new Float32Array(n), VD = new Float32Array(n);
+  var VB = new Uint8Array(n);
+  var nv = 0, dmin = Infinity, dmax = -Infinity;
+  var ccx = center[0], ccy = center[1], ccz = center[2];
+  for (var i = 0; i < n; i++) {
+    var qx = T.cx[i] - ccx, qy = T.cy[i] - ccy, qz = T.cz[i] - ccz;
+    var uu = (qx * right[0] + qy * right[1] + qz * right[2]) * scale + Wp / 2;
+    if (uu < -4 || uu > Wp + 4) continue;
+    var vv = Hp / 2 - (qx * up[0] + qy * up[1] + qz * up[2]) * scale;
+    if (vv < -4 || vv > Hp + 4) continue;
+    var fx = T.nx[i], fy = T.ny[i], fz = T.nz[i];
+    if (fx * c[0] + fy * c[1] + fz * c[2] < 0) { fx = -fx; fy = -fy; fz = -fz; }
+    var lam = Math.max(0, fx * light[0] + fy * light[1] + fz * light[2]);
+    var b = 0.36 + 0.64 * lam;
+    var dd = qx * c[0] + qy * c[1] + qz * c[2];
+    VU[nv] = uu; VV[nv] = vv; VD[nv] = dd;
+    if (dd < dmin) dmin = dd;
+    if (dd > dmax) dmax = dd;
+    VB[nv] = Math.max(0, Math.min(63, Math.round(b * 63)));
+    nv++;
+  }
+  var img = new ImageData(Wp, Hp);
+  var px = new Uint32Array(img.data.buffer);
+  px.fill(PAPER32);
+  var NB = 2048;
+  var span = dmax - dmin + 1e-9;
+  var cnt = new Int32Array(NB);
+  var j, bkt;
+  for (j = 0; j < nv; j++) {
+    bkt = Math.floor((VD[j] - dmin) / span * (NB - 1));
+    if (bkt < 0) bkt = 0; else if (bkt >= NB) bkt = NB - 1;
+    cnt[bkt]++;
+  }
+  var start = new Int32Array(NB + 1);
+  for (bkt = 0; bkt < NB; bkt++) start[bkt + 1] = start[bkt] + cnt[bkt];
+  var cur = start.slice(0, NB);
+  var order = new Int32Array(nv);
+  for (j = 0; j < nv; j++) {
+    bkt = Math.floor((VD[j] - dmin) / span * (NB - 1));
+    if (bkt < 0) bkt = 0; else if (bkt >= NB) bkt = NB - 1;
+    order[cur[bkt]++] = j;
+  }
+  var rad = Math.max(1, Math.ceil((0.0016 * scale - 1) / 2));
+  if (rad > 4) rad = 4;
+  for (var k = 0; k < nv; k++) {
+    var oi = order[k];
+    var x0 = Math.round(VU[oi]), y0 = Math.round(VV[oi]);
+    var col = PAL[VB[oi]];
+    for (var dy = -rad; dy <= rad; dy++) {
+      var yy = y0 + dy;
+      if (yy < 0 || yy >= Hp) continue;
+      var row = yy * Wp;
+      for (var dx = -rad; dx <= rad; dx++) {
+        var xx = x0 + dx;
+        if (xx < 0 || xx >= Wp) continue;
+        px[row + xx] = col;
+      }
+    }
+  }
+  var off = document.createElement("canvas");
+  off.width = Wp; off.height = Hp;
+  off.getContext("2d").putImageData(img, 0, 0);
+  var cv = document.getElementById("view");
+  cv.width = W; cv.height = H;
+  var g = cv.getContext("2d");
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = "high";
+  g.drawImage(off, 0, 0, W, H);
+  var btns = document.querySelectorAll("#bar button");
+  for (var bi = 0; bi < btns.length; bi++) {
+    btns[bi].classList.toggle("on", btns[bi].dataset.view === name);
+  }
+  document.getElementById("meta").textContent = "READY · " + META + " · " + P.label;
+  window.__view = name;
+}
+
+async function boot() {
+  try {
+    var base = "https://raw.githubusercontent.com/NoNeed2name444/grays-skeleton/main/docs/ball/";
+    var m = location.pathname.match(/^\/gh\/([^/]+)\/([^@/]+)@([^/]+)\//);
+    if (m) base = "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/docs/ball/";
+    var params = new URLSearchParams(location.search);
+    if (params.get("base")) base = params.get("base");
+    var res = await fetch(base + "GraysSkeleton_0p5mm.glb");
+    if (!res.ok) throw new Error("GLB HTTP " + res.status);
+    var buf = await res.arrayBuffer();
+    parseGLB(buf);
+    try {
+      var mr = await fetch(base + "manifest.json");
+      if (mr.ok) {
+        var man = await mr.json();
+        META = man.parts.length + " parts · " + man.total_balls.toLocaleString("en-US") +
+               " balls · " + man.ball_mm + " mm · " + man.measured_height_m.toFixed(3) + " m";
+      }
+    } catch (e1) {}
+    var bar = document.getElementById("bar");
+    for (var id in PRESETS) {
+      if (!Object.prototype.hasOwnProperty.call(PRESETS, id)) continue;
+      var btn = document.createElement("button");
+      btn.textContent = PRESETS[id].label;
+      btn.dataset.view = id;
+      btn.addEventListener("click", function (ev) {
+        renderView(ev.currentTarget.dataset.view);
+      });
+      bar.appendChild(btn);
+    }
+    var startView = params.get("view");
+    renderView((startView && PRESETS[startView]) ? startView : "front");
+  } catch (err) {
+    document.getElementById("meta").textContent = "ERROR: " + err.message;
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
