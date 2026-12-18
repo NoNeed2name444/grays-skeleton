@@ -1,6 +1,21 @@
-Traceback (most recent call last):
-  File "/home/runner/work/grays-skeleton/grays-skeleton/build/img2three.py", line 34, in <module>
-    import ball_001 as B
-  File "/home/runner/work/grays-skeleton/grays-skeleton/build/ball_001.py", line 36, in <module>
-    from scipy import ndimage
-ModuleNotFoundError: No module named 'scipy'
+visualHull descriptor skull top mask 256x163 views ['top', 'side']
+visualHull descriptor thorax top mask 256x189 views ['top', 'side']
+comparison crops written: 6 from /home/runner/work/grays-skeleton/grays-skeleton/build/../docs/ball/previews
+== carve docs/img2threejs/visual_hull_skull.json
+carved 20072/32768 voxels (0.6125) into 10828 triangles from views ['top', 'side']
+  note: a visual hull is the intersection of silhouette cones: it is an upper bound on the true shape and can never contain a concavity that no supplied view sees as background
+  note: only 2 views supplied, so the hull extrudes along z and is loose in that direction
+== carve docs/img2threejs/visual_hull_thorax.json
+carved 15175/32768 voxels (0.4631) into 33168 triangles from views ['top', 'side']
+  note: a visual hull is the intersection of silhouette cones: it is an upper bound on the true shape and can never contain a concavity that no supplied view sees as background
+  note: only 2 views supplied, so the hull extrudes along z and is loose in that direction
+== sheet skull_anterior
+error: could not decode Gray190_skull_anterior.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+== sheet thorax_anterior
+error: could not decode Gray112_thorax_anterior.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+== sheet pelvis
+/home/runner/work/grays-skeleton/grays-skeleton/docs/img2threejs/compare_pelvis.png
+== sheet hand_volar
+error: could not decode Gray220_hand_volar.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
+== sheet spine_lateral
+error: could not decode Gray111_vertebral_column_lateral.png as PNG and sips is unavailable: unsupported PNG; expected 8-bit non-interlaced image
