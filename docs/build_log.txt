@@ -1,4 +1,4 @@
-Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-18 13:17 UTC
+Gray's Skeleton VOXEL build (1 mm blocks)  2026-12-19 12:52 UTC
 target height 1.300 m, voxel size 1.0 mm, origin ground between feet
 shading: flat-shaded greedy mesh of 1 mm cubes, plate-derived occupancy
 OK    Skull          Skull                  voxels=1708298  verts= 22200  faces= 17001
