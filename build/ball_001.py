@@ -13,10 +13,11 @@ and the traced silhouette, depth profile and carving are sampled 5x finer:
 
 The lattice is never held whole: it is processed one 3.2 mm slab of height
 slices at a time (marching cubes on the ball distance field, 0.4 mm of empty
-context on each side). Each slab's surface is simplified with pyfqmr while its
-cut rings are preserved; neighbouring slabs compute the same field at the seam
-plane, so their rings coincide and the surface stays closed. All bones go into
-one GLB under SK_GraysSkeleton.
+context on each side). Slabs are welded into 128-slice chunks (their interior
+seam rings coincide exactly), each chunk is simplified with pyfqmr while only
+its two outer cut rings are preserved, then the chunks are welded again and the
+closed parts are simplified under a 2.4M-triangle budget and GitHub's 100 MB
+file limit. All bones go into one GLB under SK_GraysSkeleton.
 
 Needs numpy, scipy, Pillow, scikit-image, pyfqmr. System Python only.
 
@@ -51,8 +52,10 @@ R_MM = 0.05 + 0.01                # ball radius plus 0.02 mm weld overlap
 R_CELL = R_MM / BALL              # 0.6 cells
 SLAB = 32                         # height slices meshed per marching-cubes pass
 PAD = 4                           # empty context slices on each side of a slab
+CHUNK = 128                       # slices welded and simplified together (4 slabs)
 SIMPLIFY_RATIO = 0.005            # keeps about 2.3M triangles of ~460M
 TRIS_BUDGET = 2_400_000
+MAX_GLB_BYTES = 95_000_000        # GitHub rejects files over 100 MB
 
 PARTS = []
 
@@ -235,6 +238,30 @@ def stamp_slices(pts, rad, origin, nx, ny, nz):
 # mesh a plan, one slab of height slices at a time
 # ---------------------------------------------------------------------------
 
+def weld(verts, faces):
+    """Merge vertices with identical float32 positions (slab seam rings)."""
+    key = np.ascontiguousarray(verts, dtype=np.float32).view(np.uint32).reshape(-1, 3)
+    uniq, inv = np.unique(key, axis=0, return_inverse=True)
+    inv = np.asarray(inv).reshape(-1)
+    if len(uniq) == len(verts):
+        return verts, faces
+    v = uniq.view(np.float32).reshape(-1, 3).astype(np.float32)
+    f = inv[faces].astype(np.int32)
+    return v, f
+
+
+def simplify(v, f, target, preserve_border):
+    if len(f) <= 48 or target >= len(f):
+        return v, f
+    s = pyfqmr.Simplify()
+    s.setMesh(np.ascontiguousarray(v, dtype=np.float64),
+              np.ascontiguousarray(f, dtype=np.int32))
+    s.simplify_mesh(target_count=int(target), aggressiveness=5,
+                    preserve_border=preserve_border, verbose=False)
+    v2, f2, _ = s.getMesh()
+    return np.asarray(v2, dtype=np.float64), np.asarray(f2, dtype=np.int32)
+
+
 def build_mesh(plan):
     name = plan["name"]
     nx, ny, nz = plan["nx"], plan["ny"], plan["nz"]
@@ -242,10 +269,33 @@ def build_mesh(plan):
     fn = plan["slice_fn"]
     views = plan.get("views", [])
     ratio = plan.get("ratio", SIMPLIFY_RATIO)
-    verts_out = []
-    faces_out = []
+    parts_v = []
+    parts_f = []
+    chunk_v = []
+    chunk_f = []
+    chunk_slices = 0
     vcount = 0
     balls = 0
+
+    def flush_chunk():
+        nonlocal chunk_slices, vcount
+        if not chunk_v:
+            chunk_slices = 0
+            return
+        v = np.concatenate(chunk_v, axis=0)
+        f = np.concatenate(chunk_f, axis=0)
+        chunk_v.clear()
+        chunk_f.clear()
+        chunk_slices = 0
+        # weld the interior slab seams (their rings coincide exactly); the
+        # chunk's two outer cut rings stay as the only preserved border
+        v, f = weld(v.astype(np.float32), f)
+        target = max(24, int(round(len(f) * ratio)))
+        v, f = simplify(v.astype(np.float64), f, target, preserve_border=True)
+        v = (v / 1000.0).astype(np.float32)
+        parts_v.append(v)
+        parts_f.append(f + vcount)
+        vcount += len(v)
 
     for k0 in range(0, nz, SLAB):
         k1 = min(nz, k0 + SLAB)
@@ -287,26 +337,44 @@ def build_mesh(plan):
         v[:, 0] += ox - 2.0 * BALL
         v[:, 1] += oy - 2.0 * BALL
         v[:, 2] += oz + zlo * BALL
-        target = max(24, int(round(len(f) * ratio)))
-        if len(f) > 48 and target < len(f):
-            s = pyfqmr.Simplify()
-            s.setMesh(v.astype(np.float64), f.astype(np.int32))
-            s.simplify_mesh(target_count=target, aggressiveness=5,
-                            preserve_border=True, verbose=False)
-            v2, f2, _ = s.getMesh()
-            v = np.asarray(v2, dtype=np.float64)
-            f = np.asarray(f2, dtype=np.int32)
-        verts_out.append((v / 1000.0).astype(np.float32))
-        faces_out.append(f + vcount)
-        vcount += len(v)
+        chunk_v.append(v.astype(np.float32))
+        chunk_f.append(f.astype(np.int32))
+        chunk_slices += k1 - k0
+        if chunk_slices >= CHUNK:
+            flush_chunk()
+    flush_chunk()
 
-    if vcount == 0:
+    if not parts_v:
         print("skip (empty)", name)
         return None
-    verts = np.concatenate(verts_out, axis=0)
-    faces = np.concatenate(faces_out, axis=0)
+    # weld the chunk seams: their preserved rings coincide exactly
+    verts, faces = weld(np.concatenate(parts_v, axis=0), np.concatenate(parts_f, axis=0))
     return {"name": name, "region": plan["region"], "balls": balls, "verts": verts,
             "faces": faces, "views": views}
+
+
+def simplify_all():
+    """Bring the welded parts under the triangle budget and GitHub's 100 MB limit.
+
+    The parts are closed after the chunk-seam weld, so this pass may collapse
+    anywhere (preserve_border=False) and has no seam rings to keep.
+    """
+    total = sum(len(p["faces"]) for p in PARTS)
+    est = sum(len(p["verts"]) * 12 + len(p["faces"]) * 12 for p in PARTS) + 2_000_000
+    print("before final simplify: %d triangles, about %.1f MB" % (total, est / 1e6))
+    for _ in range(4):
+        if total <= TRIS_BUDGET and est <= MAX_GLB_BYTES:
+            break
+        ratio = min(TRIS_BUDGET / max(1, total), MAX_GLB_BYTES / max(1, est)) * 0.97
+        for p in PARTS:
+            target = max(40, int(round(len(p["faces"]) * ratio)))
+            v, f = simplify(p["verts"].astype(np.float64), p["faces"], target,
+                            preserve_border=False)
+            p["verts"] = v.astype(np.float32)
+            p["faces"] = f.astype(np.int32)
+        total = sum(len(p["faces"]) for p in PARTS)
+        est = sum(len(p["verts"]) * 12 + len(p["faces"]) * 12 for p in PARTS) + 2_000_000
+    print("after final simplify: %d triangles, about %.1f MB" % (total, est / 1e6))
 
 
 def add_part(plan, mirror=None):
@@ -739,6 +807,7 @@ def main():
     part_femur()
     part_leg()
     part_foot()
+    simplify_all()
     allv = np.concatenate([p["verts"] for p in PARTS], axis=0)
     height = float(allv[:, 2].max() - allv[:, 2].min())
     print("height %.4f m, width %.4f m, depth %.4f m" % (
