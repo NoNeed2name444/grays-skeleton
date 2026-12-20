@@ -1,33 +1,248 @@
 {
  "ball_mm": 0.5,
  "target_height_m": 1.7,
- "measured_height_m": 1.7002,
+ "measured_height_m": 1.7,
  "parts": [
   {
    "name": "Skull",
    "region": "Skull",
-   "balls": 30765594,
-   "triangles": 263480,
+   "balls": 30763946,
+   "triangles": 250734,
    "views": [
     "skull_anterior",
     "skull_lateral"
    ]
   },
   {
-   "name": "Thorax",
+   "name": "Sternum",
    "region": "Thorax",
-   "balls": 23705342,
-   "triangles": 802552,
+   "balls": 455128,
+   "triangles": 28148,
    "views": [
-    "thorax_anterior",
-    "thorax_lateral"
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.01.R",
+   "region": "Thorax",
+   "balls": 22464,
+   "triangles": 2922,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.01.L",
+   "region": "Thorax",
+   "balls": 22464,
+   "triangles": 2922,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.02.R",
+   "region": "Thorax",
+   "balls": 45932,
+   "triangles": 5740,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.02.L",
+   "region": "Thorax",
+   "balls": 45932,
+   "triangles": 5740,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.03.R",
+   "region": "Thorax",
+   "balls": 60352,
+   "triangles": 7508,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.03.L",
+   "region": "Thorax",
+   "balls": 60352,
+   "triangles": 7508,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.04.R",
+   "region": "Thorax",
+   "balls": 58859,
+   "triangles": 7370,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.04.L",
+   "region": "Thorax",
+   "balls": 58859,
+   "triangles": 7370,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.05.R",
+   "region": "Thorax",
+   "balls": 58466,
+   "triangles": 7144,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.05.L",
+   "region": "Thorax",
+   "balls": 58466,
+   "triangles": 7144,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.06.R",
+   "region": "Thorax",
+   "balls": 68254,
+   "triangles": 8396,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.06.L",
+   "region": "Thorax",
+   "balls": 68254,
+   "triangles": 8396,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.07.R",
+   "region": "Thorax",
+   "balls": 69361,
+   "triangles": 8402,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.07.L",
+   "region": "Thorax",
+   "balls": 69361,
+   "triangles": 8402,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.08.R",
+   "region": "Thorax",
+   "balls": 53288,
+   "triangles": 6578,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.08.L",
+   "region": "Thorax",
+   "balls": 53288,
+   "triangles": 6578,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.09.R",
+   "region": "Thorax",
+   "balls": 49939,
+   "triangles": 6190,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.09.L",
+   "region": "Thorax",
+   "balls": 49939,
+   "triangles": 6190,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.10.R",
+   "region": "Thorax",
+   "balls": 28767,
+   "triangles": 3688,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.10.L",
+   "region": "Thorax",
+   "balls": 28767,
+   "triangles": 3688,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.11.R",
+   "region": "Thorax",
+   "balls": 38852,
+   "triangles": 4912,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.11.L",
+   "region": "Thorax",
+   "balls": 38852,
+   "triangles": 4912,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.12.R",
+   "region": "Thorax",
+   "balls": 19025,
+   "triangles": 2498,
+   "views": [
+    "thorax_anterior"
+   ]
+  },
+  {
+   "name": "Rib.12.L",
+   "region": "Thorax",
+   "balls": 19025,
+   "triangles": 2498,
+   "views": [
+    "thorax_anterior"
    ]
   },
   {
    "name": "C1",
    "region": "VertebralColumn",
-   "balls": 68611,
-   "triangles": 4690,
+   "balls": 135396,
+   "triangles": 6036,
    "views": [
     "spine_lateral"
    ]
@@ -35,8 +250,8 @@
   {
    "name": "C2",
    "region": "VertebralColumn",
-   "balls": 178967,
-   "triangles": 6984,
+   "balls": 210157,
+   "triangles": 6688,
    "views": [
     "spine_lateral"
    ]
@@ -44,8 +259,8 @@
   {
    "name": "C3",
    "region": "VertebralColumn",
-   "balls": 131698,
-   "triangles": 6118,
+   "balls": 156887,
+   "triangles": 6214,
    "views": [
     "spine_lateral"
    ]
@@ -53,8 +268,8 @@
   {
    "name": "C4",
    "region": "VertebralColumn",
-   "balls": 118627,
-   "triangles": 5770,
+   "balls": 152358,
+   "triangles": 6196,
    "views": [
     "spine_lateral"
    ]
@@ -62,8 +277,8 @@
   {
    "name": "C5",
    "region": "VertebralColumn",
-   "balls": 140290,
-   "triangles": 5980,
+   "balls": 157554,
+   "triangles": 5614,
    "views": [
     "spine_lateral"
    ]
@@ -71,8 +286,8 @@
   {
    "name": "C6",
    "region": "VertebralColumn",
-   "balls": 102677,
-   "triangles": 5724,
+   "balls": 154544,
+   "triangles": 6784,
    "views": [
     "spine_lateral"
    ]
@@ -80,8 +295,8 @@
   {
    "name": "C7",
    "region": "VertebralColumn",
-   "balls": 180711,
-   "triangles": 7878,
+   "balls": 232150,
+   "triangles": 8452,
    "views": [
     "spine_lateral"
    ]
@@ -89,8 +304,8 @@
   {
    "name": "T1",
    "region": "VertebralColumn",
-   "balls": 175766,
-   "triangles": 8754,
+   "balls": 261227,
+   "triangles": 10238,
    "views": [
     "spine_lateral"
    ]
@@ -98,8 +313,8 @@
   {
    "name": "T2",
    "region": "VertebralColumn",
-   "balls": 188261,
-   "triangles": 8892,
+   "balls": 273141,
+   "triangles": 9800,
    "views": [
     "spine_lateral"
    ]
@@ -107,8 +322,8 @@
   {
    "name": "T3",
    "region": "VertebralColumn",
-   "balls": 272169,
-   "triangles": 9878,
+   "balls": 295627,
+   "triangles": 9066,
    "views": [
     "spine_lateral"
    ]
@@ -116,8 +331,8 @@
   {
    "name": "T4",
    "region": "VertebralColumn",
-   "balls": 280514,
-   "triangles": 9798,
+   "balls": 294849,
+   "triangles": 9060,
    "views": [
     "spine_lateral"
    ]
@@ -125,8 +340,8 @@
   {
    "name": "T5",
    "region": "VertebralColumn",
-   "balls": 287729,
-   "triangles": 9864,
+   "balls": 289241,
+   "triangles": 9152,
    "views": [
     "spine_lateral"
    ]
@@ -134,8 +349,8 @@
   {
    "name": "T6",
    "region": "VertebralColumn",
-   "balls": 343640,
-   "triangles": 10432,
+   "balls": 324601,
+   "triangles": 9714,
    "views": [
     "spine_lateral"
    ]
@@ -143,8 +358,8 @@
   {
    "name": "T7",
    "region": "VertebralColumn",
-   "balls": 371221,
-   "triangles": 10872,
+   "balls": 339426,
+   "triangles": 10062,
    "views": [
     "spine_lateral"
    ]
@@ -152,8 +367,8 @@
   {
    "name": "T8",
    "region": "VertebralColumn",
-   "balls": 381448,
-   "triangles": 10852,
+   "balls": 347063,
+   "triangles": 9614,
    "views": [
     "spine_lateral"
    ]
@@ -161,8 +376,8 @@
   {
    "name": "T9",
    "region": "VertebralColumn",
-   "balls": 407152,
-   "triangles": 11426,
+   "balls": 374685,
+   "triangles": 10400,
    "views": [
     "spine_lateral"
    ]
@@ -170,8 +385,8 @@
   {
    "name": "T10",
    "region": "VertebralColumn",
-   "balls": 417292,
-   "triangles": 12072,
+   "balls": 401813,
+   "triangles": 11058,
    "views": [
     "spine_lateral"
    ]
@@ -179,8 +394,8 @@
   {
    "name": "T11",
    "region": "VertebralColumn",
-   "balls": 439990,
-   "triangles": 12392,
+   "balls": 436944,
+   "triangles": 11806,
    "views": [
     "spine_lateral"
    ]
@@ -188,8 +403,8 @@
   {
    "name": "T12",
    "region": "VertebralColumn",
-   "balls": 514079,
-   "triangles": 13592,
+   "balls": 532477,
+   "triangles": 13156,
    "views": [
     "spine_lateral"
    ]
@@ -197,8 +412,8 @@
   {
    "name": "L1",
    "region": "VertebralColumn",
-   "balls": 551843,
-   "triangles": 15682,
+   "balls": 653916,
+   "triangles": 16158,
    "views": [
     "spine_lateral"
    ]
@@ -206,8 +421,8 @@
   {
    "name": "L2",
    "region": "VertebralColumn",
-   "balls": 553629,
-   "triangles": 15064,
+   "balls": 653280,
+   "triangles": 16412,
    "views": [
     "spine_lateral"
    ]
@@ -215,8 +430,8 @@
   {
    "name": "L3",
    "region": "VertebralColumn",
-   "balls": 588130,
-   "triangles": 16336,
+   "balls": 725163,
+   "triangles": 17162,
    "views": [
     "spine_lateral"
    ]
@@ -224,8 +439,8 @@
   {
    "name": "L4",
    "region": "VertebralColumn",
-   "balls": 653652,
-   "triangles": 17462,
+   "balls": 798753,
+   "triangles": 18240,
    "views": [
     "spine_lateral"
    ]
@@ -233,17 +448,37 @@
   {
    "name": "L5",
    "region": "VertebralColumn",
-   "balls": 556331,
-   "triangles": 15902,
+   "balls": 707755,
+   "triangles": 17132,
    "views": [
     "spine_lateral"
    ]
   },
   {
+   "name": "OsCoxae.R",
+   "region": "Pelvis",
+   "balls": 10393364,
+   "triangles": 334816,
+   "views": [
+    "pelvis",
+    "hip_bone"
+   ]
+  },
+  {
+   "name": "OsCoxae.L",
+   "region": "Pelvis",
+   "balls": 10393364,
+   "triangles": 334816,
+   "views": [
+    "pelvis",
+    "hip_bone"
+   ]
+  },
+  {
    "name": "Sacrum",
    "region": "Pelvis",
-   "balls": 880820,
-   "triangles": 27962,
+   "balls": 847732,
+   "triangles": 22488,
    "views": [
     "pelvis"
    ]
@@ -251,26 +486,8 @@
   {
    "name": "Coccyx",
    "region": "Pelvis",
-   "balls": 320154,
-   "triangles": 16914,
-   "views": [
-    "pelvis"
-   ]
-  },
-  {
-   "name": "OsCoxae.R",
-   "region": "Pelvis",
-   "balls": 1280546,
-   "triangles": 39922,
-   "views": [
-    "pelvis"
-   ]
-  },
-  {
-   "name": "OsCoxae.L",
-   "region": "Pelvis",
-   "balls": 1280546,
-   "triangles": 39922,
+   "balls": 281693,
+   "triangles": 10730,
    "views": [
     "pelvis"
    ]
@@ -278,8 +495,8 @@
   {
    "name": "Scapula.L",
    "region": "UpperLimb.L",
-   "balls": 1195259,
-   "triangles": 47872,
+   "balls": 2024463,
+   "triangles": 85292,
    "views": [
     "scapula_left"
    ]
@@ -287,8 +504,8 @@
   {
    "name": "Scapula.R",
    "region": "UpperLimb.R",
-   "balls": 1195259,
-   "triangles": 47872,
+   "balls": 2024463,
+   "triangles": 85292,
    "views": [
     "scapula_left"
    ]
@@ -296,8 +513,8 @@
   {
    "name": "Clavicle.R",
    "region": "UpperLimb.R",
-   "balls": 229517,
-   "triangles": 13630,
+   "balls": 158917,
+   "triangles": 9970,
    "views": [
     "clavicle_curve"
    ]
@@ -305,8 +522,8 @@
   {
    "name": "Clavicle.L",
    "region": "UpperLimb.L",
-   "balls": 229517,
-   "triangles": 13630,
+   "balls": 158917,
+   "triangles": 9970,
    "views": [
     "clavicle_curve"
    ]
@@ -314,8 +531,8 @@
   {
    "name": "Humerus.L",
    "region": "UpperLimb.L",
-   "balls": 1723646,
-   "triangles": 55490,
+   "balls": 1849580,
+   "triangles": 53816,
    "views": [
     "humerus_left"
    ]
@@ -323,8 +540,8 @@
   {
    "name": "Humerus.R",
    "region": "UpperLimb.R",
-   "balls": 1723646,
-   "triangles": 55490,
+   "balls": 1849580,
+   "triangles": 53816,
    "views": [
     "humerus_left"
    ]
@@ -332,8 +549,8 @@
   {
    "name": "Ulna.L",
    "region": "UpperLimb.L",
-   "balls": 484580,
-   "triangles": 24178,
+   "balls": 539513,
+   "triangles": 23944,
    "views": [
     "forearm_left"
    ]
@@ -341,8 +558,8 @@
   {
    "name": "Ulna.R",
    "region": "UpperLimb.R",
-   "balls": 484580,
-   "triangles": 24178,
+   "balls": 539513,
+   "triangles": 23944,
    "views": [
     "forearm_left"
    ]
@@ -350,8 +567,8 @@
   {
    "name": "Radius.L",
    "region": "UpperLimb.L",
-   "balls": 624423,
-   "triangles": 29474,
+   "balls": 682269,
+   "triangles": 28412,
    "views": [
     "forearm_left"
    ]
@@ -359,8 +576,8 @@
   {
    "name": "Radius.R",
    "region": "UpperLimb.R",
-   "balls": 624423,
-   "triangles": 29474,
+   "balls": 682269,
+   "triangles": 28412,
    "views": [
     "forearm_left"
    ]
@@ -368,8 +585,8 @@
   {
    "name": "Phalanges.R",
    "region": "UpperLimb.R",
-   "balls": 174122,
-   "triangles": 18022,
+   "balls": 209811,
+   "triangles": 18336,
    "views": [
     "hand_right"
    ]
@@ -377,8 +594,8 @@
   {
    "name": "Phalanges.L",
    "region": "UpperLimb.L",
-   "balls": 174122,
-   "triangles": 18022,
+   "balls": 209811,
+   "triangles": 18336,
    "views": [
     "hand_right"
    ]
@@ -386,8 +603,8 @@
   {
    "name": "Metacarpals.R",
    "region": "UpperLimb.R",
-   "balls": 580191,
-   "triangles": 20174,
+   "balls": 568146,
+   "triangles": 18726,
    "views": [
     "hand_right"
    ]
@@ -395,8 +612,8 @@
   {
    "name": "Metacarpals.L",
    "region": "UpperLimb.L",
-   "balls": 580191,
-   "triangles": 20174,
+   "balls": 568146,
+   "triangles": 18726,
    "views": [
     "hand_right"
    ]
@@ -404,8 +621,8 @@
   {
    "name": "Carpals.R",
    "region": "UpperLimb.R",
-   "balls": 337012,
-   "triangles": 12096,
+   "balls": 330175,
+   "triangles": 11014,
    "views": [
     "hand_right"
    ]
@@ -413,8 +630,8 @@
   {
    "name": "Carpals.L",
    "region": "UpperLimb.L",
-   "balls": 337012,
-   "triangles": 12096,
+   "balls": 330175,
+   "triangles": 11014,
    "views": [
     "hand_right"
    ]
@@ -422,8 +639,8 @@
   {
    "name": "Femur.R",
    "region": "LowerLimb.R",
-   "balls": 3698559,
-   "triangles": 98630,
+   "balls": 3877016,
+   "triangles": 94366,
    "views": [
     "femur_right"
    ]
@@ -431,8 +648,8 @@
   {
    "name": "Femur.L",
    "region": "LowerLimb.L",
-   "balls": 3698559,
-   "triangles": 98630,
+   "balls": 3877016,
+   "triangles": 94366,
    "views": [
     "femur_right"
    ]
@@ -440,8 +657,8 @@
   {
    "name": "Fibula.R",
    "region": "LowerLimb.R",
-   "balls": 90119,
-   "triangles": 8044,
+   "balls": 103179,
+   "triangles": 8134,
    "views": [
     "leg_right"
    ]
@@ -449,8 +666,8 @@
   {
    "name": "Fibula.L",
    "region": "LowerLimb.L",
-   "balls": 90119,
-   "triangles": 8044,
+   "balls": 103179,
+   "triangles": 8134,
    "views": [
     "leg_right"
    ]
@@ -458,8 +675,8 @@
   {
    "name": "Tibia.R",
    "region": "LowerLimb.R",
-   "balls": 3212661,
-   "triangles": 74592,
+   "balls": 3372141,
+   "triangles": 71660,
    "views": [
     "leg_right"
    ]
@@ -467,8 +684,8 @@
   {
    "name": "Tibia.L",
    "region": "LowerLimb.L",
-   "balls": 3212661,
-   "triangles": 74592,
+   "balls": 3372141,
+   "triangles": 71660,
    "views": [
     "leg_right"
    ]
@@ -476,8 +693,8 @@
   {
    "name": "Tarsals.R",
    "region": "LowerLimb.R",
-   "balls": 1740580,
-   "triangles": 41848,
+   "balls": 3273432,
+   "triangles": 48908,
    "views": [
     "foot_right"
    ]
@@ -485,8 +702,8 @@
   {
    "name": "Tarsals.L",
    "region": "LowerLimb.L",
-   "balls": 1740580,
-   "triangles": 41848,
+   "balls": 3273432,
+   "triangles": 48908,
    "views": [
     "foot_right"
    ]
@@ -494,8 +711,8 @@
   {
    "name": "Metatarsals.R",
    "region": "LowerLimb.R",
-   "balls": 603786,
-   "triangles": 21772,
+   "balls": 844138,
+   "triangles": 22766,
    "views": [
     "foot_right"
    ]
@@ -503,8 +720,8 @@
   {
    "name": "Metatarsals.L",
    "region": "LowerLimb.L",
-   "balls": 603786,
-   "triangles": 21772,
+   "balls": 844138,
+   "triangles": 22766,
    "views": [
     "foot_right"
    ]
@@ -512,8 +729,8 @@
   {
    "name": "Phalanges.R",
    "region": "LowerLimb.R",
-   "balls": 131608,
-   "triangles": 12564,
+   "balls": 251853,
+   "triangles": 15300,
    "views": [
     "foot_right"
    ]
@@ -521,12 +738,12 @@
   {
    "name": "Phalanges.L",
    "region": "LowerLimb.L",
-   "balls": 131608,
-   "triangles": 12564,
+   "balls": 251853,
+   "triangles": 15300,
    "views": [
     "foot_right"
    ]
   }
  ],
- "total_balls": 95789555
+ "total_balls": 99360618
 }
