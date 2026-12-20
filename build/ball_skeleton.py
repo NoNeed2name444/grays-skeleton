@@ -244,7 +244,8 @@ def carve_slots(occ, dark, gate, axis=1):
 def stamp(points_mm, radii_mm, pad_mm=1.0):
     """Balls along a 3-D curve: used for ribs and the clavicle."""
     pts = np.asarray(points_mm, dtype=np.float64)
-    rad = np.broadcast_to(np.asarray(radii_mm, dtype=np.float64), (len(pts),)).copy()    lo = pts.min(axis=0) - rad.max() - pad_mm
+    rad = np.broadcast_to(np.asarray(radii_mm, dtype=np.float64), (len(pts),)).copy()
+    lo = pts.min(axis=0) - rad.max() - pad_mm
     hi = pts.max(axis=0) + rad.max() + pad_mm
     shape = tuple((np.ceil((hi - lo) / BALL).astype(int) + 1).tolist())
     occ = np.zeros(shape, dtype=bool)
