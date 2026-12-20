@@ -488,38 +488,37 @@ def build_thorax():
     if smask.any():
         z_mid = int(np.nonzero(smask)[0].mean())
         occ, oy = inflate_front(smask, depth_k=0.45, base_mm=1.0, max_half_mm=12.0,
-                                front_y_mm=float(depth_hi[z_mid]))
+                                front_y_mm=S.STERNUM_Y * 1000.0)
         part("Sternum", "Thorax", occ, (x0_mm, oy, z_base), ["thorax_anterior"])
 
-    # ribs: each anatomical rib snaps to the nearest peak of the plate's own
-    # row profile, so the band is the drawn rib and not a guessed level
-    prof = ndimage.uniform_filter1d(ax[:, right_cols].sum(axis=1).astype(np.float64), 7)
-    used = set()
-    for n, xmax, xcc, ycc, zcc, kind in S.RIBS:
-        r = int(round((zcc * 1000.0 - z0) / BALL))
-        lo, hi = max(1, r - cells(13.0)), min(H - 1, r + cells(13.0))
-        if hi <= lo:
-            continue
-        cand = lo + int(np.argmax(prof[lo:hi]))
-        while cand in used and cand < hi:
-            cand += 1
-        if cand in used:
-            continue
-        used.add(cand)
-        r0, r1 = max(0, cand - cells(3.0)), min(H, cand + cells(3.0) + 1)
-        band = ax[r0:r1]
-        zs_i, xs_i = np.nonzero(band)
+    prof = ndimage.uniform_filter1d(ax[:, right_cols].sum(axis=1).astype(np.float64), 9)
+    sep = max(4, cells(9.0))
+    thr = 0.30 * float(prof.max()) if prof.max() > 0 else 1.0
+    cand = [r for r in range(sep, H - sep)
+            if prof[r] >= thr and prof[r] >= float(prof[r - sep:r + sep].max()) - 1e-9]
+    peaks = []
+    for r in sorted(cand):
+        if peaks and r - peaks[-1] <= sep:
+            if prof[r] > prof[peaks[-1]]:
+                peaks[-1] = r
+        else:
+            peaks.append(r)
+    peaks.sort(reverse=True)                       # topmost rib first
+    print("rib bands:", len(peaks), "at", [round(z_base + r * BALL, 1) for r in peaks])
+    for k, row in enumerate(peaks, start=1):
+        r0, r1 = max(0, row - cells(9.0)), min(H, row + cells(9.0) + 1)
+        zs_i, xs_i = np.nonzero(ax[r0:r1])
         keep = np.isin(xs_i, right_cols)
         zs_i, xs_i = zs_i[keep], xs_i[keep]
-        y_post = float(depth_lo[cand]) + 4.0
-        y_ant = float(depth_hi[cand]) - 2.0
+        y_post = float(depth_lo[row]) + 4.0
+        y_ant = float(depth_hi[row]) - 2.0
         if y_ant - y_post < 26.0:
             y_ant = y_post + 26.0
         built = rib_from_cells(xs_i, zs_i, x0_mm, z_base + r0 * BALL, y_post, y_ant)
         if built is None:
             continue
         occ, lo_xyz = built
-        nm = "Rib.%02d" % n
+        nm = "Rib.%02d" % k
         mirrored(nm + ".R", "Thorax", nm + ".L", "Thorax", occ, lo_xyz,
                  ["thorax_anterior"])
 
@@ -540,8 +539,10 @@ def build_pelvis():
     ox = ctr(Wx, 0.0)
     oz = zc(z0)
     xs_mm = ox + np.arange(Wx) * BALL
+    ys_mm = oy + np.arange(Wy) * BALL
     xc = int(np.argmax(xs_mm > 10.0))
     hull = ax.T[xc:, None, :] & ly.T[None, :, :]   # two-view hull of the right hip bone
+    hull &= ((ys_mm >= -62.0) & (ys_mm <= 42.0))[None, :, None]
     ox_r = ox + xc * BALL
     nx = hull.shape[0]
     part("OsCoxae.R", "Pelvis", hull, (ox_r, oy, oz), ["pelvis", "hip_bone"])
@@ -571,6 +572,8 @@ def build_scapula():
     occ, oy = inflate_front(m, depth_k=0.40, base_mm=1.0, max_half_mm=9.0,
                             front_y_mm=-74.0)
     origin = (ctr(W, -106.0), oy, zc(z0))
+    xs_mm = origin[0] + np.arange(W) * BALL
+    occ &= ((xs_mm >= -156.0) & (xs_mm <= -58.0))[:, None, None]
     note_view("scapula_left", m, (0, 2))
     mirrored("Scapula.L", "UpperLimb.L", "Scapula.R", "UpperLimb.R", occ, origin,
              ["scapula_left"])
@@ -628,8 +631,12 @@ def build_hand():
     p = plate("hand_right")
     W = size_for(p, H)
     m = fit_mask(p, H, W, flip_x=True)             # row 0 = finger tips
+    Wm = min(W, cells(92.0))                       # the plate's labels widen it
+    c0 = max(0, (W - Wm) // 2)
+    m = m[:, c0:c0 + Wm]
+    W = Wm
     occ, mh = inflate(m, depth_k=0.55, base_mm=1.0, max_half_mm=10.0)
-    origin = (ctr(W, 203.0), ctr(occ.shape[1], 6.0), zc(z0))
+    origin = (ctr(W, 190.0), ctr(occ.shape[1], 6.0), zc(z0))
     note_view("hand_right", m, (0, 2))
     for f0, f1, base in ((0.00, 0.52, "Phalanges"), (0.52, 0.78, "Metacarpals"),
                          (0.78, 1.00, "Carpals")):
@@ -637,7 +644,7 @@ def build_hand():
         sub = np.zeros_like(occ)
         sub[:, :, lo:hi] = occ[:, :, lo:hi]
         mirrored(base + ".R", "UpperLimb.R", base + ".L", "UpperLimb.L", sub,
-                 (origin[0], origin[1], origin[2] + lo * BALL), ["hand_right"])
+                 origin, ["hand_right"])
 
 
 def build_femur():
@@ -713,7 +720,7 @@ def build_foot():
         sub = np.zeros_like(occ)
         sub[:, lo:hi, :] = occ[:, lo:hi, :]
         mirrored(base + ".R", "LowerLimb.R", base + ".L", "LowerLimb.L", sub,
-                 (origin[0], origin[1] + lo * BALL, origin[2]), ["foot_right"])
+                 origin, ["foot_right"])
 
 
 # ---------------------------------------------------------------------------
