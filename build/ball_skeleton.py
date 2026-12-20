@@ -1,13 +1,18 @@
-"""Gray's Skeleton, 0.5 mm balls, 1.70 m tall.
+"""Gray's skeleton, every bone filled with 0.5 mm balls, 1.70 m tall.
 
-Each bone is traced from its Gray's plate(s) onto a 0.5 mm grid:
-  * several plates (skull, thorax): visual hull, a cell is solid only where
-    every projection is solid;
-  * one plate (pelvis, limbs, spine): the silhouette is inflated in depth with
-    a distance transform, so the bone is a stack of parallel planes.
-Every occupied cell is a ball of 0.5 mm diameter (0.52 mm radius with a 0.02 mm
-weld). The balls of a bone are fused into one surface by marching cubes on the
-ball distance field. All bones go into one GLB under SK_GraysSkeleton.
+For each bone:
+  * the Gray's plate(s) are cleaned into a bone-only mask;
+  * the mask is traced onto a 0.5 mm lattice: two-view bones are the visual
+    hull of their plates, ribs are swept as measured 3-D arcs (the anterior
+    plate gives the arc in the frontal plane, the lateral plate its depth),
+    single-view bones are inflated with a distance transform and engraved with
+    the plate's own shading;
+  * every occupied lattice cell holds one ball of 0.5 mm (0.52 mm with the weld
+    overlap), so the bone is exactly the traced volume filled with balls;
+  * the balls of a bone are fused into one surface by marching cubes on the
+    ball distance field.
+All bones go into one GLB under SK_GraysSkeleton. A trace sheet per plate puts
+the plate, the cleaned mask and the built balls side by side.
 
 Needs numpy, scipy, Pillow, scikit-image, pyfqmr. System Python only.
 
@@ -20,9 +25,10 @@ import json
 import time
 import struct
 import argparse
+import traceback
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageDraw, ImageFont
 from scipy import ndimage
 from skimage import measure
 import pyfqmr
@@ -39,102 +45,143 @@ LANCZOS = getattr(Image, "Resampling", Image).LANCZOS
 BALL = 0.5                       # mm: ball diameter and lattice pitch
 R_MM = 0.25 + 0.01               # ball radius plus 0.02 mm weld overlap
 R_CELL = R_MM / BALL
-MIN_BALLS = 32                   # smaller detached pieces are dropped
+MIN_BALLS = 24                   # smaller detached pieces are dropped
 TRIS_BUDGET = 2_400_000          # triangles kept in the delivery mesh
 
 PARTS = []
+TRACED = {}                      # plate key -> cleaned plate
+VIEW_MASKS = {}                  # plate key -> (mask, axes)
 
 
 # ---------------------------------------------------------------------------
 # plate tracing
 # ---------------------------------------------------------------------------
 
-def _clean(key, holes):
-    """Bone-only silhouette of one plate. holes: none | all | lower2."""
+def plate(key, holes="none"):
+    """Bone-only silhouette of one plate: mask, lightness and the crop."""
+    if key in TRACED:
+        return TRACED[key]
     name, crop, keep_frac = CR.PLATES[key]
     img = Image.open(os.path.join(PLATES_DIR, name)).convert("RGB")
     W, H = img.size
     img = img.crop((int(crop[0] * W), int(crop[1] * H), int(crop[2] * W), int(crop[3] * H)))
-    if img.height > 1100:
-        s = 1100.0 / img.height
-        img = img.resize((max(1, int(img.width * s)), 1100), LANCZOS)
+    if img.height > 900:
+        s = 900.0 / img.height
+        img = img.resize((max(1, int(img.width * s)), 900), LANCZOS)
     arr = np.asarray(img).astype(np.int16)
     r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
     gray = r * 0.299 + g * 0.587 + b * 0.114
     sat = arr.max(axis=2) - arr.min(axis=2)
-    red = (r > 105) & ((r - g) > 32) & ((r - b) > 32)
+    red = (r > 105) & ((r - g) > 32) & ((r - b) > 32)       # editorial red ink
     ink = (((gray < 238) | (sat > 26)) & ~red).astype(np.uint8) * 255
     fg = np.asarray(Image.fromarray(ink).filter(ImageFilter.MaxFilter(3))
                     .filter(ImageFilter.MinFilter(3))) > 127
-    h, w = fg.shape
-    pad = np.zeros((h + 2, w + 2), dtype=bool)
-    pad[1:-1, 1:-1] = fg
-    lab, _ = ndimage.label(~pad)
-    border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
-    filled = ~np.isin(lab, border)[1:-1, 1:-1]
+    filled = ndimage.binary_fill_holes(fg)
     enclosed = filled & ~fg
 
     hole = np.zeros_like(enclosed)
     if holes != "none":
         hl, n = ndimage.label(enclosed)
-        min_hole = max(15, int(filled.size * 0.00002))
-        cands = []
-        for i in range(1, n + 1):
-            m = hl == i
-            sz = int(m.sum())
-            if sz < min_hole:
-                continue
-            ys, _ = np.nonzero(m)
-            if holes == "all" or ys.mean() > 0.45 * h:
-                cands.append((sz, i))
-        if holes == "lower2":
-            cands = sorted(cands, reverse=True)[:2]
-        for _, i in cands:
-            hole |= hl == i
+        if n:
+            sizes = ndimage.sum(enclosed, hl, range(1, n + 1))
+            if holes == "all":
+                min_hole = max(30, int(filled.size * 0.0006))
+                keep = [i + 1 for i, sz in enumerate(sizes) if sz >= min_hole]
+            else:                                           # "two": lower pockets
+                cands = []
+                for i, sz in enumerate(sizes, start=1):
+                    if sz < max(80, int(filled.size * 0.001)):
+                        continue
+                    ys, _ = np.nonzero(hl == i)
+                    if ys.mean() > 0.45 * fg.shape[0]:
+                        cands.append((float(sz), i))
+                cands.sort(reverse=True)
+                keep = [i for _, i in cands[:2]]
+            for i in keep:
+                hole |= hl == i
     sil = filled & ~hole
 
     def keep_big(mask, frac):
-        lab2, n2 = ndimage.label(mask)
-        if n2 == 0:
+        lab, n = ndimage.label(mask)
+        if n == 0:
             return mask
-        sizes = ndimage.sum(mask, lab2, range(1, n2 + 1))
+        sizes = ndimage.sum(mask, lab, range(1, n + 1))
         keep = [i + 1 for i, sz in enumerate(sizes) if sz >= max(40, frac * sizes.max())]
-        return np.isin(lab2, keep)
+        return np.isin(lab, keep)
 
-    sil = keep_big(sil, max(0.02, keep_frac * 0.5))
-    opened = Image.fromarray(sil.astype(np.uint8) * 255)
-    opened = opened.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
-    sil = keep_big(np.asarray(opened) > 127, max(0.05, keep_frac * 0.6))
+    sil = keep_big(sil, keep_frac)
+    sil = np.asarray(Image.fromarray(sil.astype(np.uint8) * 255)
+                     .filter(ImageFilter.MinFilter(5))
+                     .filter(ImageFilter.MaxFilter(5))) > 127
+    sil = keep_big(sil, max(0.05, keep_frac * 0.6))
     ys, xs = np.nonzero(sil)
     if len(xs) == 0:
-        raise RuntimeError("empty plate: " + key)
+        raise RuntimeError("empty plate mask: " + key)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    return sil[y0:y1, x0:x1], np.clip(gray[y0:y1, x0:x1] / 255.0, 0.0, 1.0)
+    out = {"sil": sil[y0:y1, x0:x1],
+           "gray": np.clip(gray[y0:y1, x0:x1] / 255.0, 0.0, 1.0),
+           "img": img.crop((int(x0), int(y0), int(x1), int(y1)))}
+    TRACED[key] = out
+    return out
 
 
-def grid(key, H, W=None, flip=False, holes="none"):
-    """Plate onto H rows of 0.5 mm cells. Returns (z, x) arrays, row 0 = bottom.
+def size_for(p, H):
+    """Column count for H rows, keeping the plate's aspect."""
+    return max(8, int(round(H * p["sil"].shape[1] / p["sil"].shape[0])))
 
-    flip=True reverses the columns, so column index increases toward the
-    subject's +X (anterior views) or +Y (lateral views with the face on the left).
-    """
-    sil, gray = _clean(key, holes)
-    if W is None:
-        W = max(8, int(round(H * sil.shape[1] / sil.shape[0])))
-    m = Image.fromarray(sil.astype(np.uint8) * 255).resize((W, H), LANCZOS)
-    m = np.asarray(m) >= 110
-    gg = Image.fromarray((gray * 255).astype(np.uint8)).resize((W, H), LANCZOS)
-    gg = np.asarray(gg).astype(np.float32) / 255.0
-    if flip:
+
+def fit_mask(p, H, W, flip_x=True):
+    """Plate mask as (z, x) cells: row 0 is the bottom, column 0 is -X (or -Y)."""
+    im = Image.fromarray(p["sil"].astype(np.uint8) * 255).resize((W, H), LANCZOS)
+    m = np.asarray(im) > 110
+    if flip_x:
         m = m[:, ::-1]
-        gg = gg[:, ::-1]
-    return m[::-1], gg[::-1]
+    return m[::-1]
 
 
-def inflate(m, depth_k=0.8, base=1, max_half=15.0):
+def fit_gray(p, H, W, flip_x=True):
+    """Plate lightness as (z, x), row 0 bottom, 0 = black ink."""
+    g = p["gray"][:, ::-1] if flip_x else p["gray"]
+    im = Image.fromarray((np.clip(g, 0.0, 1.0) * 255).astype(np.uint8)).resize((W, H), LANCZOS)
+    return (np.asarray(im).astype(np.float32) / 255.0)[::-1]
+
+
+def note_view(key, mask, axes):
+    VIEW_MASKS[key] = {"mask": mask, "axes": axes}
+
+
+# ---------------------------------------------------------------------------
+# occupancy helpers
+# ---------------------------------------------------------------------------
+
+def cells(mm):
+    return max(1, int(round(float(mm) / BALL)))
+
+
+def ctr(n, centre_mm):
+    """Ball-centre coordinate of index 0 so n cells are centred on centre_mm."""
+    return float(centre_mm) - (n - 1) * BALL / 2.0
+
+
+def zc(z0_mm):
+    """Ball-centre coordinate of index 0 so the bottom of the bone sits on z0."""
+    return float(z0_mm) + R_MM
+
+
+def keep_components(occ, min_balls=MIN_BALLS):
+    lab, n = ndimage.label(occ)
+    if n <= 1:
+        return occ
+    sizes = ndimage.sum(occ, lab, range(1, n + 1))
+    keep = [i + 1 for i, s in enumerate(sizes) if s >= min_balls]
+    return np.isin(lab, keep)
+
+
+def inflate(m, depth_k=0.8, base_mm=0.5, max_half_mm=14.0):
     """Inflate a (z, x) silhouette into balls (x, y, z) along the depth axis y."""
     dt = ndimage.distance_transform_edt(m)
-    mh = max(1, int(round(max_half / BALL)))
+    base = max(1, cells(base_mm))
+    mh = max(1, cells(max_half_mm))
     half = np.clip(np.round(depth_k * dt + base), base, mh).astype(np.int32)
     occ = np.zeros((m.shape[1], 2 * mh + 1, m.shape[0]), dtype=bool)
     zs, xs = np.nonzero(m)
@@ -142,6 +189,77 @@ def inflate(m, depth_k=0.8, base=1, max_half=15.0):
         h = half[z, x]
         occ[x, mh - h:mh + h + 1, z] = True
     return occ, mh
+
+
+def inflate_front(m, depth_k=0.8, base_mm=0.5, max_half_mm=14.0, front_y_mm=0.0):
+    """Inflate backwards from a flat front face at front_y_mm (sternum, scapula)."""
+    dt = ndimage.distance_transform_edt(m)
+    base = max(1, cells(base_mm))
+    mh = max(1, cells(max_half_mm))
+    depth = np.clip(np.round(depth_k * dt + base), base, mh).astype(np.int32)
+    occ = np.zeros((m.shape[1], mh + 1, m.shape[0]), dtype=bool)
+    zs, xs = np.nonzero(m)
+    for z, x in zip(zs, xs):
+        d = depth[z, x]
+        occ[x, mh - d:mh + 1, z] = True              # index mh = front face
+    return occ, front_y_mm - mh * BALL
+
+
+def carve_front(occ, gray_zx, max_carve_mm=18.0):
+    """Carve the +Y face from the plate engraving (dark = recessed)."""
+    d = ndimage.gaussian_filter(1.0 - gray_zx, sigma=1.1)
+    max_carve = cells(max_carve_mm)
+    nx, _, nz = occ.shape
+    for ix in range(nx):
+        for iz in range(nz):
+            col = np.where(occ[ix, :, iz])[0]
+            if len(col) == 0:
+                continue
+            frac = min(max((float(d[iz, ix]) - 0.32) / 0.36, 0.0), 1.0)
+            carve = int(round(frac * max_carve))
+            carve = min(carve, max(0, int(len(col) * 0.62)))
+            if carve > 0:
+                hi = col.max()
+                occ[ix, hi - carve + 1:hi + 1, iz] = False
+
+
+def carve_slots(occ, dark, gate, axis=1):
+    """Cut thin slots where the plate draws a dark separation line.
+
+    dark is (rows, cols) with row 0 the bottom of the part; gate selects which
+    rows may be cut. axis=1 cuts through the depth, axis=2 through the height.
+    Unused by the current builders; kept for plates with merged phalanges.
+    """
+    rows = np.nonzero(gate)[0]
+    if len(rows) == 0:
+        return
+    rr, cc = np.nonzero(dark[rows])
+    for r, c in zip(rows[rr], cc):
+        if axis == 1 and c < occ.shape[0] and r < occ.shape[2]:
+            occ[c, :, r] = False
+        elif axis == 2 and c < occ.shape[0] and r < occ.shape[1]:
+            occ[c, r, :] = False
+
+
+def stamp(points_mm, radii_mm, pad_mm=1.0):
+    """Balls along a 3-D curve: used for ribs and the clavicle."""
+    pts = np.asarray(points_mm, dtype=np.float64)
+    rad = np.broadcast_to(np.asarray(radii_mm, dtype=np.float64), (len(pts),)).copy()    lo = pts.min(axis=0) - rad.max() - pad_mm
+    hi = pts.max(axis=0) + rad.max() + pad_mm
+    shape = tuple((np.ceil((hi - lo) / BALL).astype(int) + 1).tolist())
+    occ = np.zeros(shape, dtype=bool)
+    for p, r in zip(pts, rad):
+        c = (p - lo) / BALL
+        rc = max(float(r) / BALL, 0.5)
+        ir = int(np.ceil(rc))
+        a = np.maximum(np.floor(c - ir).astype(int), 0)
+        b = np.minimum(np.ceil(c + ir).astype(int) + 1, np.asarray(shape))
+        xs = np.arange(a[0], b[0]) - c[0]
+        ys = np.arange(a[1], b[1]) - c[1]
+        zs = np.arange(a[2], b[2]) - c[2]
+        d = xs[:, None, None] ** 2 + ys[None, :, None] ** 2 + zs[None, None, :] ** 2
+        occ[a[0]:b[0], a[1]:b[1], a[2]:b[2]] |= d <= rc * rc
+    return occ, lo
 
 
 def split_mask(m):
@@ -166,56 +284,9 @@ def split_mask(m):
     return left, right
 
 
-def carve_front(occ, gray_zx, max_carve_mm=18.0):
-    """Carve the +Y (anterior) face of a visual hull from the plate engraving.
-
-    occ is (x, y, z); gray_zx is the plate lightness with z rows bottom-up
-    and x columns toward the subject's right. Dark engraving (orbits, nasal
-    aperture, teeth, suture lines) is cut into the front surface in ball
-    cells, the same way the 1 mm skull is carved.
-    """
-    d = ndimage.gaussian_filter(1.0 - gray_zx, sigma=1.1)
-    max_carve = cells(max_carve_mm)
-    nx, _, nz = occ.shape
-    for ix in range(nx):
-        for iz in range(nz):
-            col = np.where(occ[ix, :, iz])[0]
-            if len(col) == 0:
-                continue
-            frac = min(max((float(d[iz, ix]) - 0.32) / 0.36, 0.0), 1.0)
-            carve = int(round(frac * max_carve))
-            carve = min(carve, max(0, int(len(col) * 0.62)))
-            if carve > 0:
-                hi = col.max()
-                occ[ix, hi - carve + 1:hi + 1, iz] = False
-
-
 # ---------------------------------------------------------------------------
 # placement and meshing
 # ---------------------------------------------------------------------------
-
-def cells(mm):
-    return max(1, int(round(float(mm) / BALL)))
-
-
-def ctr(n, centre_mm):
-    """Ball-centre coordinate of index 0 so n cells are centred on centre_mm."""
-    return float(centre_mm) - (n - 1) * BALL / 2.0
-
-
-def zc(z0_mm):
-    """Ball-centre coordinate of index 0 so the bottom of the bone sits on z0."""
-    return float(z0_mm) + R_MM
-
-
-def keep_components(occ):
-    lab, n = ndimage.label(occ)
-    if n <= 1:
-        return occ
-    sizes = ndimage.sum(occ, lab, range(1, n + 1))
-    keep = [i + 1 for i, s in enumerate(sizes) if s >= MIN_BALLS]
-    return np.isin(lab, keep)
-
 
 def mesh_union(occ, origin):
     """Surface of the union of 0.5 mm balls. Returns metres and int faces."""
@@ -231,48 +302,64 @@ def mesh_union(occ, origin):
     return (v / 1000.0).astype(np.float32), f.astype(np.int32)
 
 
+def _bbox(occ):
+    """Tight bounding box of the occupied cells, as three (lo, hi) pairs."""
+    xs = np.flatnonzero(occ.any(axis=(1, 2)))
+    ys = np.flatnonzero(occ.any(axis=(0, 2)))
+    zs = np.flatnonzero(occ.any(axis=(0, 1)))
+    if len(xs) == 0 or len(ys) == 0 or len(zs) == 0:
+        return None
+    return ((int(xs[0]), int(xs[-1]) + 1), (int(ys[0]), int(ys[-1]) + 1),
+            (int(zs[0]), int(zs[-1]) + 1))
+
+
 def part(name, region, occ, origin, views=()):
-    occ = keep_components(occ)
-    idx = np.argwhere(occ)
-    if len(idx) < MIN_BALLS:
+    if occ.size == 0:
+        print("skip (empty)", name)
+        return
+    box = _bbox(occ)
+    if box is None:
+        print("skip (empty)", name)
+        return
+    (x0, x1), (y0, y1), (z0, z1) = box
+    sub = np.ascontiguousarray(occ[x0:x1, y0:y1, z0:z1])
+    del occ
+    org = np.asarray(origin, dtype=np.float64) + np.array([x0, y0, z0]) * BALL
+    sub = keep_components(sub)
+    balls = int(sub.sum())
+    if balls < MIN_BALLS:
         print("skip (too small)", name)
         return
-    lo, hi = idx.min(axis=0), idx.max(axis=0) + 1
-    sub = occ[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]]
-    org = np.asarray(origin, dtype=np.float64) + lo * BALL
+    box2 = _bbox(sub)
+    (a0, a1), (b0, b1), (c0, c1) = box2
+    sub = np.ascontiguousarray(sub[a0:a1, b0:b1, c0:c1])
+    org = org + np.array([a0, b0, c0]) * BALL
     verts, faces = mesh_union(sub, org)
-    PARTS.append({"name": name, "region": region, "balls": int(sub.sum()),
+    PARTS.append({"name": name, "region": region, "balls": balls,
                   "verts": verts, "faces": faces, "views": list(views)})
-    print("PART %-22s balls=%9d tris=%8d" % (name, int(sub.sum()), len(faces)))
+    print("PART %-20s balls=%9d tris=%8d  x %7.1f..%7.1f  y %7.1f..%7.1f  z %7.1f..%7.1f" % (
+        name, balls, len(faces),
+        org[0], org[0] + (sub.shape[0] - 1) * BALL,
+        org[1], org[1] + (sub.shape[1] - 1) * BALL,
+        org[2], org[2] + (sub.shape[2] - 1) * BALL))
 
 
 def mirrored(name_r, region_r, name_l, region_l, occ, origin, views=()):
+    """Build the right-side part, then its exact mirror on the left."""
     part(name_r, region_r, occ, origin, views)
     n = occ.shape[0]
     part(name_l, region_l, occ[::-1], (-origin[0] - (n - 1) * BALL, origin[1], origin[2]), views)
 
 
-def stamp(points_mm, radii_mm):
-    """Balls along a curve: used for the clavicle, which has no plate."""
-    pts = np.asarray(points_mm, dtype=np.float64)
-    rad = np.asarray(radii_mm, dtype=np.float64)
-    lo = pts.min(axis=0) - rad.max() - BALL
-    hi = pts.max(axis=0) + rad.max() + BALL
-    shape = np.ceil((hi - lo) / BALL).astype(int) + 1
-    occ = np.zeros(tuple(shape), dtype=bool)
-    for p, r in zip(pts, rad):
-        c = (p - lo) / BALL
-        rc = r / BALL
-        ir = int(np.ceil(rc))
-        ic = np.round(c).astype(int)
-        a = np.maximum(ic - ir, 0)
-        b = np.minimum(ic + ir + 1, shape)
-        xs = np.arange(a[0], b[0]) - c[0]
-        ys = np.arange(a[1], b[1]) - c[1]
-        zs = np.arange(a[2], b[2]) - c[2]
-        d = (xs[:, None, None] ** 2 + ys[None, :, None] ** 2 + zs[None, None, :] ** 2) <= rc * rc
-        occ[a[0]:b[0], a[1]:b[1], a[2]:b[2]] |= d
-    return occ, lo
+def band_slice(occ, origin, axis, lo_mm, hi_mm):
+    """Zero cells whose world coordinate on axis is outside [lo_mm, hi_mm)."""
+    o = origin[axis]
+    n = occ.shape[axis]
+    idx = o + np.arange(n) * BALL
+    keep = (idx >= lo_mm) & (idx < hi_mm)
+    shape = [1, 1, 1]
+    shape[axis] = n
+    return occ & keep.reshape(shape)
 
 
 # ---------------------------------------------------------------------------
@@ -283,185 +370,349 @@ def build_skull():
     print("== Skull ==")
     z0, z1 = 1486.0, 1700.0
     H = cells(z1 - z0)
-    fz, fgray = grid("skull_anterior", H, flip=True)
-    sz, _ = grid("skull_lateral", H, flip=True)
-    occ = fz.T[:, None, :] & sz.T[None, :, :]          # visual hull (x, y, z)
-    carve_front(occ, fgray)                              # orbits, nose, teeth
-    origin = (ctr(occ.shape[0], 0.0), ctr(occ.shape[1], 0.0), zc(z0))
+    fa = plate("skull_anterior")
+    la = plate("skull_lateral")
+    Wf, Wl = size_for(fa, H), size_for(la, H)
+    fx = fit_mask(fa, H, Wf, flip_x=True)          # (z, x)
+    ly = fit_mask(la, H, Wl, flip_x=True)          # (z, y)
+    occ = fx.T[:, None, :] & ly.T[None, :, :]      # visual hull (x, y, z)
+    carve_front(occ, fit_gray(fa, H, Wf, flip_x=True), max_carve_mm=18.0)
+    origin = (ctr(Wf, 0.0), ctr(Wl, 0.0), zc(z0))
+    note_view("skull_anterior", fx, (0, 2))
+    note_view("skull_lateral", ly, (1, 2))
     part("Skull", "Skull", occ, origin, ["skull_anterior", "skull_lateral"])
 
 
-def build_thorax():
-    print("== Thorax ==")
-    z0, z1 = 1082.0, 1332.0
-    H = cells(z1 - z0)
-    fz, _ = grid("thorax_anterior", H, flip=True, holes="all")
-    lz, _ = grid("thorax_lateral", H, holes="all")        # (z, y), column -> +Y
-    Wx, Wy = fz.shape[1], lz.shape[1]
-    occ = np.zeros((Wx, Wy, H), dtype=bool)
-    for iz in range(H):
-        xs = np.where(fz[iz])[0]
-        ys = np.where(lz[iz])[0]
-        if len(xs) == 0 or len(ys) == 0:
-            continue
-        occ[xs, int(ys.min()):int(ys.max()) + 1, iz] = True
-    origin = (ctr(Wx, 0.0), ctr(Wy, 5.0), zc(z0))
-    part("Thorax", "Thorax", occ, origin, ["thorax_anterior", "thorax_lateral"])
+def spine_half_mm(z_mm):
+    """Frontal half-width of a vertebra at height z, from the scale table."""
+    best = min(S.SPINE, key=lambda row: abs(row[1] * 1000.0 - z_mm))
+    return max(6.0, best[3] * 1000.0)
 
 
 def build_spine():
     print("== Spine ==")
     z0, z1 = 826.0, 1545.0
     H = cells(z1 - z0)
-    m, _ = grid("spine_lateral", H, flip=True)          # (z, y)
-    occ2, mh = inflate(m, depth_k=0.85, base=1, max_half=25.0)   # (y, depth, z)
-    occ = occ2.transpose(1, 0, 2)                       # (depth, y, z)
-    origin_x = ctr(occ.shape[0], 0.0)
-    origin_y = ctr(occ.shape[1], -30.0)
-    base_z = zc(z0)
+    p = plate("spine_lateral")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=True)             # (z, y)
+    mx = cells(34.0)
+    occ = np.zeros((2 * mx + 1, W, H), dtype=bool)
+    for z in range(H):
+        row = np.nonzero(m[z])[0]
+        if len(row) == 0:
+            continue
+        z_mm = z0 + (z + 0.5) * BALL
+        y_mid = 0.5 * (row.min() + row.max())      # body anterior, arch posterior
+        body = spine_half_mm(z_mm) / BALL
+        arch = 4.5 / BALL
+        for yi in row:
+            h = int(round(body if yi >= y_mid else arch))
+            occ[max(0, mx - h):mx + h + 1, int(yi), z] = True
+    origin = (ctr(2 * mx + 1, 0.0), ctr(W, -30.0), zc(z0))
+    note_view("spine_lateral", m, (1, 2))
     centres = [row[1] * 1000.0 for row in S.SPINE]
     top = z1
     bottom = (S.SPINE_BY_NAME["L5"][1] - S.SPINE_BY_NAME["L5"][5]) * 1000.0
     for i, row in enumerate(S.SPINE):
         up = (centres[i - 1] + centres[i]) / 2.0 if i > 0 else top
         lo_mm = (centres[i] + centres[i + 1]) / 2.0 if i < len(S.SPINE) - 1 else bottom
-        k0 = max(0, int(round((lo_mm - base_z) / BALL)))
-        k1 = min(H, int(round((up - base_z) / BALL)))
-        if k1 <= k0:
+        part(row[0], "VertebralColumn", band_slice(occ, origin, 2, lo_mm, up), origin,
+             ["spine_lateral"])
+
+
+def rib_from_cells(xs_idx, zs_idx, x0_mm, z0_mm, y_post, y_ant, side=1.0):
+    """One rib swept from the cells of its traced band on the anterior plate.
+
+    The band fixes the arc in the frontal plane (its centre line and its
+    thickness, which sets the ball radius); the lateral plate sets the depth
+    from y_post at the vertebra to y_ant at the sternum. The two arcs share the
+    rib's medial column and meet at its lateral angle, so the rib is a real
+    curved bar instead of a slab through the thorax.
+    """
+    if len(xs_idx) < 30:
+        return None
+    x_lo, x_hi = int(xs_idx.min()), int(xs_idx.max())
+    span = max(1, x_hi - x_lo)
+    y_mid = 0.5 * (y_post + y_ant) - 3.0
+    pts, rad = [], []
+    for x in range(x_lo, x_hi + 1):
+        sel = xs_idx == x
+        if not sel.any():
             continue
-        part(row[0], "VertebralColumn", occ[:, :, k0:k1],
-             (origin_x, origin_y, base_z + k0 * BALL), ["spine_lateral"])
+        zz = zs_idx[sel]
+        z_mm = z0_mm + (0.5 * (zz.min() + zz.max()) + 0.5) * BALL
+        thick = (zz.max() - zz.min() + 1) * BALL
+        r = min(max(0.5 * thick, 3.0), 6.5)
+        t = (x - x_lo) / float(span)
+        x_mm = side * (x0_mm + x * BALL)
+        pts.append((x_mm, y_post + (y_mid - y_post) * t, z_mm))
+        rad.append(r)
+        pts.append((x_mm, y_ant + (y_mid - y_ant) * t, z_mm))
+        rad.append(r)
+    return stamp(pts, rad)
+
+
+def build_thorax():
+    print("== Thorax ==")
+    z0, z1 = 1074.0, 1400.0
+    H = cells(z1 - z0)
+    pa = plate("thorax_anterior", holes="all")
+    pl = plate("thorax_lateral", holes="all")
+    Wx, Wy = size_for(pa, H), size_for(pl, H)
+    ax = fit_mask(pa, H, Wx, flip_x=True)          # (z, x), column 0 = -X
+    ly = fit_mask(pl, H, Wy, flip_x=False)         # (z, y), column 0 = -Y
+    note_view("thorax_anterior", ax, (0, 2))
+    note_view("thorax_lateral", ly, (1, 2))
+    x0_mm = ctr(Wx, 0.0)
+    z_base = zc(z0)
+
+    y0_side = -62.0
+    depth_lo = np.full(H, -40.0, dtype=np.float32)
+    depth_hi = np.full(H, 60.0, dtype=np.float32)
+    for z in range(H):
+        idx = np.nonzero(ly[z])[0]
+        if len(idx):
+            depth_lo[z] = y0_side + idx.min() * BALL
+            depth_hi[z] = y0_side + idx.max() * BALL
+
+    xs_mm = x0_mm + np.arange(Wx) * BALL
+    right_cols = np.nonzero(xs_mm > 22.0)[0]
+    central_cols = np.nonzero(np.abs(xs_mm) <= 22.0)[0]
+
+    # sternum: the plate's central column from the sternal notch to the xiphoid
+    smask = np.zeros_like(ax)
+    smask[:, central_cols] = ax[:, central_cols]
+    smask[:max(0, cells(1150.0 - z0))] = False
+    if smask.any():
+        z_mid = int(np.nonzero(smask)[0].mean())
+        occ, oy = inflate_front(smask, depth_k=0.45, base_mm=1.0, max_half_mm=12.0,
+                                front_y_mm=float(depth_hi[z_mid]))
+        part("Sternum", "Thorax", occ, (x0_mm, oy, z_base), ["thorax_anterior"])
+
+    # ribs: each anatomical rib snaps to the nearest peak of the plate's own
+    # row profile, so the band is the drawn rib and not a guessed level
+    prof = ndimage.uniform_filter1d(ax[:, right_cols].sum(axis=1).astype(np.float64), 7)
+    used = set()
+    for n, xmax, xcc, ycc, zcc, kind in S.RIBS:
+        r = int(round((zcc * 1000.0 - z0) / BALL))
+        lo, hi = max(1, r - cells(13.0)), min(H - 1, r + cells(13.0))
+        if hi <= lo:
+            continue
+        cand = lo + int(np.argmax(prof[lo:hi]))
+        while cand in used and cand < hi:
+            cand += 1
+        if cand in used:
+            continue
+        used.add(cand)
+        r0, r1 = max(0, cand - cells(3.0)), min(H, cand + cells(3.0) + 1)
+        band = ax[r0:r1]
+        zs_i, xs_i = np.nonzero(band)
+        keep = np.isin(xs_i, right_cols)
+        zs_i, xs_i = zs_i[keep], xs_i[keep]
+        y_post = float(depth_lo[cand]) + 4.0
+        y_ant = float(depth_hi[cand]) - 2.0
+        if y_ant - y_post < 26.0:
+            y_ant = y_post + 26.0
+        built = rib_from_cells(xs_i, zs_i, x0_mm, z_base + r0 * BALL, y_post, y_ant)
+        if built is None:
+            continue
+        occ, lo_xyz = built
+        nm = "Rib.%02d" % n
+        mirrored(nm + ".R", "Thorax", nm + ".L", "Thorax", occ, lo_xyz,
+                 ["thorax_anterior"])
 
 
 def build_pelvis():
     print("== Pelvis ==")
-    z0, z1 = 790.0, 980.0
+    z0, z1 = 792.0, 1042.0
     H = cells(z1 - z0)
-    m, gray = grid("pelvis", H, flip=True, holes="lower2")
-    occ, mh = inflate(m, depth_k=0.55, base=1, max_half=58.0)
-    carve_front(occ, gray, max_carve_mm=2.0)              # engraved surface lines
-    W = occ.shape[0]
-    for k in range(W // 2):                             # exact left/right symmetry
-        occ[k] = occ[W - 1 - k]
-    origin = (ctr(W, 0.0), ctr(occ.shape[1], -5.0), zc(z0))
-    xs = origin[0] + np.arange(W) * BALL
-    zs = origin[2] + np.arange(occ.shape[2]) * BALL
-    central = (np.abs(xs) <= 40.0)[:, None, None]
-    zz = zs[None, None, :]
-    sac_apex = S.SACRUM_APEX * 1000.0
-    sac_top = S.SACRUM_TOP * 1000.0
-    coc_tip = S.COCCYX_TIP * 1000.0
-    part("Sacrum", "Pelvis", occ & central & (zz >= sac_apex) & (zz <= sac_top), origin, ["pelvis"])
-    part("Coccyx", "Pelvis", occ & central & (zz >= coc_tip - 6.0) & (zz < sac_apex), origin, ["pelvis"])
-    part("OsCoxae.R", "Pelvis", occ & (xs > 40.0)[:, None, None], origin, ["pelvis"])
-    part("OsCoxae.L", "Pelvis", occ & (xs < -40.0)[:, None, None], origin, ["pelvis"])
+    pa = plate("pelvis", holes="two")
+    ph = plate("hip_bone", holes="all")
+    Wx, Wy = size_for(pa, H), size_for(ph, H)
+    ax = fit_mask(pa, H, Wx, flip_x=True)          # (z, x)
+    ly = fit_mask(ph, H, Wy, flip_x=False)         # (z, y), column 0 = -Y
+    note_view("pelvis", ax, (0, 2))
+    note_view("hip_bone", ly, (1, 2))
+
+    oy = -58.0
+    ox = ctr(Wx, 0.0)
+    oz = zc(z0)
+    xs_mm = ox + np.arange(Wx) * BALL
+    xc = int(np.argmax(xs_mm > 10.0))
+    hull = ax.T[xc:, None, :] & ly.T[None, :, :]   # two-view hull of the right hip bone
+    ox_r = ox + xc * BALL
+    nx = hull.shape[0]
+    part("OsCoxae.R", "Pelvis", hull, (ox_r, oy, oz), ["pelvis", "hip_bone"])
+    part("OsCoxae.L", "Pelvis", hull[::-1], (-ox_r - (nx - 1) * BALL, oy, oz),
+         ["pelvis", "hip_bone"])
+
+    cmask = np.zeros_like(ax)
+    sel = np.abs(xs_mm) <= 42.0
+    cmask[:, sel] = ax[:, sel]
+    for name, zlo, zhi, half in (("Sacrum", S.SACRUM_APEX * 1000.0 - 4.0,
+                                  S.SACRUM_TOP * 1000.0, 17.0),
+                                 ("Coccyx", S.COCCYX_TIP * 1000.0 - 3.0,
+                                  S.SACRUM_APEX * 1000.0 - 2.0, 6.0)):
+        occ, mh = inflate(cmask, depth_k=0.5, base_mm=1.0, max_half_mm=half)
+        oy2 = ctr(occ.shape[1], -8.0)
+        sub = band_slice(occ, (ox, oy2, oz), 2, zlo, zhi)
+        part(name, "Pelvis", sub, (ox, oy2, oz), ["pelvis"])
 
 
 def build_scapula():
     print("== Scapula ==")
-    z0, z1 = 1232.0, 1434.0
+    z0, z1 = 1130.0, 1434.0
     H = cells(z1 - z0)
-    m, _ = grid("scapula_left", H, flip=False)
-    occ, mh = inflate(m, depth_k=0.30, base=1, max_half=16.0)
-    origin = (ctr(occ.shape[0], -105.0), ctr(occ.shape[1], -107.0), zc(z0))
-    mirrored("Scapula.L", "UpperLimb.L", "Scapula.R", "UpperLimb.R", occ, origin, ["scapula_left"])
+    p = plate("scapula_left")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=False)
+    occ, oy = inflate_front(m, depth_k=0.40, base_mm=1.0, max_half_mm=9.0,
+                            front_y_mm=-74.0)
+    origin = (ctr(W, -106.0), oy, zc(z0))
+    note_view("scapula_left", m, (0, 2))
+    mirrored("Scapula.L", "UpperLimb.L", "Scapula.R", "UpperLimb.R", occ, origin,
+             ["scapula_left"])
 
 
 def build_clavicle():
     print("== Clavicles ==")
-    ctrl = np.array([(0.022, 0.078, 1.392), (0.046, 0.086, 1.398), (0.078, 0.070, 1.408),
-                     (0.108, 0.038, 1.420), (0.132, 0.010, 1.428), (0.150, -0.008, 1.428)]) * 1000.0
-    rad_ctrl = [8.5, 7.5, 6.5, 6.0, 6.8, 8.5]
-    seg = 120
-    pts, rad = [], []
-    for i in range(len(ctrl) - 1):
-        for k in range(seg):
-            t = k / seg
-            pts.append(ctrl[i] * (1 - t) + ctrl[i + 1] * t)
-            rad.append(rad_ctrl[i] * (1 - t) + rad_ctrl[i + 1] * t)
-    pts.append(ctrl[-1])
-    rad.append(rad_ctrl[-1])
+    a = np.array(S.CLAVICLE_MEDIAL) * 1000.0
+    b = np.array(S.CLAVICLE_LATERAL) * 1000.0
+    t = np.linspace(0.0, 1.0, 160)
+    pts = a[None, :] * (1 - t)[:, None] + b[None, :] * t[:, None]
+    bow = np.sin(np.pi * t)
+    pts[:, 1] += 13.0 * bow                        # convex forward
+    pts[:, 2] += 5.0 * bow - 1.5 * t
+    rad = 6.0 + 2.2 * np.cos(np.pi * t)
     occ, lo = stamp(pts, rad)
-    mirrored("Clavicle.R", "UpperLimb.R", "Clavicle.L", "UpperLimb.L", occ, lo, ["clavicle_curve"])
+    mirrored("Clavicle.R", "UpperLimb.R", "Clavicle.L", "UpperLimb.L", occ, lo,
+             ["clavicle_curve"])
 
 
 def build_humerus():
     print("== Humerus ==")
     z0, z1 = 1079.0, 1433.0
     H = cells(z1 - z0)
-    m, _ = grid("humerus_left", H, flip=True)
-    occ, mh = inflate(m, depth_k=0.80, base=1, max_half=14.0)
-    origin = (ctr(occ.shape[0], -185.0), ctr(occ.shape[1], 0.0), zc(z0))
-    mirrored("Humerus.L", "UpperLimb.L", "Humerus.R", "UpperLimb.R", occ, origin, ["humerus_left"])
+    p = plate("humerus_left")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=True)
+    occ, mh = inflate(m, depth_k=0.80, base_mm=1.0, max_half_mm=14.0)
+    origin = (ctr(W, -185.0), ctr(occ.shape[1], 0.0), zc(z0))
+    note_view("humerus_left", m, (0, 2))
+    mirrored("Humerus.L", "UpperLimb.L", "Humerus.R", "UpperLimb.R", occ, origin,
+             ["humerus_left"])
 
 
 def build_forearm():
     print("== Forearm ==")
     z0, z1 = 826.0, 1116.0
     H = cells(z1 - z0)
-    m, _ = grid("forearm_left", H, flip=True)
+    p = plate("forearm_left")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=True)
     a, b = split_mask(m)
+    note_view("forearm_left", m, (0, 2))
     for mask, name in ((a, "Ulna"), (b, "Radius")):
-        occ, mh = inflate(mask, depth_k=0.70, base=1, max_half=9.0)
-        origin = (ctr(occ.shape[0], -185.0), ctr(occ.shape[1], 0.0), zc(z0))
-        mirrored(name + ".L", "UpperLimb.L", name + ".R", "UpperLimb.R", occ, origin, ["forearm_left"])
+        occ, mh = inflate(mask, depth_k=0.70, base_mm=1.0, max_half_mm=9.0)
+        origin = (ctr(W, -185.0), ctr(occ.shape[1], 0.0), zc(z0))
+        mirrored(name + ".L", "UpperLimb.L", name + ".R", "UpperLimb.R", occ, origin,
+                 ["forearm_left"])
 
 
 def build_hand():
     print("== Hand ==")
     z0, z1 = 635.0, 838.0
     H = cells(z1 - z0)
-    m, _ = grid("hand_right", H, flip=True)
-    occ, mh = inflate(m, depth_k=0.55, base=1, max_half=12.0)
-    origin = (ctr(occ.shape[0], 203.0), ctr(occ.shape[1], 6.0), zc(z0))
-    for f0, f1, base in ((0.00, 0.52, "Phalanges"), (0.52, 0.78, "Metacarpals"), (0.78, 1.00, "Carpals")):
+    p = plate("hand_right")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=True)             # row 0 = finger tips
+    occ, mh = inflate(m, depth_k=0.55, base_mm=1.0, max_half_mm=10.0)
+    origin = (ctr(W, 203.0), ctr(occ.shape[1], 6.0), zc(z0))
+    note_view("hand_right", m, (0, 2))
+    for f0, f1, base in ((0.00, 0.52, "Phalanges"), (0.52, 0.78, "Metacarpals"),
+                         (0.78, 1.00, "Carpals")):
         lo, hi = int(round(f0 * H)), int(round(f1 * H))
-        sub = occ[:, :, lo:hi]
-        org = (origin[0], origin[1], origin[2] + lo * BALL)
-        mirrored(base + ".R", "UpperLimb.R", base + ".L", "UpperLimb.L", sub, org, ["hand_right"])
+        sub = np.zeros_like(occ)
+        sub[:, :, lo:hi] = occ[:, :, lo:hi]
+        mirrored(base + ".R", "UpperLimb.R", base + ".L", "UpperLimb.L", sub,
+                 (origin[0], origin[1], origin[2] + lo * BALL), ["hand_right"])
 
 
 def build_femur():
     print("== Femur ==")
     z0, z1 = 470.0, 953.0
     H = cells(z1 - z0)
-    m, _ = grid("femur_right", H, flip=True)
-    occ, mh = inflate(m, depth_k=0.80, base=1, max_half=16.0)
-    origin = (ctr(occ.shape[0], 99.0), ctr(occ.shape[1], -2.0), zc(z0))
-    mirrored("Femur.R", "LowerLimb.R", "Femur.L", "LowerLimb.L", occ, origin, ["femur_right"])
+    p = plate("femur_right")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=True)
+    occ, mh = inflate(m, depth_k=0.80, base_mm=1.0, max_half_mm=16.0)
+    origin = (ctr(W, 99.0), ctr(occ.shape[1], -2.0), zc(z0))
+    note_view("femur_right", m, (0, 2))
+    mirrored("Femur.R", "LowerLimb.R", "Femur.L", "LowerLimb.L", occ, origin,
+             ["femur_right"])
 
 
 def build_leg():
     print("== Leg ==")
     z0, z1 = 53.0, 464.0
     H = cells(z1 - z0)
-    m, _ = grid("leg_right", H, flip=True)
+    p = plate("leg_right")
+    W = size_for(p, H)
+    m = fit_mask(p, H, W, flip_x=True)
     a, b = split_mask(m)
+    note_view("leg_right", m, (0, 2))
     for mask, name in ((a, "Fibula"), (b, "Tibia")):
-        occ, mh = inflate(mask, depth_k=0.70, base=1, max_half=15.0)
-        origin = (ctr(occ.shape[0], 90.0), ctr(occ.shape[1], 0.0), zc(z0))
-        mirrored(name + ".R", "LowerLimb.R", name + ".L", "LowerLimb.L", occ, origin, ["leg_right"])
+        occ, mh = inflate(mask, depth_k=0.70, base_mm=1.0, max_half_mm=15.0)
+        origin = (ctr(W, 90.0), ctr(occ.shape[1], 0.0), zc(z0))
+        mirrored(name + ".R", "LowerLimb.R", name + ".L", "LowerLimb.L", occ, origin,
+                 ["leg_right"])
+
+
+FOOT_PROFILE = ((0.00, 46.0), (0.10, 43.0), (0.22, 34.0), (0.34, 56.0),
+                (0.46, 38.0), (0.62, 25.0), (0.80, 17.0), (1.00, 11.0))
+
+
+def foot_height_mm(t, x_mm, mid_x_mm):
+    """Height above the ground at toe fraction t and lateral position x.
+
+    A dorsal plate has no side view, so the profile follows the bones it draws:
+    a tall heel, the talus bump under the ankle, low metatarsals, thin toes.
+    """
+    h = float(np.interp(t, [p[0] for p in FOOT_PROFILE], [p[1] for p in FOOT_PROFILE]))
+    if t < 0.34:
+        h = max(h, 46.0 * (1.0 - t / 0.34) + 19.0)
+    medial = 1.0 - min(1.0, abs(x_mm - mid_x_mm) / 34.0)
+    if 0.22 <= t <= 0.56:
+        h = max(h, 42.0 + 16.0 * medial * np.sin(np.pi * (t - 0.22) / 0.34))
+    edge = min(1.0, abs(x_mm - mid_x_mm) / 42.0)
+    return max(6.0, h * (1.04 - 0.26 * edge * edge))
 
 
 def build_foot():
     print("== Foot ==")
-    ny = cells(276.0)
-    m, _ = grid("foot_right", ny, flip=True)           # bottom-first
-    mt = m[::-1]                                       # heel (row 0) to toe
-    W = mt.shape[1]
-    dt = ndimage.distance_transform_edt(mt)
-    max_h = cells(30.0)
-    hgt = np.clip(np.round(0.95 * dt + 2), 2, max_h).astype(np.int32)
-    occ = np.zeros((W, ny, 2 * max_h), dtype=bool)
-    rs, cs = np.nonzero(mt)
-    for iy, ix in zip(rs, cs):
-        occ[ix, iy, :2 * hgt[iy, ix]] = True
-    origin = (ctr(W, 92.0), -80.0, zc(0.0))
-    for f0, f1, base in ((0.00, 0.56, "Tarsals"), (0.56, 0.78, "Metatarsals"), (0.78, 1.00, "Phalanges")):
+    y0, y1 = -84.0, 192.0
+    ny = cells(y1 - y0)
+    p = plate("foot_right")
+    W = size_for(p, ny)
+    m = fit_mask(p, ny, W, flip_x=True)[::-1]      # row 0 = heel
+    nz = cells(66.0)
+    occ = np.zeros((W, ny, nz), dtype=bool)
+    mid_x = 92.0
+    rows, cols = np.nonzero(m)
+    for iy, ix in zip(rows, cols):
+        t = iy / float(ny - 1)
+        h = foot_height_mm(t, ctr(W, mid_x) + ix * BALL, mid_x)
+        occ[ix, iy, :max(1, cells(h))] = True
+    origin = (ctr(W, mid_x), y0, zc(0.0))
+    note_view("foot_right", m, (0, 1))
+    for f0, f1, base in ((0.00, 0.56, "Tarsals"), (0.56, 0.78, "Metatarsals"),
+                         (0.78, 1.00, "Phalanges")):
         lo, hi = int(round(f0 * ny)), int(round(f1 * ny))
-        sub = occ[:, lo:hi, :]
-        org = (origin[0], origin[1] + lo * BALL, origin[2])
-        mirrored(base + ".R", "LowerLimb.R", base + ".L", "LowerLimb.L", sub, org, ["foot_right"])
+        sub = np.zeros_like(occ)
+        sub[:, lo:hi, :] = occ[:, lo:hi, :]
+        mirrored(base + ".R", "LowerLimb.R", base + ".L", "LowerLimb.L", sub,
+                 (origin[0], origin[1] + lo * BALL, origin[2]), ["foot_right"])
 
 
 # ---------------------------------------------------------------------------
@@ -471,6 +722,7 @@ def build_foot():
 def simplify_all():
     total = sum(len(p["faces"]) for p in PARTS)
     ratio = min(1.0, TRIS_BUDGET / max(1, total))
+    print("simplify: %d triangles -> target %d (%.3f)" % (total, TRIS_BUDGET, ratio))
     if ratio >= 1.0:
         return
     for p in PARTS:
@@ -479,10 +731,12 @@ def simplify_all():
             continue
         s = pyfqmr.Simplify()
         s.setMesh(p["verts"].astype(np.float64), p["faces"].astype(np.int32))
-        s.simplify_mesh(target_count=target, aggressiveness=5, preserve_border=True, verbose=False)
+        s.simplify_mesh(target_count=target, aggressiveness=5, preserve_border=True,
+                        verbose=False)
         v, f, _ = s.getMesh()
         p["verts"] = np.asarray(v, dtype=np.float32)
         p["faces"] = np.asarray(f, dtype=np.uint32)
+    print("simplify: kept %d triangles" % sum(len(p["faces"]) for p in PARTS))
 
 
 def write_glb(path):
@@ -501,14 +755,17 @@ def write_glb(path):
         v = p["verts"]
         g = np.stack([v[:, 0], v[:, 2], -v[:, 1]], axis=1).astype(np.float32)   # Z-up to Y-up
         vb = view(g.tobytes(), 34962)
-        accs.append({"bufferView": vb, "componentType": 5126, "count": int(len(g)), "type": "VEC3",
-                     "min": g.min(axis=0).tolist(), "max": g.max(axis=0).tolist()})
+        accs.append({"bufferView": vb, "componentType": 5126, "count": int(len(g)),
+                     "type": "VEC3", "min": g.min(axis=0).tolist(),
+                     "max": g.max(axis=0).tolist()})
         pos = len(accs) - 1
         ib = view(p["faces"].astype(np.uint32).reshape(-1).tobytes(), 34963)
-        accs.append({"bufferView": ib, "componentType": 5125, "count": int(p["faces"].size), "type": "SCALAR"})
+        accs.append({"bufferView": ib, "componentType": 5125,
+                     "count": int(p["faces"].size), "type": "SCALAR"})
         idx = len(accs) - 1
         meshes.append({"name": p["name"],
-                       "primitives": [{"attributes": {"POSITION": pos}, "indices": idx, "material": 0}]})
+                       "primitives": [{"attributes": {"POSITION": pos}, "indices": idx,
+                                       "material": 0}]})
         nodes.append({"name": p["name"], "mesh": len(meshes) - 1,
                       "extras": {"region": p["region"], "balls": p["balls"]}})
         nodes[0]["children"].append(len(nodes) - 1)
@@ -536,45 +793,121 @@ def write_glb(path):
         f.write(js)
         f.write(struct.pack("<II", len(blob), 0x004E4942))
         f.write(bytes(blob))
-    print("GLB written:", path, "bytes", total)
+    print("GLB written: %s bytes %d (%.1f MB)" % (path, total, total / 1e6))
 
 
 def write_manifest(path, height_m):
-    rows = []
-    for p in PARTS:
-        rows.append({"name": p["name"], "region": p["region"], "balls": p["balls"],
-                     "triangles": int(len(p["faces"])), "views": p["views"]})
+    rows = [{"name": p["name"], "region": p["region"], "balls": p["balls"],
+             "triangles": int(len(p["faces"])), "views": p["views"]} for p in PARTS]
     with open(path, "w") as f:
-        json.dump({"ball_mm": BALL, "target_height_m": 1.70, "measured_height_m": round(height_m, 4),
+        json.dump({"ball_mm": BALL, "target_height_m": 1.70,
+                   "measured_height_m": round(height_m, 4),
                    "parts": rows, "total_balls": sum(p["balls"] for p in PARTS)}, f, indent=1)
 
 
-PREVIEW_PX_PER_M = 720.0
-BONE_RGB = np.array([178, 154, 116], dtype=np.uint8)
+PREVIEW_PX_PER_M = 900.0
+BONE_RGB = np.array([176, 152, 112], dtype=np.uint8)
 PAPER_RGB = np.array([246, 243, 236], dtype=np.uint8)
 
 
-def write_previews(out_dir):
-    """Front and side projections of every ball mesh vertex, as PNG images.
+def _project(canvas, verts, h_axis, centre, ppm, flip=1.0):
+    H, W = canvas.shape[:2]
+    u = np.round((flip * verts[:, h_axis] - centre) * ppm + W / 2.0).astype(np.int64)
+    r = np.round(H - 30 - verts[:, 2] * ppm).astype(np.int64)
+    ok = (u >= 0) & (u < W) & (r >= 0) & (r < H)
+    canvas[r[ok], u[ok]] = BONE_RGB
 
-    These are dot projections of the delivery mesh, not Blender renders.
-    """
+
+def write_previews(out_dir):
+    """Front, side and three-quarter projections of the delivery mesh."""
     os.makedirs(out_dir, exist_ok=True)
     allv = np.concatenate([p["verts"] for p in PARTS], axis=0)
     cx = 0.5 * float(allv[:, 0].min() + allv[:, 0].max())
     cy = 0.5 * float(allv[:, 1].min() + allv[:, 1].max())
-    W, H = 700, 1400
-    for name, h_axis, centre in (("front", 0, cx), ("side", 1, cy)):
+    W, H = 780, 1600
+    views = (("front", 0, cx, 1.0), ("side", 1, cy, 1.0), ("front_left", 0, cx, -1.0))
+    for name, h_axis, centre, flip in views:
         canvas = np.empty((H, W, 3), dtype=np.uint8)
         canvas[:] = PAPER_RGB
         for p in PARTS:
-            v = p["verts"]
-            u = np.round((v[:, h_axis] - centre) * PREVIEW_PX_PER_M + W / 2.0).astype(np.int64)
-            r = np.round(H - 40 - v[:, 2] * PREVIEW_PX_PER_M).astype(np.int64)
-            ok = (u >= 0) & (u < W) & (r >= 0) & (r < H)
-            canvas[r[ok], u[ok]] = BONE_RGB
+            _project(canvas, p["verts"], h_axis, centre, PREVIEW_PX_PER_M, flip)
         Image.fromarray(canvas).save(os.path.join(out_dir, name + ".png"))
         print("preview written:", name)
+
+
+def _font(size):
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def _panel_image(pts, height, dot=(235, 235, 235)):
+    """Rasterise 2-D points into an image of the given height, aspect kept."""
+    if len(pts) == 0:
+        im = Image.new("RGB", (120, height), (26, 28, 31))
+        ImageDraw.Draw(im).text((8, 8), "none", fill=(200, 90, 90), font=_font(18))
+        return im
+    x, y = pts[:, 0], pts[:, 1]
+    x0, x1 = float(x.min()), float(x.max())
+    y0, y1 = float(y.min()), float(y.max())
+    span = max(1e-6, y1 - y0)
+    W = int(min(1800, max(120, round((x1 - x0) / span * (height - 16)) + 16)))
+    s = (height - 16) / span
+    u = np.round((x - x0) * s + (W - (x1 - x0) * s) / 2.0).astype(np.int64)
+    r = np.round(height - 8 - (y - y0) * s).astype(np.int64)
+    ok = (u >= 0) & (u < W) & (r >= 0) & (r < height)
+    arr = np.zeros((height, W, 3), dtype=np.uint8)
+    arr[:] = (26, 28, 31)
+    arr[r[ok], u[ok]] = dot
+    return Image.fromarray(arr)
+
+
+def write_trace_sheets(out_dir):
+    """One sheet per plate: the plate, its cleaned mask and the balls built from it."""
+    os.makedirs(out_dir, exist_ok=True)
+    by_view = {}
+    for p in PARTS:
+        for v in p["views"]:
+            by_view.setdefault(v, []).append(p)
+    H = 760
+    for key in sorted(VIEW_MASKS):
+        if key not in TRACED or key not in by_view:
+            continue
+        info = VIEW_MASKS[key]
+        ref = TRACED[key]["img"].convert("RGB")
+        ref = ref.resize((max(1, int(ref.width * H / ref.height)), H), LANCZOS)
+        mask = info["mask"]
+        mimg = Image.fromarray(mask.astype(np.uint8) * 255).convert("RGB")
+        mimg = mimg.resize((max(1, int(mimg.width * H / mimg.height)), H), LANCZOS)
+        ax = info["axes"]
+        chunks = []
+        for p in by_view[key]:
+            v = p["verts"]
+            chunks.append(np.stack([v[:, ax[0]] * 1000.0, v[:, ax[1]] * 1000.0], axis=1))
+        pimg = _panel_image(np.concatenate(chunks, axis=0), H)
+        gap, top = 14, 36
+        W = ref.width + mimg.width + pimg.width + gap * 4
+        sheet = Image.new("RGB", (W, H + top + gap), (30, 32, 36))
+        d = ImageDraw.Draw(sheet)
+        d.text((gap, 10), "plate  |  cleaned trace  |  balls built  (%s)" % key,
+               fill=(238, 238, 238), font=_font(20))
+        x = gap
+        for im, label, col in ((ref, "PLATE", (150, 200, 230)),
+                               (mimg, "TRACE", (150, 200, 230)),
+                               (pimg, "BALLS", (150, 200, 230))):
+            sheet.paste(im, (x, top))
+            d.text((x + 6, top + 6), label, fill=col, font=_font(18))
+            x += im.width + gap
+        sheet.save(os.path.join(out_dir, "trace_" + key + ".png"))
+        print("trace sheet:", key)
+
+
+BUILDERS = [
+    build_skull, build_thorax, build_spine, build_pelvis, build_scapula,
+    build_clavicle, build_humerus, build_forearm, build_hand, build_femur,
+    build_leg, build_foot,
+]
 
 
 def main():
@@ -582,31 +915,32 @@ def main():
     ap.add_argument("--out", default="out/ball")
     ap.add_argument("--glb", default="out/GraysSkeleton_0p5mm.glb")
     ap.add_argument("--previews", default="out/previews")
+    ap.add_argument("--trace", default="out/trace")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     t0 = time.time()
-    build_skull()
-    build_thorax()
-    build_spine()
-    build_pelvis()
-    build_scapula()
-    build_clavicle()
-    build_humerus()
-    build_forearm()
-    build_hand()
-    build_femur()
-    build_leg()
-    build_foot()
-    simplify_all()
+    failed = []
+    for fn in BUILDERS:
+        try:
+            fn()
+        except Exception:
+            failed.append(fn.__name__)
+            print("FAIL %s" % fn.__name__)
+            traceback.print_exc()
+    if not PARTS:
+        raise SystemExit("no parts built")
     allv = np.concatenate([p["verts"] for p in PARTS], axis=0)
     height = float(allv[:, 2].max() - allv[:, 2].min())
     print("height %.4f m, width %.4f m, depth %.4f m" % (
-        height, float(allv[:, 0].max() - allv[:, 0].min()), float(allv[:, 1].max() - allv[:, 1].min())))
+        height, float(allv[:, 0].max() - allv[:, 0].min()),
+        float(allv[:, 1].max() - allv[:, 1].min())))
+    simplify_all()
     write_glb(args.glb)
     write_previews(args.previews)
+    write_trace_sheets(args.trace)
     write_manifest(os.path.join(args.out, "manifest.json"), height)
-    print("BALL BUILD: %d parts, %d balls, %.1fs" % (
-        len(PARTS), sum(p["balls"] for p in PARTS), time.time() - t0))
+    print("BALL BUILD: %d parts, %d balls, %.1fs, failed %s" % (
+        len(PARTS), sum(p["balls"] for p in PARTS), time.time() - t0, failed or "none"))
 
 
 if __name__ == "__main__":

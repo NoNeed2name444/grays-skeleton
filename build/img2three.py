@@ -9,8 +9,7 @@ models from orthographic silhouettes. This script feeds it two things:
    img2threejs's image-axis convention (top: columns +x, rows +z; side: columns +z,
    rows -y with +y at the top) at the repository's maximum resolution (32 voxels
    per axis).
-2. Comparison crops of the 0.1 mm build's front and side previews (or the 0.5 mm
-   previews when the 0.1 mm ones are not committed yet) for
+2. Comparison crops of the 0.5 mm build's front and side previews for
    forge/stage4_review/make_comparison_sheet.py.
 
 Needs numpy + Pillow (for the silhouette masks). The img2threejs scripts
@@ -18,7 +17,7 @@ themselves are pure Python standard library and are cloned in the workflow.
 
 Run:
   python3 build/img2three.py --out docs/img2threejs \
-      --previews docs/ball/previews_0p1mm
+      --previews docs/ball/previews
 """
 import os
 import sys
@@ -145,8 +144,13 @@ def write_crops(previews_dir, crop_dir):
             continue
         im = Image.open(src).convert("RGB")
         if im.size != (700, 1400):
-            im = im.resize((700, 1400), Image.LANCZOS)
-        im.crop(box).save(os.path.join(crop_dir, name + ".png"))
+            # the crop boxes below are fractions of the preview layout
+            fx = [box[0] / 700.0, box[1] / 1400.0, box[2] / 700.0, box[3] / 1400.0]
+            im = im.crop((int(fx[0] * im.width), int(fx[1] * im.height),
+                          int(fx[2] * im.width), int(fx[3] * im.height)))
+        else:
+            im = im.crop(box)
+        im.save(os.path.join(crop_dir, name + ".png"))
         wrote += 1
     print("comparison crops written:", wrote, "from", previews_dir)
 
@@ -154,7 +158,7 @@ def write_crops(previews_dir, crop_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="docs/img2threejs")
-    ap.add_argument("--previews", default="docs/ball/previews_0p1mm")
+    ap.add_argument("--previews", default="docs/ball/previews")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     for name, fn in (("skull", skull_descriptor), ("thorax", thorax_descriptor)):

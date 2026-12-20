@@ -57,8 +57,8 @@ var PRESETS = {
   threequarter: { label: "3/4",        c: [-0.62, 0.12, -0.9], up: [0, 1, 0], scale: 860, W: 860, H: 1720, center: "auto" },
   skull_front:  { label: "Skull",      c: [0, 0, -1], up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull@Skull"] },
   skull_side:   { label: "Skull side", c: [1, 0, 0],  up: [0, 1, 0], scale: 2400, W: 860, H: 860, center: [0, 1.60, 0.00], parts: ["Skull@Skull"] },
-  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax@Thorax"] },
-  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["Thorax@Thorax"] },
+  thorax_front: { label: "Thorax",     c: [0, 0, -1], up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["@Thorax"] },
+  thorax_side:  { label: "Thorax side",c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 860, center: [0, 1.21, 0.00], parts: ["@Thorax"] },
   pelvis_front: { label: "Pelvis",     c: [0, 0, -1], up: [0, 1, 0], scale: 1600, W: 860, H: 860, center: [0, 0.885, 0.005],
                   parts: ["Sacrum@Pelvis", "Coccyx@Pelvis", "OsCoxae.R@Pelvis", "OsCoxae.L@Pelvis"] },
   spine_side:   { label: "Spine",      c: [1, 0, 0],  up: [0, 1, 0], scale: 1500, W: 860, H: 1720, center: [0, 1.19, 0.01], parts: SPINE_PARTS },
@@ -143,6 +143,7 @@ function parseGLB(buf) {
       }
     }
     ranges.push({ key: (node.name || ("mesh" + ni)) + "@" + ((node.extras && node.extras.region) || ""),
+                  region: (node.extras && node.extras.region) || "",
                   start: rstart, end: k });
   }
   TRIS = { cx: cx, cy: cy, cz: cz, nx: nx, ny: ny, nz: nz, count: k, ranges: ranges };
@@ -167,14 +168,20 @@ function renderView(name) {
   var VB = new Uint8Array(n);
   var nv = 0, dmin = Infinity, dmax = -Infinity;
   var ccx = center[0], ccy = center[1], ccz = center[2];
-  var allowed = null;
+  var allowed = null, allowedRegion = null;
   if (P.parts) {
     allowed = {};
-    for (var pa2 = 0; pa2 < P.parts.length; pa2++) allowed[P.parts[pa2]] = true;
+    allowedRegion = {};
+    for (var pa2 = 0; pa2 < P.parts.length; pa2++) {
+      var want = P.parts[pa2];
+      if (want.charAt(0) === "@") allowedRegion[want.slice(1)] = true;
+      else allowed[want] = true;
+    }
   }
   var ranges = T.ranges;
   for (var ri = 0; ri < ranges.length; ri++) {
-    if (allowed && !allowed[ranges[ri].key]) continue;
+    if (P.parts && !allowed[ranges[ri].key] &&
+        !(allowedRegion && allowedRegion[ranges[ri].region])) continue;
     for (var i = ranges[ri].start; i < ranges[ri].end; i++) {
       var qx = T.cx[i] - ccx, qy = T.cy[i] - ccy, qz = T.cz[i] - ccz;
       var uu = (qx * right[0] + qy * right[1] + qz * right[2]) * scale + Wp / 2;
@@ -255,11 +262,11 @@ async function boot() {
     if (m) base = "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/docs/ball/";
     var params = new URLSearchParams(location.search);
     if (params.get("base")) base = params.get("base");
-    var res = await fetch(base + "GraysSkeleton_0p1mm.glb");
-    var manifestName = "manifest_0p1mm.json";
+    var res = await fetch(base + "GraysSkeleton_0p5mm.glb");
+    var manifestName = "manifest.json";
     if (!res.ok) {
-      res = await fetch(base + "GraysSkeleton_0p5mm.glb");
-      manifestName = "manifest.json";
+      res = await fetch(base + "GraysSkeleton_0p1mm.glb");
+      manifestName = "manifest_0p1mm.json";
     }
     if (!res.ok) throw new Error("GLB HTTP " + res.status);
     var buf = await res.arrayBuffer();

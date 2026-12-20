@@ -37,6 +37,7 @@ PLATES = {
     "thorax_posterior": ("Gray113_thorax_posterior.png", (0.025, 0.020, 0.975, 0.992), 0.06),
     "thorax_lateral": ("Gray114_thorax_lateral.png", (0.060, 0.035, 0.930, 0.985), 0.06),
     "pelvis": ("Gray241_pelvis.png", (0.008, 0.008, 0.992, 0.992), 0.10),
+    "hip_bone": ("Gray235_hip_bone.png", (0.060, 0.020, 0.845, 0.990), 0.30),
     "spine_lateral": ("Gray111_vertebral_column_lateral.png", (0.14, 0.006, 0.995, 0.996), 0.10),
     "hand_right": ("Gray220_hand_volar.png", (0.050, 0.030, 0.870, 0.995), 0.20),
     "foot_right": ("Gray268_foot_dorsal.png", (0.055, 0.020, 0.930, 0.990), 0.20),

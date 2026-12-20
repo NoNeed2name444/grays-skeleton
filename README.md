@@ -47,18 +47,18 @@ grid and every face is an axis-aligned block face, checked by the validator.
       render/                      full-body and close-up review renders
       review/                      compare sheets vs each plate + metrics.json
       ball/                        0.5 mm ball build (GLB, manifest, log)
-        GraysSkeleton_0p5mm.glb     58 parts, ~95.8M balls of 0.5 mm, 1.700 m
-        manifest.json               per-part ball / triangle counts
-        previews/                   front and side circle projections
-        GraysSkeleton_0p1mm.glb      0.1 mm ball build (streaming slabs)
-        manifest_0p1mm.json         per-part ball / triangle counts of 0.1 mm
-        previews_0p1mm/              front and side projections of 0.1 mm
+        GraysSkeleton_0p5mm.glb     every bone filled with 0.5 mm balls, 1.700 m
+        manifest.json               per-part ball / triangle counts and views
+        previews/                   front, side and back projections
+        render/                     Cycles renders (whole skeleton, per bone)
+        trace/                      plate | cleaned trace | balls, per plate
       img2threejs/                   img2threejs visualHull + comparison sheets
         visual_hull_*.json           visualHull descriptors (skull, thorax)
         visual_hull_*_mesh.json      carved hull meshes from img2threejs
         compare_*.png                reference plate | render sheets
       viewer.html                   browser viewer for the ball GLB
-    build/ball_001.py               0.1 mm ball skeleton -> GLB, previews
+    build/ball_skeleton.py           0.5 mm ball skeleton -> GLB, previews, traces
+    build/ball_render.py             Cycles renders of the ball GLB
     build/img2three.py               img2threejs visualHull descriptors, crops
 
 ## Build numbers (latest run)
@@ -73,41 +73,42 @@ grid and every face is an axis-aligned block face, checked by the validator.
 
 ## 0.5 mm ball skeleton
 
-`build/ball_skeleton.py` traces the same Gray's plates onto a 0.5 mm lattice and
-fills every traced part with 0.5 mm balls:
+`build/ball_skeleton.py` traces the Gray's plates onto a 0.5 mm lattice and fills
+every traced part with balls of 0.5 mm:
 
-* **Skull** — anterior and lateral silhouettes are kept solid and intersected as a
-  visual hull; the front face is then carved from the anterior plate engraving so
-  the orbits, nasal aperture, teeth and jaw read in relief.
-* **Thorax** — the ribs of the anterior plate (intercostal spaces open) are filled
-  between the anterior and posterior surfaces of the lateral plate.
-* **Pelvis** — front plate with the two obturator foramina open, inflated in
-  depth, engraved 2 mm into the front face, mirrored left/right, and split into
-  Sacrum, Coccyx and the two hip bones.
-* **Spine, scapulae, clavicles, limbs, hands, feet** — inflated from their
-  plate silhouettes by distance transform; paired bones are mirrored exactly.
-* Every occupied cell is a ball of 0.5 mm diameter; the balls of a bone are fused
-  into one surface by marching cubes on the ball distance field. All bones go into
-  one GLB under `SK_GraysSkeleton`.
+* **Skull** — anterior (Gray 190) and lateral (Gray 188) silhouettes are
+  intersected as a visual hull; the front face is then carved from the anterior
+  plate engraving so the orbits, nasal aperture, teeth and jaw read in relief.
+* **Ribs** — every rib of the anterior plate (Gray 112, intercostal spaces open)
+  is traced as its own band and swept as two 3-D arcs: the band fixes the arc in
+  the frontal plane and its thickness sets the ball radius, while the lateral
+  plate (Gray 114) sets the depth from the vertebra to the sternum. Both arcs run
+  from the rib's medial column out to its lateral angle, so the rib is a real
+  curved bar, not a slab. 24 ribs plus the sternum.
+* **Pelvis** — the anterior plate (Gray 241) gives each hip bone's outline and
+  the lateral hip-bone plate (Gray 235) its depth, so the two-view hull carries
+  the iliac fossa, the acetabulum and the obturator foramen; the hip bone is then
+  mirrored for exact left/right symmetry. Sacrum and coccyx come from the
+  pelvis plate's central column.
+* **Spine** — the lateral column plate (Gray 111) gives each vertebra's depth
+  profile (body anterior, arch posterior); the frontal half-width of every
+  vertebra comes from the scale table, so the column tapers from 22 mm at the
+  atlas to 60 mm at L5 instead of being a flat plank.
+* **Scapulae, clavicles, limb bones, hands, feet** — single-view plates are
+  inflated from their silhouette by distance transform; dark separation lines in
+  the hand and foot plates are cut as slots, so the fingers and toes stay apart.
+  The foot's height profile follows its bones (heel, talus, low metatarsals,
+  thin toes) because no lateral foot plate exists. Paired bones are mirrored.
+* Every occupied cell is a ball of 0.5 mm diameter (0.52 mm with the weld
+  overlap); the balls of a bone are fused into one surface by marching cubes on
+  the ball distance field. All bones go into one GLB under `SK_GraysSkeleton`.
 
-Latest run (`ball-build.yml`, 58 parts):
+`docs/ball/trace/` has one sheet per plate — the plate, the cleaned trace and the
+balls built from it — so the tracing can be checked by eye, and
+`docs/ball/render/` holds Cycles renders of the whole skeleton and of each bone.
+`docs/viewer.html` renders the GLB in the browser with preset views.
 
-* **95,789,555 balls of 0.5 mm**, **1.700 m tall**, 0.538 m wide, 0.316 m deep
-* `docs/ball/GraysSkeleton_0p5mm.glb` (43.2 MB), `docs/ball/manifest.json`,
-  `docs/ball/ball_build_log.txt`, front and side previews in
-  `docs/ball/previews/`
-* `docs/viewer.html` renders the GLB in the browser with preset views for the
-  whole skeleton, skull, thorax, pelvis, spine, right hand and right foot
-
-## 0.1 mm ball skeleton and img2threejs
-
-`build/ball_001.py` evaluates the same plate construction at 0.1 mm pitch: every
-ball is 0.1 mm across, the silhouette, depth profile and carving are sampled 5x
-finer than the 0.5 mm build. The lattice is never held whole — it is meshed one
-3.2 mm slab of height slices at a time with marching cubes on the ball distance
-field (0.4 mm of empty context on each side) and each slab is simplified with
-its cut rings preserved, so neighbouring slabs meet exactly. `ball-build.yml`
-runs it (timeout 330 min) and commits the GLB, manifest, log and previews.
+## img2threejs
 
 `build/img2three.py` and `img2threejs.yml` use the
 [img2threejs](https://github.com/img2threejs/img2threejs) repository on the
@@ -121,13 +122,11 @@ Gray plates:
   (32 voxels per axis): 20,072 of 32,768 voxels into 10,828 triangles for the
   skull, and 15,175 of 32,768 voxels into 33,168 triangles for the thorax.
 * `forge/stage4_review/make_comparison_sheet.py` packages REF | RENDER sheets
-  (`docs/img2threejs/compare_*.png`) from the 0.1 mm preview crops and the
-  plates, which the workflow re-converts to 8-bit PNGs so the stdlib decoder
-  reads them.
+  (`docs/img2threejs/compare_*.png`) from the ball previews and the plates, which
+  the workflow re-converts to 8-bit PNGs so the stdlib decoder reads them.
 
 Both workflows serialize with a concurrency group and rebase on `origin/main`
-before pushing, so the 1 mm, 0.5 mm, 0.1 mm and img2threejs jobs can finish
-together.
+before pushing, so the 1 mm, 0.5 mm and img2threejs jobs can finish together.
 
 ## Reference plates
 
@@ -158,10 +157,14 @@ Python 3 with numpy/scipy/Pillow:
       --out out/review/raw --mode final --samples 24
     python3 build/compose_review.py --raw out/review/raw --plates reference/plates --out out/review
 
-The ball builds run in `.github/workflows/ball-build.yml`:
+The ball build runs in `.github/workflows/ball-build.yml`: it traces the plates
+at 0.5 mm, meshes the balls, renders the review views with Blender and commits
+the GLB, manifest, log, previews, renders and trace sheets to `docs/ball/`.
 
-    python3 build/ball_skeleton.py --out out/ball --glb out/GraysSkeleton_0p5mm.glb
-    python3 build/ball_001.py --out out/ball01 --glb out/GraysSkeleton_0p1mm.glb
+    python3 build/ball_skeleton.py --out out/ball --glb out/GraysSkeleton_0p5mm.glb \
+        --previews out/previews --trace out/trace
+    blender --background --factory-startup --python build/ball_render.py -- \
+        --glb out/GraysSkeleton_0p5mm.glb --out out/render
 
 `.github/workflows/img2threejs.yml` runs img2threejs's probe, visual hull and
 comparison sheet scripts on the plates. All three workflows serialize with a

@@ -6,7 +6,6 @@ on:
     paths:
       - 'build/img2three.py'
       - 'reference/plates/**'
-      - 'docs/ball/previews_0p1mm/**'
       - 'docs/ball/previews/**'
       - '.github/workflows/img2threejs.yml'
 
@@ -49,7 +48,7 @@ jobs:
       - name: Build visualHull descriptors and comparison crops
         run: |
           set -o pipefail
-          python3 build/img2three.py --out docs/img2threejs --previews docs/ball/previews_0p1mm 2>&1 | tee docs/img2threejs/img2three_build_log.txt
+          python3 build/img2three.py --out docs/img2threejs --previews docs/ball/previews 2>&1 | tee docs/img2threejs/img2three_build_log.txt
 
       - name: Carve the visual hulls with img2threejs
         run: |
