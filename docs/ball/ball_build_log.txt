@@ -111,4 +111,4 @@ trace sheet: skull_anterior
 trace sheet: skull_lateral
 trace sheet: spine_lateral
 trace sheet: thorax_anterior
-BALL BUILD: 80 parts, 93830452 balls, 69.2s, failed none
+BALL BUILD: 80 parts, 93830452 balls, 44.5s, failed none
