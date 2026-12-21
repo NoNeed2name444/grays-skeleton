@@ -2,11 +2,12 @@
 
 Imports the ball GLB as built by build/ball_skeleton.py and renders the same
 orthographic review views as the voxel pipeline, plus a 1:1 macro of the balls.
-Renders land as RGBA in --raw and are composited onto warm paper in --out.
+Renders land as RGBA in --raw; the workflow composites them onto warm paper with
+system Python, because Blender's bundled Python has no Pillow.
 
 Run:
   blender --background --factory-startup --python build/ball_render.py -- \
-      --glb out/GraysSkeleton_0p5mm.glb --out out/render
+      --glb out/GraysSkeleton_0p5mm.glb --raw out/render/raw
 """
 import os
 import sys
@@ -17,10 +18,8 @@ import argparse
 import bpy
 from mathutils import Vector, Matrix
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
-import compose_review as CR
+PAPER = (246, 243, 236)     # matches build/compose_review.py; kept local because
+                           # Blender's bundled Python has no Pillow
 
 MODEL_H = 1.70          # metres, the ball model is built at full size
 
@@ -293,16 +292,9 @@ def main():
         print(line)
     with open(os.path.join(raw_dir, "render_log.txt"), "w") as f:
         f.write("\n".join(log) + "\n")
-
-    # composite onto warm paper so the pages match the rest of the review set
-    from PIL import Image
-    for fn in sorted(os.listdir(raw_dir)):
-        if not fn.endswith(".png"):
-            continue
-        img = Image.open(os.path.join(raw_dir, fn)).convert("RGBA")
-        bg = Image.new("RGBA", img.size, (*CR.PAPER, 255))
-        Image.alpha_composite(bg, img).convert("RGB").save(os.path.join(out_dir, fn))
     print("renders done:", len(log))
+    print("raw renders are RGBA in %s; composite them onto paper outside Blender "
+          "(its bundled Python has no Pillow)" % raw_dir)
 
 
 if __name__ == "__main__":

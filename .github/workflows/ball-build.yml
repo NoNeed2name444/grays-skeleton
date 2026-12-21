@@ -69,7 +69,26 @@ jobs:
           set -o pipefail
           /opt/blender/blender --background --factory-startup \
             --python build/ball_render.py -- --glb out/GraysSkeleton_0p5mm.glb \
-            --out out/render --samples 24 2>&1 | tail -50
+            --raw out/render/raw 2>&1 | tail -50
+
+      - name: Composite the renders onto paper
+        run: |
+          python3 - <<'PY'
+          import os
+          from PIL import Image
+          PAPER = (246, 243, 236)
+          raw, out = 'out/render/raw', 'out/render'
+          os.makedirs(out, exist_ok=True)
+          n = 0
+          for fn in sorted(os.listdir(raw)):
+              if not fn.endswith('.png'):
+                  continue
+              img = Image.open(os.path.join(raw, fn)).convert('RGBA')
+              bg = Image.new('RGBA', img.size, (*PAPER, 255))
+              Image.alpha_composite(bg, img).convert('RGB').save(os.path.join(out, fn))
+              n += 1
+          print('composited', n, 'renders onto paper')
+          PY
 
       - name: Commit model, renders and trace sheets to docs/ball
         if: always()
