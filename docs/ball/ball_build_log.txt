@@ -3,28 +3,28 @@ PART Skull                balls= 30763946 tris= 1965988  x   -67.8..   67.8  y  
 == Thorax ==
 PART Sternum              balls=   455128 tris=  220712  x   -22.0..   22.0  y    72.0..   83.0  z  1150.3.. 1399.8
 rib bands: 11 at [1382.3, 1357.8, 1344.3, 1321.8, 1290.8, 1260.3, 1227.8, 1195.3, 1167.8, 1148.8, 1103.8]
-PART Rib.01.R             balls=    97056 tris=   56896  x    16.5..   77.5  y   -20.5..   37.5  z  1370.8.. 1391.8
-PART Rib.01.L             balls=    97056 tris=   56896  x   -77.5..  -16.5  y   -20.5..   37.5  z  1370.8.. 1391.8
-PART Rib.02.R             balls=   173472 tris=   90884  x    16.0..   93.5  y   -23.5..  102.5  z  1349.0.. 1367.0
-PART Rib.02.L             balls=   173472 tris=   90884  x   -93.5..  -16.0  y   -23.5..  102.5  z  1349.0.. 1367.0
-PART Rib.03.R             balls=   178816 tris=  100132  x    17.0..  103.0  y   -42.5..  106.5  z  1332.5.. 1353.5
-PART Rib.03.L             balls=   178816 tris=  100132  x  -103.0..  -17.0  y   -42.5..  106.5  z  1332.5.. 1353.5
-PART Rib.04.R             balls=   197446 tris=  105768  x    17.0..  104.5  y   -43.5..  114.5  z  1315.0.. 1333.5
-PART Rib.04.L             balls=   197446 tris=  105768  x  -104.5..  -17.0  y   -43.5..  114.5  z  1315.0.. 1333.5
-PART Rib.05.R             balls=   235069 tris=  119576  x    16.0..  111.0  y   -56.0..  125.0  z  1282.0.. 1300.0
-PART Rib.05.L             balls=   235069 tris=  119576  x  -111.0..  -16.0  y   -56.0..  125.0  z  1282.0.. 1300.0
-PART Rib.06.R             balls=   217072 tris=  115880  x    16.0..  121.0  y   -62.0..  129.5  z  1249.0.. 1269.5
-PART Rib.06.L             balls=   217072 tris=  115880  x  -121.0..  -16.0  y   -62.0..  129.5  z  1249.0.. 1269.5
-PART Rib.07.R             balls=   292314 tris=  144460  x    16.0..  126.5  y   -59.0..  136.0  z  1219.0.. 1238.0
-PART Rib.07.L             balls=   292314 tris=  144460  x  -126.5..  -16.0  y   -59.0..  136.0  z  1219.0.. 1238.0
-PART Rib.08.R             balls=   284058 tris=  140488  x    17.0..  123.5  y   -62.0..  135.0  z  1186.8.. 1206.8
-PART Rib.08.L             balls=   284058 tris=  140488  x  -123.5..  -17.0  y   -62.0..  135.0  z  1186.8.. 1206.8
-PART Rib.09.R             balls=   227427 tris=  119604  x    17.5..  120.5  y   -43.5..  130.5  z  1156.5.. 1179.5
-PART Rib.09.L             balls=   227427 tris=  119604  x  -120.5..  -17.5  y   -43.5..  130.5  z  1156.5.. 1179.5
-PART Rib.10.R             balls=   207408 tris=  110276  x    31.0..  119.0  y   -53.0..  122.0  z  1137.5.. 1161.0
-PART Rib.10.L             balls=   207408 tris=  110276  x  -119.0..  -31.0  y   -53.0..  122.0  z  1137.5.. 1161.0
-PART Rib.11.R             balls=   126298 tris=   67756  x    65.5..  108.5  y   -24.0..   99.0  z  1096.5.. 1115.5
-PART Rib.11.L             balls=   126298 tris=   67756  x  -108.5..  -65.5  y   -24.0..   99.0  z  1096.5.. 1115.5
+PART Rib.01.R             balls=    83606 tris=   50692  x    16.5..   77.5  y   -20.5..   37.5  z  1371.2.. 1391.2
+PART Rib.01.L             balls=    83606 tris=   50692  x   -77.5..  -16.5  y   -20.5..   37.5  z  1371.2.. 1391.2
+PART Rib.02.R             balls=   166392 tris=   88024  x    16.5..   94.5  y   -23.0..  102.0  z  1349.2.. 1366.7
+PART Rib.02.L             balls=   166392 tris=   88024  x   -94.5..  -16.5  y   -23.0..  102.0  z  1349.2.. 1366.7
+PART Rib.03.R             balls=   165777 tris=   94528  x    17.5..  103.0  y   -42.0..  106.0  z  1333.8.. 1353.3
+PART Rib.03.L             balls=   165777 tris=   94528  x  -103.0..  -17.5  y   -42.0..  106.0  z  1333.8.. 1353.3
+PART Rib.04.R             balls=   186843 tris=  102332  x    17.0..  105.0  y   -44.0..  114.5  z  1315.2.. 1333.2
+PART Rib.04.L             balls=   186843 tris=  102332  x  -105.0..  -17.0  y   -44.0..  114.5  z  1315.2.. 1333.2
+PART Rib.05.R             balls=   226536 tris=  117224  x    16.5..  111.5  y   -55.5..  124.5  z  1283.6.. 1300.1
+PART Rib.05.L             balls=   226536 tris=  117224  x  -111.5..  -16.5  y   -55.5..  124.5  z  1283.6.. 1300.1
+PART Rib.06.R             balls=   204459 tris=  110836  x    16.5..  121.5  y   -61.5..  129.5  z  1249.8.. 1269.3
+PART Rib.06.L             balls=   204459 tris=  110836  x  -121.5..  -16.5  y   -61.5..  129.5  z  1249.8.. 1269.3
+PART Rib.07.R             balls=   280986 tris=  139928  x    16.5..  126.0  y   -58.5..  135.5  z  1219.1.. 1237.6
+PART Rib.07.L             balls=   280986 tris=  139928  x  -126.0..  -16.5  y   -58.5..  135.5  z  1219.1.. 1237.6
+PART Rib.08.R             balls=   271258 tris=  135456  x    17.5..  123.0  y   -61.0..  134.5  z  1188.1.. 1204.6
+PART Rib.08.L             balls=   271258 tris=  135456  x  -123.0..  -17.5  y   -61.0..  134.5  z  1188.1.. 1204.6
+PART Rib.09.R             balls=   219451 tris=  118132  x    17.5..  121.5  y   -43.5..  130.5  z  1158.2.. 1178.2
+PART Rib.09.L             balls=   219451 tris=  118132  x  -121.5..  -17.5  y   -43.5..  130.5  z  1158.2.. 1178.2
+PART Rib.10.R             balls=   198192 tris=  108520  x    31.0..  120.5  y   -53.0..  122.5  z  1138.9.. 1159.9
+PART Rib.10.L             balls=   198192 tris=  108520  x  -120.5..  -31.0  y   -53.0..  122.5  z  1138.9.. 1159.9
+PART Rib.11.R             balls=   122252 tris=   65476  x    65.5..  109.0  y   -24.0..   99.0  z  1096.7.. 1114.2
+PART Rib.11.L             balls=   122252 tris=   65476  x  -109.0..  -65.5  y   -24.0..   99.0  z  1096.7.. 1114.2
 == Spine ==
 PART C1                   balls=   135396 tris=   47336  x   -16.0..   16.0  y   -23.2..   36.2  z  1522.3.. 1544.8
 PART C2                   balls=   210157 tris=   52444  x   -18.0..   18.0  y   -29.8..   31.8  z  1502.8.. 1521.8
@@ -51,8 +51,8 @@ PART L3                   balls=   725163 tris=  134580  x   -28.0..   28.0  y  
 PART L4                   balls=   798753 tris=  143024  x   -29.0..   29.0  y   -64.8..   34.2  z  1001.3.. 1032.8
 PART L5                   balls=   707755 tris=  134332  x   -30.0..   30.0  y   -59.2..   34.2  z   972.3.. 1000.8
 == Pelvis ==
-PART OsCoxae.R            balls=  6773889 tris= 1678304  x    10.2..  156.2  y   -58.0..   42.0  z   792.3.. 1041.8
-PART OsCoxae.L            balls=  6773889 tris= 1678304  x  -156.2..  -10.2  y   -58.0..   42.0  z   792.3.. 1041.8
+PART OsCoxae.R            balls=  6784330 tris= 1508056  x    10.2..  156.2  y   -58.0..   42.0  z   792.3.. 1041.8
+PART OsCoxae.L            balls=  6784330 tris= 1508056  x  -156.2..  -10.2  y   -58.0..   42.0  z   792.3.. 1041.8
 PART Sacrum               balls=   847732 tris=  176332  x   -41.8..   41.8  y   -25.0..    9.0  z   864.3..  957.8
 PART Coccyx               balls=   281693 tris=   84140  x   -41.8..   41.8  y   -14.0..   -2.0  z   823.3..  865.8
 == Scapula ==
@@ -92,9 +92,9 @@ PART Metatarsals.L        balls=   844138 tris=  178508  x  -136.8..  -41.2  y  
 PART Phalanges.R          balls=   251853 tris=  119972  x    44.8..  142.8  y   131.5..  191.5  z     0.3..   18.3
 PART Phalanges.L          balls=   251853 tris=  119972  x  -142.8..  -44.8  y   131.5..  191.5  z     0.3..   18.3
 height 1.7000 m, width 0.4720 m, depth 0.3065 m
-simplify: 17517120 triangles -> target 2400000 (0.137)
-simplify: kept 2399920 triangles
-GLB written: out/GraysSkeleton_0p5mm.glb bytes 43251116 (43.3 MB)
+simplify: 17095480 triangles -> target 2400000 (0.140)
+simplify: kept 2399924 triangles
+GLB written: out/GraysSkeleton_0p5mm.glb bytes 43251356 (43.3 MB)
 preview written: front
 preview written: side
 preview written: front_left
@@ -111,4 +111,4 @@ trace sheet: skull_anterior
 trace sheet: skull_lateral
 trace sheet: spine_lateral
 trace sheet: thorax_anterior
-BALL BUILD: 80 parts, 93830452 balls, 44.5s, failed none
+BALL BUILD: 80 parts, 93629966 balls, 76.2s, failed none
