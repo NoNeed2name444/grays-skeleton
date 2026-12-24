@@ -436,17 +436,28 @@ def rib_from_cells(xs_idx, zs_idx, x0_mm, z0_mm, y_post, y_ant, side=1.0):
     x_lo, x_hi = int(xs_idx.min()), int(xs_idx.max())
     span = max(1, x_hi - x_lo)
     y_mid = 0.5 * (y_post + y_ant) - 3.0
-    pts, rad = [], []
+    cols, zc, thick = [], [], []
     for x in range(x_lo, x_hi + 1):
         sel = xs_idx == x
         if not sel.any():
             continue
         zz = zs_idx[sel]
-        z_mm = z0_mm + (0.5 * (zz.min() + zz.max()) + 0.5) * BALL
-        thick = (zz.max() - zz.min() + 1) * BALL
-        r = min(max(0.5 * thick, 3.0), 6.5)
-        t = (x - x_lo) / float(span)
-        x_mm = side * (x0_mm + x * BALL)
+        cols.append(x)
+        zc.append(0.5 * (zz.min() + zz.max()))
+        thick.append(float(zz.max() - zz.min() + 1))
+    if len(cols) < 20:
+        return None
+    # smooth the drawn band's centre line and thickness so the rib is a bar,
+    # not a chain of lumps
+    col_arr = np.asarray(cols, dtype=np.float64)
+    z_arr = ndimage.uniform_filter1d(np.asarray(zc, dtype=np.float64), 15)
+    r_arr = ndimage.uniform_filter1d(np.asarray(thick, dtype=np.float64), 15) * BALL
+    pts, rad = [], []
+    for c, zz, tt in zip(col_arr, z_arr, r_arr):
+        r = min(max(0.5 * tt, 3.2), 6.5)
+        t = (c - x_lo) / float(span)
+        x_mm = side * (x0_mm + c * BALL)
+        z_mm = z0_mm + (zz + 0.5) * BALL
         pts.append((x_mm, y_post + (y_mid - y_post) * t, z_mm))
         rad.append(r)
         pts.append((x_mm, y_ant + (y_mid - y_ant) * t, z_mm))
@@ -463,6 +474,7 @@ def build_thorax():
     Wx, Wy = size_for(pa, H), size_for(pl, H)
     ax = fit_mask(pa, H, Wx, flip_x=True)          # (z, x), column 0 = -X
     ly = fit_mask(pl, H, Wy, flip_x=False)         # (z, y), column 0 = -Y
+    ly = ndimage.gaussian_filter(ly.astype(np.float32), sigma=2.0) > 0.5
     note_view("thorax_anterior", ax, (0, 2))
     note_view("thorax_lateral", ly, (1, 2))
     x0_mm = ctr(Wx, 0.0)
@@ -532,6 +544,9 @@ def build_pelvis():
     Wx, Wy = size_for(pa, H), size_for(ph, H)
     ax = fit_mask(pa, H, Wx, flip_x=True)          # (z, x)
     ly = fit_mask(ph, H, Wy, flip_x=False)         # (z, y), column 0 = -Y
+    # round off the half-millimetre staircase of the plate's columns, so the
+    # hull does not terrace every few rows
+    ly = ndimage.gaussian_filter(ly.astype(np.float32), sigma=2.5) > 0.5
     note_view("pelvis", ax, (0, 2))
     note_view("hip_bone", ly, (1, 2))
 

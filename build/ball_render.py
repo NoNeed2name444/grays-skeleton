@@ -247,6 +247,8 @@ def main():
 
     scene = bpy.context.scene
     setup_scene(scene)
+    for o in list(bpy.data.objects):          # drop the startup cube, lamp and camera
+        bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.import_scene.gltf(filepath=glb)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     print("imported meshes:", len(meshes))
